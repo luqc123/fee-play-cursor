@@ -6,7 +6,7 @@ import {
   money,
   rateLabel,
 } from "./broker_engine.js?v=20261213b1";
-import { initTheme } from "./theme.js?v=20261213t4";
+import { initTheme } from "./theme.js?v=20261213t6";
 
 initTheme();
 

@@ -1,5 +1,5 @@
 /** Light / dark theme toggle shared by all pages. */
-import { renderSiteNav } from "./site_nav.js?v=20261213n1";
+import { renderSiteChrome } from "./site_chrome.js?v=20261213ch2";
 import { applySeo } from "./seo.js?v=20261213seo1";
 
 const KEY = "feeplay-theme";
@@ -49,12 +49,12 @@ export function applyTheme(theme) {
 }
 
 export function initTheme() {
-  applyTheme(getTheme());
   const navId = document.body?.dataset?.nav;
   if (navId) {
-    renderSiteNav(navId);
+    renderSiteChrome(navId);
     if (SEO_BY_NAV[navId]) applySeo(SEO_BY_NAV[navId]);
   }
+  applyTheme(getTheme());
   const btn = document.getElementById("themeToggle");
   if (!btn || btn.dataset.bound) return;
   btn.dataset.bound = "1";

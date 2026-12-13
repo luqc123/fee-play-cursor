@@ -25,7 +25,7 @@ const GROUPS = [
 export function renderSiteNav(activeId) {
   const nav = document.querySelector("nav.nav");
   if (!nav) return;
-  nav.classList.add("nav-grouped");
+  nav.classList.add("nav-grouped", "nav-scroll");
   nav.innerHTML = GROUPS.map((g) => {
     const links = g.items
       .map((item) => {
@@ -33,6 +33,7 @@ export function renderSiteNav(activeId) {
         return `<a class="${active}" href="${item.href}">${item.label}</a>`;
       })
       .join("");
-    return `<span class="nav-group"><span class="nav-group-label">${g.label}</span>${links}</span>`;
+    // Group labels stay in aria only — visible labels looked like extra menu items.
+    return `<span class="nav-group" role="group" aria-label="${g.label}">${links}</span>`;
   }).join("");
 }
