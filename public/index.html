@@ -44,6 +44,8 @@
       <p>覆盖中金所、郑商所、大商所、上期所（含能源）、广期所。选择商品后模拟买开 / 卖开 / 卖平 / 买平，按抓取的交易所口径估算手续费与是否可平。费率每周一自动尝试刷新。</p>
     </section>
 
+    <section id="exampleStrip" class="section-block"></section>
+
     <div class="layout">
       <section class="panel">
         <div class="panel-h">
@@ -51,7 +53,7 @@
           <span id="loadStatus" class="meta" style="color:var(--muted);font-family:var(--font-mono);font-size:0.8rem">加载中</span>
         </div>
         <div class="panel-b">
-          <div class="filters">
+          <div class="filters filters-4">
             <label>交易所
               <select id="filterExchange"></select>
             </label>
@@ -65,6 +67,7 @@
             <label>搜索
               <input id="filterQuery" placeholder="代码 / 名称" />
             </label>
+            <label class="check"><input id="filterFavOnly" type="checkbox" />仅看收藏</label>
           </div>
           <div id="productList" class="product-list"></div>
         </div>
@@ -85,7 +88,7 @@
     </footer>
   </div>
   <script type="module" src="./js/theme.js?v=20261213t6"></script>
-  <script type="module" src="./js/app.js?v=20261213d4"></script>
+  <script type="module" src="./js/app.js?v=20261213d5"></script>
 </body>
 </html>
 

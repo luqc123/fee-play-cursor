@@ -20,10 +20,18 @@ import {
   shareUrlFromState,
   writeShareState,
 } from "./share_state.js?v=20261213s1";
+import { FUTURES_EXAMPLES, renderExampleStrip } from "./examples.js?v=20261213e1";
+import {
+  isFavorite,
+  loadFavorites,
+  toggleFavorite,
+} from "./favorites.js?v=20261213fav1";
 
 let clientTierId = "exchange";
 let markupN = 1;
 let markupAdd = 0;
+let onlyFavorites = false;
+let favorites = loadFavorites();
 
 function syncShare() {
   writeShareState({
@@ -165,6 +173,7 @@ function filtered() {
   const typ = $("filterType").value;
   const q = ($("filterQuery").value || "").trim().toLowerCase();
   return products.filter((p) => {
+    if (onlyFavorites && !isFavorite(p.id, favorites)) return false;
     if (ex && p.exchange !== ex) return false;
     if (typ && p.instrument_type !== typ) return false;
     if (!q) return true;
@@ -190,12 +199,16 @@ function renderList() {
       const badgeClass = qualityTone(p.data_quality);
       const asOf = normalizeAsOf(p.as_of) || p.as_of || "—";
       const stale = isStaleAsOf(p.as_of);
+      const fav = isFavorite(p.id, favorites);
       return `<button class="product ${active}" data-id="${p.id}">
         <div>
           <strong>${p.product_name}</strong>
           <div class="meta">${EX_LABEL[p.exchange] || p.exchange} · ${p.product_code} · ${p.instrument_type === "options" ? "期权" : "期货"} · 截至 ${asOf}${stale ? " · 偏旧" : ""}</div>
         </div>
-        <span class="badge ${badgeClass}">${q}${stale ? "·旧" : ""}</span>
+        <span class="product-side">
+          <span class="fav-btn ${fav ? "on" : ""}" data-fav="${p.id}" title="收藏">${fav ? "★" : "☆"}</span>
+          <span class="badge ${badgeClass}">${q}${stale ? "·旧" : ""}</span>
+        </span>
       </button>`;
     })
     .join("");
@@ -368,12 +381,25 @@ function bind() {
   $("filterExchange").addEventListener("change", renderList);
   $("filterType").addEventListener("change", renderList);
   $("filterQuery").addEventListener("input", renderList);
+  $("filterFavOnly")?.addEventListener("change", () => {
+    onlyFavorites = !!$("filterFavOnly").checked;
+    renderList();
+  });
   $("productList").addEventListener("click", (e) => {
+    const star = e.target.closest("[data-fav]");
+    if (star) {
+      e.preventDefault();
+      e.stopPropagation();
+      favorites = toggleFavorite(star.getAttribute("data-fav"));
+      renderList();
+      return;
+    }
     const btn = e.target.closest(".product");
     if (!btn) return;
     selectProduct(btn.dataset.id);
   });
 }
 
+renderExampleStrip(FUTURES_EXAMPLES);
 bind();
 loadData();

@@ -30,7 +30,9 @@ npm test                  # Node：手续费引擎 / 分享状态
 python -m pytest tests/python -q   # 数据完整性 + freshness
 ```
 
-GitHub Actions：`CI`（push/PR）、`Deploy GitHub Pages`、`Refresh fee data`（每周一尝试抓取）。
+GitHub Actions：`CI`（push/PR）、`Deploy GitHub Pages`、`Refresh fee data`（每周一 02:30 UTC 尝试抓取；抓取失败则只更新 freshness，不强制改费率）。
+
+顶栏由 `site_chrome.js` 注入（轻量收敛重复 HTML，非整站 SPA）。期货/现货页支持「常见路径」示例与本地收藏。
 
 ## 本地快速开始
 

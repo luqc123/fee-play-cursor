@@ -14,10 +14,18 @@ import {
   shareUrlFromState,
   writeShareState,
 } from "./share_state.js?v=20261213s1";
+import { SPOT_EXAMPLES, renderExampleStrip } from "./examples.js?v=20261213e1";
+import {
+  isFavorite,
+  loadFavorites,
+  toggleFavorite,
+} from "./favorites.js?v=20261213fav1";
 
 initTheme();
 
 let spotTierId = "exchange";
+let onlyFavorites = false;
+let favorites = loadFavorites();
 
 function syncShare() {
   writeShareState({
@@ -113,12 +121,15 @@ function fillFilters() {
 }
 
 function bindFilters() {
-  for (const id of ["filterMarket", "filterClass", "filterQuery", "filterPhase"]) {
+  for (const id of ["filterMarket", "filterClass", "filterQuery", "filterPhase", "filterFavOnly"]) {
     const el = $(id);
     if (!el || el.dataset.bound) continue;
     el.dataset.bound = "1";
     el.addEventListener("input", renderList);
-    el.addEventListener("change", renderList);
+    el.addEventListener("change", () => {
+      if (id === "filterFavOnly") onlyFavorites = !!el.checked;
+      renderList();
+    });
   }
 }
 
@@ -132,6 +143,7 @@ function filtered() {
   const ph = $("filterPhase")?.value || "";
   const q = ($("filterQuery")?.value || "").trim().toLowerCase();
   return products.filter((p) => {
+    if (onlyFavorites && !isFavorite(p.id, favorites)) return false;
     if (m && p.market !== m) return false;
     if (c && p.asset_class !== c) return false;
     if (ph && productPhase(p) !== ph) return false;
@@ -152,6 +164,7 @@ function renderList() {
     .map((p) => {
       const active = selected && selected.id === p.id ? " active" : "";
       const stale = isStaleAsOf(p.as_of || meta?.as_of);
+      const fav = isFavorite(p.id, favorites);
       return `<button type="button" class="product${active}" data-id="${p.id}">
         <div>
           <strong>${p.name}</strong>
@@ -160,13 +173,24 @@ function renderList() {
             · 截至 ${p.as_of || meta?.as_of || "—"}
             ${p.sample_symbols?.length ? ` · 例 ${p.sample_symbols.slice(0, 2).join("/")}` : ""}</div>
         </div>
-        <span class="tag">${qualityLabel(p.data_quality)}${stale ? "·旧" : ""}</span>
+        <span class="product-side">
+          <span class="fav-btn ${fav ? "on" : ""}" data-fav="${p.id}" title="收藏">${fav ? "★" : "☆"}</span>
+          <span class="tag">${qualityLabel(p.data_quality)}${stale ? "·旧" : ""}</span>
+        </span>
       </button>`;
     })
     .join("");
 
   box.querySelectorAll(".product").forEach((btn) => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", (e) => {
+      const star = e.target.closest("[data-fav]");
+      if (star) {
+        e.preventDefault();
+        e.stopPropagation();
+        favorites = toggleFavorite(star.getAttribute("data-fav"));
+        renderList();
+        return;
+      }
       selected = products.find((p) => p.id === btn.dataset.id);
       renderList();
       renderDetail();
@@ -498,4 +522,5 @@ function runCalc() {
   `;
 }
 
+renderExampleStrip(SPOT_EXAMPLES);
 loadData();

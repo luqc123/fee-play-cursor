@@ -739,6 +739,65 @@ label.check input {
   color: var(--warn) !important;
 }
 
+.example-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+@media (max-width: 900px) {
+  .example-grid { grid-template-columns: 1fr; }
+}
+.example-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow);
+  transition: 0.2s ease;
+}
+.example-card:hover {
+  border-color: rgba(47, 122, 62, 0.35);
+  color: var(--accent);
+}
+.example-card strong {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+.example-card span {
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.product-side {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: start;
+}
+.fav-btn {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  width: 1.7rem;
+  height: 1.7rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+  cursor: pointer;
+  background: var(--product-bg);
+}
+.fav-btn.on {
+  color: var(--warn);
+  border-color: rgba(180, 83, 9, 0.35);
+}
+
 @media (max-width: 720px) {
   .wrap {
     width: min(100%, calc(100% - 1.1rem));

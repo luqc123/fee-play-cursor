@@ -40,6 +40,8 @@
       <p>P0–P3：沪深北竞价、基金、债券、逆回购、港股通、ETF 申赎、期权、股票质押、港股本地账户、融资融券与维保试算。费率按规则大类覆盖。</p>
     </section>
 
+    <section id="exampleStrip" class="section-block"></section>
+
     <div class="layout">
       <section class="panel">
         <div class="panel-h">
@@ -52,6 +54,7 @@
             <label>类型<select id="filterClass"></select></label>
             <label>分期<select id="filterPhase"></select></label>
             <label>搜索<input id="filterQuery" placeholder="名称 / 代码 / P1" /></label>
+            <label class="check"><input id="filterFavOnly" type="checkbox" />仅看收藏</label>
           </div>
           <div id="productList" class="product-list"></div>
         </div>
@@ -71,7 +74,7 @@
       本页为公开标准与券商示例利率的估算工具。A 股向客户返佣被禁止；流量费默认不进零售账单。实盘以交割单为准。
     </footer>
   </div>
-  <script type="module" src="./js/spot_app.js?v=20261213p125"></script>
+  <script type="module" src="./js/spot_app.js?v=20261213p126"></script>
 </body>
 </html>
 

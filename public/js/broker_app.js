@@ -7,8 +7,10 @@ import {
   rateLabel,
 } from "./broker_engine.js?v=20261213b1";
 import { initTheme } from "./theme.js?v=20261213t6";
+import { BROKER_EXAMPLES, renderExampleStrip } from "./examples.js?v=20261213e1";
 
 initTheme();
+renderExampleStrip(BROKER_EXAMPLES);
 
 const $ = (id) => document.getElementById(id);
 
