@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fee Play · 期货期权手续费模拟</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">Fee <span>Play</span> <small>CN Futures</small></div>
+      <nav class="nav">
+        <a class="active" href="./index.html">模拟交易</a>
+        <a href="./rules.html">交返与申报费</a>
+        <a href="../data/sources.md">数据来源</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>五所期货期权<br />手续费模拟台</h1>
+      <p>覆盖中金所、郑商所、大商所、上期所（含能源）、广期所。选择商品后模拟买开 / 卖开 / 卖平 / 买平，按抓取的交易所口径估算手续费与是否可平。</p>
+    </section>
+
+    <div class="layout">
+      <section class="panel">
+        <div class="panel-h">
+          <h2>选择品种</h2>
+          <span id="loadStatus" class="meta" style="color:var(--muted);font-family:var(--font-mono);font-size:0.8rem">加载中</span>
+        </div>
+        <div class="panel-b">
+          <div class="filters">
+            <label>交易所
+              <select id="filterExchange"></select>
+            </label>
+            <label>类型
+              <select id="filterType">
+                <option value="">全部</option>
+                <option value="futures">期货</option>
+                <option value="options">期权</option>
+              </select>
+            </label>
+            <label>搜索
+              <input id="filterQuery" placeholder="代码 / 名称" />
+            </label>
+          </div>
+          <div id="productList" class="product-list"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-h">
+          <h2>模拟下单</h2>
+        </div>
+        <div class="panel-b" id="detail">
+          <div class="loading">选择左侧品种后开始模拟</div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      本站手续费为交易所公开参数或期货公司公示交叉整理的估算，不含期货公司加收、投资者保障基金、交返分成。限仓/交易限额未做实时校验。正式交易以各交易所当日参数与期货公司结算单为准。
+    </footer>
+  </div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+import {
+  applyTrade,
+  canTrade,
+  emptyState,
+  formatFee,
+  qualityLabel,
+} from "./engine.js";
+
+const EX_LABEL = {
+  CFFEX: "中金所",
+  CZCE: "郑商所",
+  DCE: "大商所",
+  SHFE: "上期所",
+  INE: "上期能源",
+  GFEX: "广期所",
+};
+
+const stateByProduct = new Map();
+let products = [];
+let selected = null;
+
+const $ = (id) => document.getElementById(id);
+
+async function loadData() {
+  const status = $("loadStatus");
+  status.textContent = "正在加载手续费与交易参数…";
+  try {
+    const res = await fetch("../data/fees.json", { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    products = await res.json();
+    status.textContent = `已加载 ${products.length} 个品种/系列`;
+    fillFilters();
+    renderList();
+  } catch (e) {
+    status.textContent = `加载失败：${e.message}。请用本地 HTTP 服务打开（python -m http.server）。`;
+  }
+}
+
+function fillFilters() {
+  const ex = $("filterExchange");
+  const exchanges = [...new Set(products.map((p) => p.exchange))];
+  ex.innerHTML = `<option value="">全部交易所</option>` +
+    exchanges.map((c) => `<option value="${c}">${EX_LABEL[c] || c}</option>`).join("");
+}
+
+function filtered() {
+  const ex = $("filterExchange").value;
+  const typ = $("filterType").value;
+  const q = ($("filterQuery").value || "").trim().toLowerCase();
+  return products.filter((p) => {
+    if (ex && p.exchange !== ex) return false;
+    if (typ && p.instrument_type !== typ) return false;
+    if (!q) return true;
+    return (
+      String(p.product_code).toLowerCase().includes(q) ||
+      String(p.product_name).toLowerCase().includes(q) ||
+      String(p.ref_symbol || "").toLowerCase().includes(q)
+    );
+  });
+}
+
+function renderList() {
+  const list = $("productList");
+  const rows = filtered();
+  if (!rows.length) {
+    list.innerHTML = `<div class="loading">没有匹配品种</div>`;
+    return;
+  }
+  list.innerHTML = rows
+    .map((p) => {
+      const active = selected && selected.id === p.id ? "active" : "";
+      const q = qualityLabel(p.data_quality);
+      const badgeClass = p.data_quality === "official" ? "ok" : "warn";
+      return `<button class="product ${active}" data-id="${p.id}">
+        <div>
+          <strong>${p.product_name}</strong>
+          <div class="meta">${EX_LABEL[p.exchange] || p.exchange} · ${p.product_code} · ${p.instrument_type === "options" ? "期权" : "期货"} · 截至 ${p.as_of || "—"}</div>
+        </div>
+        <span class="badge ${badgeClass}">${q}</span>
+      </button>`;
+    })
+    .join("");
+}
+
+function getState(id) {
+  if (!stateByProduct.has(id)) stateByProduct.set(id, emptyState());
+  return stateByProduct.get(id);
+}
+
+function selectProduct(id) {
+  selected = products.find((p) => p.id === id) || null;
+  renderList();
+  renderDetail();
+}
+
+function renderDetail() {
+  const box = $("detail");
+  if (!selected) {
+    box.innerHTML = `<div class="loading">选择左侧品种后开始模拟</div>`;
+    return;
+  }
+  const p = selected;
+  const st = getState(p.id);
+  const openCheck = canTrade(p, "buy_open", st.positions);
+
+  box.innerHTML = `
+    <div class="kv">
+      <div class="cell"><span>交易所 / 品种</span><b>${EX_LABEL[p.exchange] || p.exchange} ${p.product_code}</b></div>
+      <div class="cell"><span>类型 / 乘数</span><b>${p.instrument_type === "options" ? "期权" : "期货"} / ${p.multiplier ?? "—"}</b></div>
+      <div class="cell"><span>开仓手续费</span><b>${formatFee(p.fee_open)}</b></div>
+      <div class="cell"><span>平仓手续费</span><b>${formatFee(p.fee_close)}</b></div>
+      <div class="cell"><span>平今手续费</span><b>${formatFee(p.fee_close_today)}</b></div>
+      <div class="cell"><span>保证金(多)</span><b>${p.margin_long != null ? (p.margin_long * 100).toFixed(2) + "%" : "—"}</b></div>
+    </div>
+    <p class="note">${p.notes || (p.close_today_rate_pct != null ? `平今仓收取率 ${p.close_today_rate_pct}%` : "手续费为交易所口径估算；期货公司加收与交返未自动计入。")}</p>
+    <div class="trade-form">
+      <label>价格<input id="price" type="number" step="any" value="${guessPrice(p)}" /></label>
+      <label>手数<input id="lots" type="number" min="1" step="1" value="1" /></label>
+      <label>可交易性<input value="${openCheck.ok ? "可交易(模拟)" : openCheck.reason}" disabled /></label>
+    </div>
+    <div class="actions">
+      <button class="btn" data-act="buy_open">买开</button>
+      <button class="btn danger" data-act="sell_open">卖开</button>
+      <button class="btn ghost" data-act="sell_close">卖平</button>
+      <button class="btn ghost" data-act="buy_close">买平</button>
+    </div>
+    <div id="tradeResult" class="result">等待下单…</div>
+    <div class="positions">
+      <div class="pos"><span>多头 <b class="side-long">${st.positions.long}</b>（今 ${st.positions.todayLong}）</span><span>累计手续费 <b>${st.feesPaid.toFixed(2)}</b></span></div>
+      <div class="pos"><span>空头 <b class="side-short">${st.positions.short}</b>（今 ${st.positions.todayShort}）</span>
+        <button class="btn ghost" id="resetPos" style="padding:0.35rem 0.7rem;font-size:0.8rem">重置持仓</button>
+      </div>
+    </div>
+    <div class="ledger">${(st.ledger || []).map((x) => `<div>${x.ts} ${x.action} ${x.lots}手 @${x.price} 费${x.fee.toFixed(2)} — ${x.details}</div>`).join("") || "<div>暂无成交记录</div>"}</div>
+    <p class="note">数据质量：${qualityLabel(p.data_quality)}。来源：${(p.source_urls || []).slice(0, 2).map((u) => `<a href="${u}" target="_blank" rel="noopener">链接</a>`).join(" / ") || "—"}</p>
+  `;
+
+  box.querySelectorAll("[data-act]").forEach((btn) => {
+    btn.addEventListener("click", () => doTrade(btn.getAttribute("data-act")));
+  });
+  $("resetPos")?.addEventListener("click", () => {
+    stateByProduct.set(p.id, emptyState());
+    renderDetail();
+  });
+}
+
+function guessPrice(p) {
+  // rough placeholders for demo UX
+  const map = {
+    IF: 4000, IH: 2800, IC: 6000, IM: 6500, T: 108, TF: 105, TS: 101, TL: 110,
+    AP: 6500, CF: 15500, MA: 2500, SA: 1400, FG: 1200, SR: 6200, TA: 5200, RM: 2500,
+    m: 3000, i: 800, j: 1800, jm: 1200, p: 8000, y: 8000, lh: 14000, rb: 3200, cu: 78000,
+    au: 620, ag: 7800, sc: 520, si: 10000, lc: 80000, ps: 40000,
+  };
+  return map[p.product_code] || map[String(p.product_code).toLowerCase()] || 3000;
+}
+
+function doTrade(action) {
+  if (!selected) return;
+  const price = Number($("price").value);
+  const lots = Number($("lots").value);
+  const prev = getState(selected.id);
+  const result = applyTrade(selected, action, price, lots, prev);
+  const el = $("tradeResult");
+  if (!result.ok) {
+    el.className = "result bad";
+    el.textContent = result.message;
+    return;
+  }
+  stateByProduct.set(selected.id, result.state);
+  el.className = "result ok";
+  el.textContent = result.message;
+  renderDetail();
+  // keep result after re-render
+  const el2 = $("tradeResult");
+  if (el2) {
+    el2.className = "result ok";
+    el2.textContent = result.message;
+  }
+}
+
+function bind() {
+  $("filterExchange").addEventListener("change", renderList);
+  $("filterType").addEventListener("change", renderList);
+  $("filterQuery").addEventListener("input", renderList);
+  $("productList").addEventListener("click", (e) => {
+    const btn = e.target.closest(".product");
+    if (!btn) return;
+    selectProduct(btn.dataset.id);
+  });
+}
+
+bind();
+loadData();

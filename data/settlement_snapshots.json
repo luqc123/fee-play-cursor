@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-13T17:46:17",
+  "window_days": 40,
+  "cffex_files": [],
+  "czce_files": [
+    "czce_futures_20261126.txt",
+    "czce_futures_20261127.txt",
+    "czce_futures_20261130.txt",
+    "czce_futures_20261201.txt",
+    "czce_futures_20261202.txt",
+    "czce_futures_20261203.txt",
+    "czce_futures_20261204.txt",
+    "czce_futures_20261207.txt",
+    "czce_futures_20261208.txt",
+    "czce_futures_20261209.txt",
+    "czce_futures_20261210.txt",
+    "czce_futures_20261211.txt",
+    "czce_options_20261126.txt",
+    "czce_options_20261127.txt",
+    "czce_options_20261130.txt",
+    "czce_options_20261201.txt",
+    "czce_options_20261202.txt",
+    "czce_options_20261203.txt",
+    "czce_options_20261204.txt",
+    "czce_options_20261207.txt"
+  ],
+  "notes": "郑商所按日结算参数文件已下载；中金所结算业务参数表CSV已下载；大商所/上期所部分接口受反爬或动态页限制，手续费用官方+期货公司公示交叉补齐。"
+}

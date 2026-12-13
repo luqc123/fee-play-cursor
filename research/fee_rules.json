@@ -1,0 +1,570 @@
+{
+  "schema_version": "1.0.0",
+  "as_of": "2026-12-13",
+  "scope": ["CFFEX", "CZCE", "DCE", "SHFE", "GFEX"],
+  "disclaimer": "合约级交易手续费按交易日调整。本文件记录机制和已核实的费率时点，不替代当日结算参数。客户成本还含期货公司加收，并可能扣除合同约定的返还。",
+  "evidence_grades": {
+    "official": "交易所、证监会或中国政府网原文",
+    "broker_relay": "期货公司转发的交易所通知，多家文本一致",
+    "media": "权威媒体对会员通知的报道；年度减收比例多属此类"
+  },
+  "payment_chain": {
+    "statement": "交易所向会员（中金所为结算会员）收取交易手续费和申报费。期货公司再向客户结算。交返是交易所对会员减收，不是交易所直接付给客户。",
+    "evidence_urls": [
+      "http://www.cffex.com.cn/cn/zjssf/20240701/39212.html",
+      "http://www.cffex.com.cn/cn/ssxz/20250107/43078.html",
+      "https://www.shfe.com.cn/regulation/exchangerules/historicalversion/202409/t20240903_802236.html",
+      "https://np-newsimg.dfcfw.com/download/A2_cms_f_20250107165910548518?abc9100.pdf=&direct=1",
+      "http://www.gfex.com.cn/gfex/ywbf/202206/021fda81239d4664b547d93eb173c864.shtml",
+      "https://www.czce.com.cn/cn/uploadfile/2024/12/06/20241206092335583.pdf"
+    ]
+  },
+  "transaction_fee": {
+    "charge_bases": ["yuan_per_lot", "turnover_ratio"],
+    "legs": ["open", "close_yesterday", "close_today"],
+    "trading_day_note": "有夜盘的品种，夜盘属于下一交易日。平今按交易日，不按自然日。",
+    "trading_day_evidence_urls": [
+      "https://www.shfe.com.cn/publicnotice/notice/202502/t20250218_824549.html"
+    ],
+    "cffex_schedule_as_of_fee_catalog": {
+      "catalog_updated": "2024-07",
+      "still_confirmed_in_pdf": "2026-06",
+      "equity_index_futures": {
+        "products": ["IF", "IH", "IC", "IM"],
+        "open_and_close_yesterday": "成交金额的万分之0.23",
+        "close_today": "成交金额的万分之2.3",
+        "close_today_multiple_of_open": 10
+      },
+      "treasury_futures": {
+        "products": ["TS", "TF", "T", "TL"],
+        "open_and_close_yesterday": "3元/手",
+        "close_today": "0"
+      },
+      "equity_index_options": {
+        "trade": "15元/手",
+        "exercise": "2元/手",
+        "close_today_surcharge_in_catalog": false
+      },
+      "evidence_urls": [
+        "http://www.cffex.com.cn/cn/zjssf/20240701/39212.html",
+        "http://www.cffex.com.cn/u/cms/www/202606/01175123xpr3.pdf",
+        "http://szsb.sznews.com/PC/content/202303/20/content_3042509.html"
+      ]
+    },
+    "shfe_baseline_catalog": {
+      "catalog_updated": "2025-05-07",
+      "note": "基准标准。部分合约的执行标准，尤其是平今，以后续公告为准。",
+      "examples_yuan_per_lot": {
+        "al_zn_ni_sn": 3,
+        "au": 10,
+        "ru": 3,
+        "ss": 2
+      },
+      "examples_per_mille": {
+        "cu_ag_fu_bu_sp": 0.05,
+        "rb_hc_ao": 0.1,
+        "pb_wr": 0.04,
+        "br": 0.02
+      },
+      "options_yuan_per_lot": {
+        "cu": 5,
+        "ao": 3.5,
+        "ru": 3,
+        "au_ag_rb_pb": 2,
+        "al_zn_ni_sn": 1.5,
+        "br": 0.5
+      },
+      "evidence_urls": [
+        "https://www.shfe.com.cn/reports/businessdata/feeandcharges/202501/t20250102_824218.html"
+      ]
+    },
+    "gfex": {
+      "polysilicon_listing_fee": "成交金额的万分之一",
+      "listing_notice": "广期所发〔2024〕354号",
+      "note": "活跃合约会被后续通知上调。期货公司公示中的平今免收可能是公司优惠。",
+      "evidence_urls": [
+        "http://www.gfex.com.cn/gfex/tzts/202412/34bc2f9dbfc34b4b81e1a043ff526589.shtml",
+        "https://m.sywgqh.com.cn/h5/aboutus/public_info/Sxfgs"
+      ]
+    },
+    "dce_options_intraday_rule": {
+      "effective_text": "2025-07修订《期权结算业务指南》",
+      "rule": "当日同一合约先开后平的，开仓和平仓都按日内标准；其余按非日内。先开仓后对冲平仓按非日内。行权或履约对应的期货开仓不收交易手续费。",
+      "evidence_urls": [
+        "http://www.dce.com.cn/dce/file/2025-07-21/17530591081252c9a882b981dac5c28201982a77251d112d.pdf"
+      ]
+    }
+  },
+  "close_today_examples": [
+    {
+      "exchange": "SHFE",
+      "effective": "2025-02-20",
+      "contract": "RU2505",
+      "close_today": "9元/手",
+      "evidence_urls": ["https://www.shfe.com.cn/publicnotice/notice/202502/t20250218_824549.html"]
+    },
+    {
+      "exchange": "SHFE",
+      "effective": "2025-05-26",
+      "contract": "AO2509",
+      "open": "成交金额的万分之3",
+      "close_today": "成交金额的万分之3",
+      "evidence_urls": ["https://www.shfe.com.cn/publicnotice/notice/202505/t20250522_827824.html"]
+    },
+    {
+      "exchange": "SHFE",
+      "effective": "2025-11-10",
+      "products": ["铸造铝合金期货", "胶版印刷纸期货"],
+      "open": "成交金额的万分之0.5",
+      "close_today": "免收",
+      "evidence_urls": ["https://www.shfe.com.cn/publicnotice/notice/202511/t20251104_829426.html"]
+    },
+    {
+      "exchange": "SHFE",
+      "effective": "2026-01-09",
+      "contract": "AG2604",
+      "close_today": "成交金额的万分之2.5",
+      "evidence_urls": ["https://www.shfe.com.cn/publicnotice/notice/202601/t20260107_830048.html"]
+    },
+    {
+      "exchange": "SHFE",
+      "effective": "2026-03-11",
+      "product": "燃料油已上市合约",
+      "open": "成交金额的万分之1",
+      "close_today": "成交金额的万分之3",
+      "evidence_urls": ["https://www.shfe.com.cn/publicnotice/notice/202603/t20260309_830632.html"]
+    },
+    {
+      "exchange": "SHFE",
+      "effective": "2026-06-25",
+      "product": "燃料油部分月份",
+      "close_today": "免收",
+      "evidence_urls": ["https://www.shfe.com.cn/publicnotice/notice/202606/t20260623_832256.html"]
+    }
+  ],
+  "fee_rebate": {
+    "official_term": "手续费减收",
+    "market_aliases": ["交返", "手续费返还"],
+    "who_pays_whom": "交易所减收会员应交交易手续费。会员可将其中一部分返给未被排除的客户。客户没有直接向交易所主张返还的规则依据。",
+    "hft_prohibition": {
+      "rule": "会员不得对交易所认定的高频交易者进行手续费减收。",
+      "in_settlement_rules_since": "2025-01-07",
+      "evidence_urls": [
+        "https://www.gov.cn/zhengce/zhengceku/202410/content_6979354.htm",
+        "http://www.cffex.com.cn/cn/ssxz/20250107/43078.html",
+        "https://www.shfe.com.cn/regulation/exchangerules/historicalversion/202409/t20240903_802236.html",
+        "https://np-newsimg.dfcfw.com/download/A2_cms_f_20250107165910548518?abc9100.pdf=&direct=1",
+        "https://www.quheqihuo.com/news/202501073788706.html",
+        "http://www.gfex.com.cn/gfex/ywbf/202206/021fda81239d4664b547d93eb173c864.shtml",
+        "https://www.thepaper.cn/newsDetail_forward_29866216",
+        "https://www.cfachina.org/industrydynamics/mediaviewoffuturesmarket/202501/t20250108_77916.html"
+      ]
+    },
+    "programmatic_is_not_automatically_hft": {
+      "statement": "2024年排除的是交易所认定的特定程序化报备客户。2025年起禁止减收的是交易所认定的高频交易者。未被认定的程序化客户，规则没有一概取消减收。",
+      "evidence_urls": [
+        "https://www.csrc.gov.cn/csrc/c100028/c7455304/content.shtml",
+        "https://www.yicai.com/news/101950182.html",
+        "https://www.shfe.com.cn/regulation/futureslaw/202506/t20250626_828169.html"
+      ]
+    },
+    "schemes_2024": {
+      "evidence_grade": "media",
+      "do_not_generalize_percentages_to_all_exchanges": true,
+      "DCE": {
+        "volume_reduction": "交易手续费减收30%，铁矿石、焦煤、焦炭除外",
+        "open_interest_reduction": "当月日均持仓不低于2023年日均持仓时，再减当月10%；上述三品种除外",
+        "excluded_clients": "交易所认定的特定程序化报备客户不参与成交减收和持仓减收",
+        "evidence_urls": [
+          "https://m.jiemian.com/article/10646298.html",
+          "https://www.yicai.com/news/101950182.html"
+        ]
+      },
+      "CZCE": {
+        "volume_reduction": "期货、期权交易手续费减收30%",
+        "open_interest_reduction": "日均持仓不低于基数时再减10%",
+        "excluded_products": ["玻璃", "纯碱", "对二甲苯", "烧碱", "尿素", "苹果", "红枣", "普麦", "强麦", "早籼稻", "晚籼稻", "粳稻", "油菜籽", "动力煤"],
+        "excluded_clients": "特定程序化交易报备客户产生的手续费，以及做市商每日直接减收的手续费，不参与会员各项减收",
+        "evidence_urls": [
+          "https://www.cls.cn/detail/1564822",
+          "https://finance.caixin.com/2024-01-08/102154365.html"
+        ]
+      },
+      "SHFE_GFEX_CFFEX": {
+        "numeric_scheme_found": false,
+        "note": "证监会确认2024年对达到一定标准的程序化客户差异化减收，但本次未找到这三所30%或10%的公开文本。"
+      }
+    },
+    "schemes_2025_2026_public": {
+      "volume_rebate_percentage_found": false,
+      "SHFE_2026": {
+        "period": ["2026-01-01", "2026-12-31"],
+        "delivery_fee": "暂免",
+        "hedge_trade_fee": "减半",
+        "hft_excluded": true,
+        "evidence_urls": ["https://www.shfe.com.cn/publicnotice/notice/202512/t20251222_829850.html"]
+      },
+      "GFEX_2026": {
+        "period": ["2026-01-01", "2026-12-31"],
+        "delivery_and_warrant_fees": "免收",
+        "hedge_trade_fee": "减半",
+        "hft_excluded": true,
+        "evidence_urls": ["http://www.gfex.com.cn/gfex/tzts/202512/f95f7ab5bf5d450b96eb7eecb6720437.shtml"]
+      },
+      "CFFEX_2026": {
+        "period": ["2026-01-01", "2026-12-31"],
+        "what_is_halved": "股指期货和国债期货交割手续费、股指期权行权（履约）手续费",
+        "trade_fee_halved": false,
+        "hft_excluded": true,
+        "evidence_urls": ["http://www.cffex.com.cn/cn/jystz/20251222/47020.html"]
+      }
+    },
+    "misuse_sanctions": {
+      "statement": "未规范使用减收手续费可被责令改正并纪律处分。中金所可没收违规所得并收惩罚性违约金；上期所、郑商所文本包含50万元以下罚款。",
+      "evidence_urls": [
+        "https://www.thepaper.cn/newsDetail_forward_29866216",
+        "https://www.quheqihuo.com/news/202501073788706.html"
+      ]
+    }
+  },
+  "declaration_fee": {
+    "official_names": ["申报费", "梯度申报费", "信息量申报费"],
+    "name_on_exchange_sites": "申报费",
+    "flow_fee_term_used_by_exchanges": false,
+    "flow_fee_note": "五所规则和收费目录不使用「流量费」作为项目名称。证监会2024-07-10提到的流量费、撤单费针对证券市场高频量化收费研究，不是期货交易所已实施的科目。期货侧撤单计入信息量，没有单独撤单费。",
+    "flow_fee_evidence_urls": [
+      "https://www.csrc.gov.cn/csrc/c100028/c7493840/content.shtml",
+      "https://www.shfe.com.cn/reports/businessdata/feeandcharges/202501/t20250102_824218.html"
+    ],
+    "common_formula": {
+      "message_count": "报单笔数+撤单笔数。FOK、FAK、市价指令产生的报撤计入。广期所询价计入信息量。",
+      "otr": "信息量/有成交报单笔数-1。有信息量但无成交时按OTR>2计费。",
+      "fee": "各档信息量乘该档单价后相加，按日收取。期货按合约，期权按合约月份。",
+      "aggregation": "同一客户跨期货公司的编码、以及实际控制关系账户，合并计算后按信息量比例分摊。",
+      "collection": "从会员结算准备金扣划。",
+      "free_tier_typical_messages": 4000,
+      "market_maker_exempt_where_stated": true,
+      "evidence_urls": [
+        "http://www.gfex.com.cn/gfex/tzts/202407/c7ad5fa27e0744a39babceefcbecf81f.shtml",
+        "http://www.cffex.com.cn/cn/jystz/20240524/38564.html",
+        "http://www.cffex.com.cn/cn/jystz/20260430/47723.html",
+        "https://www.shfe.com.cn/reports/businessdata/feeandcharges/202501/t20250102_824218.html"
+      ]
+    },
+    "by_exchange": {
+      "CFFEX": {
+        "official_name": "申报费",
+        "also_called": "梯度申报费",
+        "equity_index_futures_before_2026_06_01": {
+          "rate": "每笔1元，含买入、卖出、撤销，无免费档",
+          "since": "2015-08-03",
+          "evidence_urls": ["http://www.cffex.com.cn/cn/jystz/20150731/19201.html"]
+        },
+        "equity_index_futures_from_2026_06_01": {
+          "notice": "中金所发〔2026〕23号",
+          "unit": "元/笔",
+          "tiers": [
+            {"otr": "<=2", "messages": "1-4000", "yuan_per_message": 0},
+            {"otr": "<=2", "messages": "4001-8000", "yuan_per_message": 4},
+            {"otr": "<=2", "messages": ">=8001", "yuan_per_message": 6},
+            {"otr": ">2", "messages": "1-2000", "yuan_per_message": 0},
+            {"otr": ">2", "messages": "2001-4000", "yuan_per_message": 2},
+            {"otr": ">2", "messages": "4001-8000", "yuan_per_message": 6},
+            {"otr": ">2", "messages": ">=8001", "yuan_per_message": 8}
+          ],
+          "evidence_grade": "official",
+          "evidence_urls": [
+            "http://www.cffex.com.cn/cn/jystz/20260430/47723.html",
+            "http://www.cffex.com.cn/u/cms/www/202606/01175123xpr3.pdf"
+          ]
+        },
+        "treasury_futures_from_2024_07_01": {
+          "notice": "中金所发〔2024〕29号",
+          "market_maker_exempt": true,
+          "tiers": [
+            {"otr": "<=2", "messages": "1-8000", "yuan_per_message": 0},
+            {"otr": "<=2", "messages": "8001-12000", "yuan_per_message": 10},
+            {"otr": "<=2", "messages": ">=12001", "yuan_per_message": 20},
+            {"otr": ">2", "messages": "1-4000", "yuan_per_message": 0},
+            {"otr": ">2", "messages": "4001-8000", "yuan_per_message": 1},
+            {"otr": ">2", "messages": "8001-12000", "yuan_per_message": 20},
+            {"otr": ">2", "messages": ">=12001", "yuan_per_message": 50}
+          ],
+          "evidence_urls": [
+            "http://www.cffex.com.cn/cn/jystz/20240524/38564.html",
+            "http://www.cffex.com.cn/u/cms/www/202606/01175123xpr3.pdf"
+          ]
+        },
+        "equity_index_options_from_2026_06_01": {
+          "notice": "中金所发〔2026〕22号",
+          "statistic_unit": "月份合约",
+          "market_maker_exempt": true,
+          "tiers": [
+            {"otr": "<=2", "messages": "1-8000", "yuan_per_message": 0},
+            {"otr": "<=2", "messages": "8001-12000", "yuan_per_message": 0.1},
+            {"otr": "<=2", "messages": ">=12001", "yuan_per_message": 0.2},
+            {"otr": ">2", "messages": "1-4000", "yuan_per_message": 0},
+            {"otr": ">2", "messages": "4001-8000", "yuan_per_message": 0.1},
+            {"otr": ">2", "messages": "8001-12000", "yuan_per_message": 0.2},
+            {"otr": ">2", "messages": ">=12001", "yuan_per_message": 0.4}
+          ],
+          "evidence_urls": [
+            "http://www.cffex.com.cn/cn/jystz/20260430/47722.html",
+            "http://www.cffex.com.cn/u/cms/www/202606/01175123xpr3.pdf"
+          ]
+        },
+        "stale_html_catalog_warning": "http://www.cffex.com.cn/cn/zjssf/20240701/39212.html 仍写股指期货申报费每笔一元，该页更新时间是2024年7月，不能覆盖2026-06-01之后的梯度。"
+      },
+      "SHFE": {
+        "official_name": "信息量申报费",
+        "catalog_updated": "2025-05-07",
+        "free_up_to_messages": 4000,
+        "groups": {
+          "A_futures": {
+            "products": ["白银", "不锈钢", "黄金", "螺纹钢", "铝", "镍", "铅", "热轧卷板", "燃料油", "石油沥青", "铜", "天然橡胶", "锌", "锡", "纸浆"],
+            "yuan_per_message_otr_le_2": {"4001-8000": 1.5, "8001-40000": 7.5, ">40000": 25},
+            "yuan_per_message_otr_gt_2": {"4001-8000": 3, "8001-40000": 15, ">40000": 50}
+          },
+          "B_options": {
+            "products": ["白银", "丁二烯橡胶", "黄金", "螺纹钢", "铝", "镍", "铅", "铜", "天然橡胶", "锌", "锡", "氧化铝"],
+            "statistic_unit": "合约月份",
+            "yuan_per_message_otr_le_2": {"4001-8000": 0.5, "8001-40000": 2.5, ">40000": 5},
+            "yuan_per_message_otr_gt_2": {"4001-8000": 1, "8001-40000": 5, ">40000": 10}
+          },
+          "C_futures": {
+            "products": ["丁二烯橡胶", "线材", "氧化铝"],
+            "yuan_per_message_otr_le_2": {"4001-8000": 0.1, "8001-40000": 0.5, ">40000": 2},
+            "yuan_per_message_otr_gt_2": {"4001-8000": 0.2, "8001-40000": 1, ">40000": 5}
+          }
+        },
+        "evidence_grade": "official",
+        "evidence_urls": [
+          "https://www.shfe.com.cn/reports/businessdata/feeandcharges/202501/t20250102_824218.html",
+          "https://www.shfe.com.cn/publicnotice/notice/202405/t20240522_801753.html",
+          "https://www.shfe.com.cn/publicnotice/notice/202409/t20240906_802459.html"
+        ]
+      },
+      "GFEX": {
+        "official_name": "申报费",
+        "market_maker_exempt": true,
+        "inquiry_counts_as_message": true,
+        "products_with_official_tiers": {
+          "si_futures_and_options_lc_options_ps_futures": {
+            "yuan_per_message_otr_le_2": {"<=4000": 0, "4001-8000": 0, ">8000": 2},
+            "yuan_per_message_otr_gt_2": {"<=4000": 0, "4001-8000": 1, ">8000": 5}
+          },
+          "lc_futures": {
+            "yuan_per_message_otr_le_2": {"<=4000": 0, "4001-8000": 0, ">8000": 4},
+            "yuan_per_message_otr_gt_2": {"<=4000": 0, "4001-8000": 2, ">8000": 10}
+          }
+        },
+        "full_product_coverage_claimed_by_exchange": true,
+        "rates_not_captured": ["铂", "钯", "氢氧化锂"],
+        "evidence_urls": [
+          "http://www.gfex.com.cn/gfex/tzts/202407/c7ad5fa27e0744a39babceefcbecf81f.shtml",
+          "http://www.gfex.com.cn/gfex/tzts/202412/34bc2f9dbfc34b4b81e1a043ff526589.shtml",
+          "http://www.gfex.com.cn/gfex/tzts/202601/8d4c0d886bbc494cbb6ea9e3a1dbaa5a.shtml"
+        ]
+      },
+      "CZCE": {
+        "official_name": "申报费",
+        "evidence_grade": "broker_relay",
+        "initial_notice": "郑商函〔2024〕479号，2024-10-24夜盘起",
+        "free_up_to_messages": 4000,
+        "groups_as_implemented_2024_10": [
+          {
+            "id": "active_futures",
+            "products": ["棉花", "玻璃", "纯碱", "硅铁", "锰硅", "红枣", "苹果", "对二甲苯", "烧碱", "尿素", "甲醇", "菜油", "菜粕", "白糖"],
+            "otr_gt_2_yuan": {"4001-8000": 3, ">8000": 15},
+            "otr_le_2_yuan": {"4001-8000": 0, ">8000": 7.5}
+          },
+          {
+            "id": "less_active_futures",
+            "products": ["短纤", "花生", "普麦", "强麦", "早籼稻", "晚籼稻", "粳稻", "动力煤", "棉纱", "油菜籽", "瓶片"],
+            "otr_gt_2_yuan": {"4001-8000": 1, ">8000": 5},
+            "otr_le_2_yuan": {"4001-8000": 0, ">8000": 2.5}
+          },
+          {
+            "id": "PTA",
+            "otr_gt_2_yuan": {"4001-8000": 2, "8001-20000": 10, ">20000": 40},
+            "otr_le_2_yuan": {"4001-8000": 0, "8001-20000": 5, ">20000": 10}
+          },
+          {
+            "id": "options",
+            "statistic_unit": "合约月份",
+            "otr_gt_2_yuan": {"4001-8000": 1, ">8000": 5},
+            "otr_le_2_yuan": {"4001-8000": 0, ">8000": 2.5}
+          }
+        ],
+        "note": "479号原文第一批不含甲醇、菜粕、菜油、白糖、PTA、短纤、花生期货。实施日汇总表已列入。官网页面本次抓取超时。",
+        "evidence_urls": [
+          "http://www.czce.com.cn/cn/gyjys/jysdt/ggytz/webinfo/2024/07/1715237246527911.htm",
+          "https://bocifco.com/newsinfo.aspx?id=49175",
+          "https://htfc.com/main/a/20240724/80166724.shtml",
+          "https://doto-futures.com/gsgga/22374.html",
+          "https://www.founderfu.com/fzzqqh_2019/details_476_83016.html"
+        ]
+      },
+      "DCE": {
+        "official_name": "申报费",
+        "notice": "大商所发〔2024〕337号",
+        "evidence_grade": "broker_relay",
+        "effective": "2024-10-24夜盘",
+        "free_up_to_messages": 4000,
+        "official_notice_fetch": "http://www.dce.com.cn/dalianshangpin/ywfw/jystz/ywtz/8605414/index.html 返回500",
+        "groups": [
+          {
+            "products": ["棕榈油", "豆粕", "鸡蛋", "苯乙烯", "乙二醇", "液化石油气", "聚丙烯", "聚氯乙烯"],
+            "otr_gt_2_yuan": {"4001-8000": 3, ">8000": 15},
+            "otr_le_2_yuan": {"4001-8000": 0, ">8000": 6}
+          },
+          {
+            "products": ["玉米", "线型低密度聚乙烯"],
+            "otr_gt_2_yuan": {"4001-8000": 2, ">8000": 10},
+            "otr_le_2_yuan": {"4001-8000": 0, ">8000": 4}
+          },
+          {
+            "products": ["黄大豆1号", "黄大豆2号", "豆油", "纤维板", "粳米", "玉米淀粉"],
+            "otr_gt_2_yuan": {"4001-8000": 1, ">8000": 5},
+            "otr_le_2_yuan": {"4001-8000": 0, ">8000": 2}
+          },
+          {
+            "products": ["铁矿石", "生猪", "焦煤", "焦炭", "胶合板"],
+            "otr_gt_2_yuan": {"4001-8000": 0.1, ">8000": 0.5},
+            "otr_le_2_yuan": {"4001-8000": 0, ">8000": 0.2}
+          },
+          {
+            "products": ["全部期权"],
+            "statistic_unit": "合约月份",
+            "otr_gt_2_yuan": {"4001-8000": 1, ">8000": 5},
+            "otr_le_2_yuan": {"4001-8000": 0, ">8000": 2}
+          }
+        ],
+        "rule_basis_evidence_urls": [
+          "https://np-newsimg.dfcfw.com/download/A2_cms_f_20250107165910548518?abc9100.pdf=&direct=1"
+        ],
+        "tier_evidence_urls": [
+          "https://doto-futures.com/gsgga/22374.html",
+          "https://www.glqh.com/jygg/46463.jhtml",
+          "https://www.founderfu.com/fzzqqh_2019/details_476_83016.html"
+        ]
+      }
+    }
+  },
+  "quant_cost_model": {
+    "formula": "client_cost = broker_trade_fee + allocated_declaration_fee - rebate_received",
+    "broker_trade_fee": "exchange_rate_for_open_or_close_today_or_close_yesterday + broker_markup",
+    "broker_markup": "由开户合同约定，没有全市场统一加收比例。",
+    "rebate_received_is_zero_when": [
+      "客户被交易所认定为高频交易者（2025-01-07起）",
+      "客户属于当年方案中的特定程序化报备客户",
+      "该品种被当年减收方案排除",
+      "期货公司合同没有约定返还"
+    ],
+    "do_not_use_member_reduction_as_client_rebate": "2024年大商所、郑商所约30%是会员层减收，且已剔除特定程序化客户，不能当成客户返还比例，也不能默认沿用到2025-2026。",
+    "intraday_round_turn_trade_fee": {
+      "equity_index": "名义本金 × (0.000023 + 0.00023)。100万名义本金约253元，隔夜来回约46元。",
+      "treasury": "日内来回3元/手，隔夜来回6元/手。",
+      "commodities": "用该合约当日平今参数。燃料油在2026-03-11至2026-06调整前后，日内来回费率可以差一个数量级。"
+    },
+    "options_versus_futures": {
+      "futures_sensitive_to": "平今加收与成交额比例",
+      "options_sensitive_to": "按月份合并的申报费、行权费；权利金不是手续费",
+      "dce_options_special": "日内来回的开仓腿和平仓腿都按日内标准"
+    },
+    "evidence_urls": [
+      "http://www.cffex.com.cn/cn/zjssf/20240701/39212.html",
+      "http://www.dce.com.cn/dce/file/2025-07-21/17530591081252c9a882b981dac5c28201982a77251d112d.pdf",
+      "https://www.shfe.com.cn/publicnotice/notice/202603/t20260309_830632.html",
+      "https://www.shfe.com.cn/publicnotice/notice/202606/t20260623_832256.html",
+      "https://www.csrc.gov.cn/csrc/c100028/c7455304/content.shtml"
+    ]
+  },
+  "comparison": [
+    {
+      "exchange": "CFFEX",
+      "name": "中国金融期货交易所",
+      "fee_units": "股指按成交额；国债和股指期权按元/手",
+      "close_today": "股指平今为开仓的10倍；国债平今免收",
+      "rebate": "减给结算会员；不得减给认定的高频交易者。2026年只减半交割费和股指期权行权费",
+      "message_fee_name": "申报费/梯度申报费",
+      "flow_fee_on_official_site": false,
+      "message_fee_highlight": "股指2026-06-01起才有免费档；国债高档50元/笔",
+      "evidence_urls": [
+        "http://www.cffex.com.cn/u/cms/www/202606/01175123xpr3.pdf",
+        "http://www.cffex.com.cn/cn/ssxz/20250107/43078.html",
+        "http://www.cffex.com.cn/cn/jystz/20251222/47020.html"
+      ]
+    },
+    {
+      "exchange": "SHFE",
+      "name": "上海期货交易所",
+      "fee_units": "元/手与成交额比例并存",
+      "close_today": "按合约通知，可免收或数倍加收，且会改回去",
+      "rebate": "减给会员；不得减给高频交易者。2026年套保手续费减半、交割暂免，高频除外",
+      "message_fee_name": "信息量申报费",
+      "flow_fee_on_official_site": false,
+      "message_fee_highlight": "4000笔内免费；A组高档50元/笔",
+      "evidence_urls": [
+        "https://www.shfe.com.cn/reports/businessdata/feeandcharges/202501/t20250102_824218.html",
+        "https://www.shfe.com.cn/publicnotice/notice/202512/t20251222_829850.html"
+      ]
+    },
+    {
+      "exchange": "CZCE",
+      "name": "郑州商品交易所",
+      "fee_units": "规则允许按成交数量、成交金额和开平数量分别计收",
+      "close_today": "开仓数量、平仓数量都是计费因素；无一份本次抓到的现行官方总表",
+      "rebate": "2024年媒体口径为成交减收30%加持仓达标10%，特定程序化客户剔除。2025-01-07起不得减给高频交易者",
+      "message_fee_name": "申报费",
+      "flow_fee_on_official_site": false,
+      "message_fee_highlight": "4000笔内免费；PTA超过2万笔且OTR>2的档为40元/笔",
+      "evidence_urls": [
+        "https://www.czce.com.cn/cn/uploadfile/2024/12/06/20241206092335583.pdf",
+        "https://www.quheqihuo.com/news/202501073788706.html",
+        "https://www.cls.cn/detail/1564822",
+        "https://doto-futures.com/gsgga/22374.html"
+      ]
+    },
+    {
+      "exchange": "DCE",
+      "name": "大连商品交易所",
+      "fee_units": "按成交数量或成交金额；可按品种、合约、交易类型区分",
+      "close_today": "期权日内来回的开仓和平仓都按日内标准",
+      "rebate": "2024年媒体口径同为30%加10%，铁矿石、焦煤、焦炭除外，特定程序化客户不参与。2025-01-07起不得减给高频交易者",
+      "message_fee_name": "申报费",
+      "flow_fee_on_official_site": false,
+      "message_fee_highlight": "同样4000笔免费；铁矿石等高档仅0.5元/笔，豆粕等为15元/笔",
+      "evidence_urls": [
+        "https://np-newsimg.dfcfw.com/download/A2_cms_f_20250107165910548518?abc9100.pdf=&direct=1",
+        "http://www.dce.com.cn/dce/file/2025-07-21/17530591081252c9a882b981dac5c28201982a77251d112d.pdf",
+        "https://m.jiemian.com/article/10646298.html",
+        "https://doto-futures.com/gsgga/22374.html"
+      ]
+    },
+    {
+      "exchange": "GFEX",
+      "name": "广州期货交易所",
+      "fee_units": "已核实品种按成交额比例",
+      "close_today": "上市基准外，活跃合约由后续通知单列",
+      "rebate": "不得减给高频交易者。2026年套保减半、交割相关费用免收，高频除外",
+      "message_fee_name": "申报费",
+      "flow_fee_on_official_site": false,
+      "message_fee_highlight": "工业硅、多晶硅高档5元/笔；碳酸锂期货高档10元/笔。交易所称2025年已全品种覆盖",
+      "evidence_urls": [
+        "http://www.gfex.com.cn/gfex/ywbf/202206/021fda81239d4664b547d93eb173c864.shtml",
+        "http://www.gfex.com.cn/gfex/tzts/202407/c7ad5fa27e0744a39babceefcbecf81f.shtml",
+        "http://www.gfex.com.cn/gfex/tzts/202512/f95f7ab5bf5d450b96eb7eecb6720437.shtml",
+        "http://www.gfex.com.cn/gfex/tzts/202601/8d4c0d886bbc494cbb6ea9e3a1dbaa5a.shtml"
+      ]
+    }
+  ],
+  "unverified": [
+    "2025和2026年度成交减收、持仓减收的具体百分比",
+    "上期所、广期所、中金所2024年减收百分比",
+    "各所高频交易者的笔数和频率门槛",
+    "郑商所、大商所2026年12月全品种开仓/平今官方总表",
+    "广期所铂、钯、氢氧化锂的申报费分档",
+    "任何期货公司向客户返还的具体比例"
+  ]
+}

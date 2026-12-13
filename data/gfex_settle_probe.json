@@ -1,0 +1,42 @@
+
+
+
+
+<!DOCTYPE HTML>
+<html style="overflow-y:hidden;">
+<head>
+<meta charset="utf-8">
+<meta name="renderer" content="webkit|ie-comp|ie-stand">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+<!--[if lt IE 9]>
+<script type="text/javascript" src="/res/ui/js/html5.js"></script>
+<script type="text/javascript" src="/res/ui/js/respond.min.js"></script>
+<script type="text/javascript" src="/res/ui/js/PIE_IE678.js"></script>
+<![endif]-->
+<link href="/res/ui/css/H-ui.css" rel="stylesheet" type="text/css" />
+<link href="/res/ui/css/H-ui.admin.css" rel="stylesheet" type="text/css" />
+<link type="text/css" rel="stylesheet" href="/res/ui/font/font-awesome.min.css"/>
+<!--[if IE 7]>
+<link href="/res/ui/font/font-awesome-ie7.min.css" rel="stylesheet" type="text/css" />
+<![endif]-->
+<!--[if IE 6]>
+<script type="text/javascript" src="/res/ui/js/DD_belatedPNG_0.0.8a-min.js" ></script>
+<script>DD_belatedPNG.fix('*');</script>
+<![endif]-->
+<style>
+.display{
+	display: none;
+}
+.page-404{color:#afb5bf;padding-top:60px;padding-bottom:90px}.page-404 .error-title{font-size:80px}.page-404 .error-title .iconfont{font-size:80px}.page-404 .error-description{font-size:24px}.page-404 .error-info{font-size:14px}
+</style>
+<title>错误页面</title>
+</head>
+<body style="overflow:hidden">
+<article class="page-404 minWP text-c">
+		<p class="error-description">不好意思，您访问页面出错了~</p>
+	</article>
+
+</body>
+</html>

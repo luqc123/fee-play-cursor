@@ -1,0 +1,4393 @@
+[
+  {
+    "id": "CFFEX:IC:futures",
+    "exchange": "CFFEX",
+    "product_code": "IC",
+    "product_name": "中证500股指期货",
+    "instrument_type": "futures",
+    "multiplier": 200,
+    "tick_size": 0.2,
+    "as_of": "20261127",
+    "ref_symbol": "IC2706",
+    "margin_long": 0.12,
+    "margin_short": 0.12,
+    "fee_open": {
+      "type": "rate",
+      "value": 2.3e-05
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 2.3e-05
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 0.00023
+    },
+    "close_today_rate_pct": 1000.0,
+    "notes": "平今仓收取率 1000.0%（相对开仓手续费）",
+    "data_quality": "official",
+    "source_urls": [
+      "http://www.cffex.com.cn/cn/jscs.html",
+      "http://www.cffex.com.cn/sj/jscs/202611/23/20261123_1.csv"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CFFEX:IF:futures",
+    "exchange": "CFFEX",
+    "product_code": "IF",
+    "product_name": "沪深300股指期货",
+    "instrument_type": "futures",
+    "multiplier": 300,
+    "tick_size": 0.2,
+    "as_of": "20261127",
+    "ref_symbol": "IF2706",
+    "margin_long": 0.12,
+    "margin_short": 0.12,
+    "fee_open": {
+      "type": "rate",
+      "value": 2.3e-05
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 2.3e-05
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 0.00023
+    },
+    "close_today_rate_pct": 1000.0,
+    "notes": "平今仓收取率 1000.0%（相对开仓手续费）",
+    "data_quality": "official",
+    "source_urls": [
+      "http://www.cffex.com.cn/cn/jscs.html",
+      "http://www.cffex.com.cn/sj/jscs/202611/23/20261123_1.csv"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CFFEX:IH:futures",
+    "exchange": "CFFEX",
+    "product_code": "IH",
+    "product_name": "上证50股指期货",
+    "instrument_type": "futures",
+    "multiplier": 300,
+    "tick_size": 0.2,
+    "as_of": "20261127",
+    "ref_symbol": "IH2706",
+    "margin_long": 0.12,
+    "margin_short": 0.12,
+    "fee_open": {
+      "type": "rate",
+      "value": 2.3e-05
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 2.3e-05
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 0.00023
+    },
+    "close_today_rate_pct": 1000.0,
+    "notes": "平今仓收取率 1000.0%（相对开仓手续费）",
+    "data_quality": "official",
+    "source_urls": [
+      "http://www.cffex.com.cn/cn/jscs.html",
+      "http://www.cffex.com.cn/sj/jscs/202611/23/20261123_1.csv"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CFFEX:IM:futures",
+    "exchange": "CFFEX",
+    "product_code": "IM",
+    "product_name": "中证1000股指期货",
+    "instrument_type": "futures",
+    "multiplier": 200,
+    "tick_size": 0.2,
+    "as_of": "20261127",
+    "ref_symbol": "IM2706",
+    "margin_long": 0.12,
+    "margin_short": 0.12,
+    "fee_open": {
+      "type": "rate",
+      "value": 2.3e-05
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 2.3e-05
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 0.00023
+    },
+    "close_today_rate_pct": 1000.0,
+    "notes": "平今仓收取率 1000.0%（相对开仓手续费）",
+    "data_quality": "official",
+    "source_urls": [
+      "http://www.cffex.com.cn/cn/jscs.html",
+      "http://www.cffex.com.cn/sj/jscs/202611/23/20261123_1.csv"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CFFEX:T:futures",
+    "exchange": "CFFEX",
+    "product_code": "T",
+    "product_name": "10年期国债期货",
+    "instrument_type": "futures",
+    "multiplier": 10000,
+    "tick_size": 0.005,
+    "as_of": "20261127",
+    "ref_symbol": "T2706",
+    "margin_long": 0.02,
+    "margin_short": 0.02,
+    "fee_open": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": 0.0,
+    "notes": "平今仓收取率 0.0%（相对开仓手续费）",
+    "data_quality": "official",
+    "source_urls": [
+      "http://www.cffex.com.cn/cn/jscs.html",
+      "http://www.cffex.com.cn/sj/jscs/202611/23/20261123_1.csv"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CFFEX:TF:futures",
+    "exchange": "CFFEX",
+    "product_code": "TF",
+    "product_name": "5年期国债期货",
+    "instrument_type": "futures",
+    "multiplier": 10000,
+    "tick_size": 0.005,
+    "as_of": "20261127",
+    "ref_symbol": "TF2706",
+    "margin_long": 0.012,
+    "margin_short": 0.012,
+    "fee_open": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": 0.0,
+    "notes": "平今仓收取率 0.0%（相对开仓手续费）",
+    "data_quality": "official",
+    "source_urls": [
+      "http://www.cffex.com.cn/cn/jscs.html",
+      "http://www.cffex.com.cn/sj/jscs/202611/23/20261123_1.csv"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CFFEX:TL:futures",
+    "exchange": "CFFEX",
+    "product_code": "TL",
+    "product_name": "30年期国债期货",
+    "instrument_type": "futures",
+    "multiplier": 10000,
+    "tick_size": 0.01,
+    "as_of": "20261127",
+    "ref_symbol": "TL2706",
+    "margin_long": 0.035,
+    "margin_short": 0.035,
+    "fee_open": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": 0.0,
+    "notes": "平今仓收取率 0.0%（相对开仓手续费）",
+    "data_quality": "official",
+    "source_urls": [
+      "http://www.cffex.com.cn/cn/jscs.html",
+      "http://www.cffex.com.cn/sj/jscs/202611/23/20261123_1.csv"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CFFEX:TS:futures",
+    "exchange": "CFFEX",
+    "product_code": "TS",
+    "product_name": "2年期国债期货",
+    "instrument_type": "futures",
+    "multiplier": 20000,
+    "tick_size": 0.002,
+    "as_of": "20261127",
+    "ref_symbol": "TS2706",
+    "margin_long": 0.005,
+    "margin_short": 0.005,
+    "fee_open": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": 0.0,
+    "notes": "平今仓收取率 0.0%（相对开仓手续费）",
+    "data_quality": "official",
+    "source_urls": [
+      "http://www.cffex.com.cn/cn/jscs.html",
+      "http://www.cffex.com.cn/sj/jscs/202611/23/20261123_1.csv"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CFFEX:HO:options",
+    "exchange": "CFFEX",
+    "product_code": "HO",
+    "product_name": "上证50股指期权",
+    "instrument_type": "options",
+    "multiplier": 100,
+    "tick_size": 0.2,
+    "as_of": "20261127",
+    "ref_symbol": "HO2709",
+    "margin_long": 0.12,
+    "fee_open": {
+      "type": "fixed",
+      "value": 15.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 15.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 15.0
+    },
+    "close_today_rate_pct": 100.0,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "notes": "平今仓收取率 100.0%；行权/履约另计",
+    "data_quality": "official",
+    "source_urls": [
+      "http://www.cffex.com.cn/cn/jscs.html",
+      "http://www.cffex.com.cn/sj/jscs/202611/23/20261123_1.csv"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CFFEX:IO:options",
+    "exchange": "CFFEX",
+    "product_code": "IO",
+    "product_name": "沪深300股指期权",
+    "instrument_type": "options",
+    "multiplier": 100,
+    "tick_size": 0.2,
+    "as_of": "20261127",
+    "ref_symbol": "IO2709",
+    "margin_long": 0.12,
+    "fee_open": {
+      "type": "fixed",
+      "value": 15.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 15.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 15.0
+    },
+    "close_today_rate_pct": 100.0,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "notes": "平今仓收取率 100.0%；行权/履约另计",
+    "data_quality": "official",
+    "source_urls": [
+      "http://www.cffex.com.cn/cn/jscs.html",
+      "http://www.cffex.com.cn/sj/jscs/202611/23/20261123_1.csv"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CFFEX:MO:options",
+    "exchange": "CFFEX",
+    "product_code": "MO",
+    "product_name": "中证1000股指期权",
+    "instrument_type": "options",
+    "multiplier": 100,
+    "tick_size": 0.2,
+    "as_of": "20261127",
+    "ref_symbol": "MO2709",
+    "margin_long": 0.12,
+    "fee_open": {
+      "type": "fixed",
+      "value": 15.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 15.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 15.0
+    },
+    "close_today_rate_pct": 100.0,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "notes": "平今仓收取率 100.0%；行权/履约另计",
+    "data_quality": "official",
+    "source_urls": [
+      "http://www.cffex.com.cn/cn/jscs.html",
+      "http://www.cffex.com.cn/sj/jscs/202611/23/20261123_1.csv"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:AP:futures",
+    "exchange": "CZCE",
+    "product_code": "AP",
+    "product_name": "苹果",
+    "instrument_type": "futures",
+    "multiplier": 10,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": 0.09,
+    "margin_short": 0.09,
+    "fee_open": {
+      "type": "fixed",
+      "value": 5.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 5.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 10.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:CF:futures",
+    "exchange": "CZCE",
+    "product_code": "CF",
+    "product_name": "棉花",
+    "instrument_type": "futures",
+    "multiplier": 5,
+    "tick_size": 5,
+    "as_of": "20261211",
+    "margin_long": 0.07,
+    "margin_short": 0.07,
+    "fee_open": {
+      "type": "fixed",
+      "value": 4.3
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 4.3
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:CJ:futures",
+    "exchange": "CZCE",
+    "product_code": "CJ",
+    "product_name": "红枣",
+    "instrument_type": "futures",
+    "multiplier": 5,
+    "tick_size": 5,
+    "as_of": "20261211",
+    "margin_long": 0.08,
+    "margin_short": 0.08,
+    "fee_open": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:CY:futures",
+    "exchange": "CZCE",
+    "product_code": "CY",
+    "product_name": "棉纱",
+    "instrument_type": "futures",
+    "multiplier": 5,
+    "tick_size": 5,
+    "as_of": "20261211",
+    "margin_long": 0.05,
+    "margin_short": 0.05,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:FG:futures",
+    "exchange": "CZCE",
+    "product_code": "FG",
+    "product_name": "玻璃",
+    "instrument_type": "futures",
+    "multiplier": 20,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": 0.09,
+    "margin_short": 0.09,
+    "fee_open": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:JR:futures",
+    "exchange": "CZCE",
+    "product_code": "JR",
+    "product_name": "JR",
+    "instrument_type": "futures",
+    "multiplier": null,
+    "tick_size": null,
+    "as_of": "20261211",
+    "margin_long": 0.15,
+    "margin_short": 0.15,
+    "fee_open": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:MA:futures",
+    "exchange": "CZCE",
+    "product_code": "MA",
+    "product_name": "甲醇",
+    "instrument_type": "futures",
+    "multiplier": 10,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": 0.07,
+    "margin_short": 0.07,
+    "fee_open": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:OI:futures",
+    "exchange": "CZCE",
+    "product_code": "OI",
+    "product_name": "菜籽油",
+    "instrument_type": "futures",
+    "multiplier": 10,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": 0.07,
+    "margin_short": 0.07,
+    "fee_open": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:PF:futures",
+    "exchange": "CZCE",
+    "product_code": "PF",
+    "product_name": "短纤",
+    "instrument_type": "futures",
+    "multiplier": 5,
+    "tick_size": 2,
+    "as_of": "20261211",
+    "margin_long": 0.07,
+    "margin_short": 0.07,
+    "fee_open": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:PK:futures",
+    "exchange": "CZCE",
+    "product_code": "PK",
+    "product_name": "花生",
+    "instrument_type": "futures",
+    "multiplier": 5,
+    "tick_size": 2,
+    "as_of": "20261211",
+    "margin_long": 0.07,
+    "margin_short": 0.07,
+    "fee_open": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:PL:futures",
+    "exchange": "CZCE",
+    "product_code": "PL",
+    "product_name": "丙烯",
+    "instrument_type": "futures",
+    "multiplier": 5,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": 0.07,
+    "margin_short": 0.07,
+    "fee_open": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:PM:futures",
+    "exchange": "CZCE",
+    "product_code": "PM",
+    "product_name": "PM",
+    "instrument_type": "futures",
+    "multiplier": null,
+    "tick_size": null,
+    "as_of": "20261211",
+    "margin_long": 0.15,
+    "margin_short": 0.15,
+    "fee_open": {
+      "type": "fixed",
+      "value": 30.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 30.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 30.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:PR:futures",
+    "exchange": "CZCE",
+    "product_code": "PR",
+    "product_name": "瓶片",
+    "instrument_type": "futures",
+    "multiplier": 15,
+    "tick_size": 2,
+    "as_of": "20261211",
+    "margin_long": 0.07,
+    "margin_short": 0.07,
+    "fee_open": {
+      "type": "rate",
+      "value": 5e-05
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 5e-05
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:PX:futures",
+    "exchange": "CZCE",
+    "product_code": "PX",
+    "product_name": "对二甲苯",
+    "instrument_type": "futures",
+    "multiplier": 5,
+    "tick_size": 2,
+    "as_of": "20261211",
+    "margin_long": 0.07,
+    "margin_short": 0.07,
+    "fee_open": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:RI:futures",
+    "exchange": "CZCE",
+    "product_code": "RI",
+    "product_name": "RI",
+    "instrument_type": "futures",
+    "multiplier": null,
+    "tick_size": null,
+    "as_of": "20261211",
+    "margin_long": 0.15,
+    "margin_short": 0.15,
+    "fee_open": {
+      "type": "fixed",
+      "value": 2.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 2.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 2.5
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:RM:futures",
+    "exchange": "CZCE",
+    "product_code": "RM",
+    "product_name": "菜籽粕",
+    "instrument_type": "futures",
+    "multiplier": 10,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": 0.07,
+    "margin_short": 0.07,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:RS:futures",
+    "exchange": "CZCE",
+    "product_code": "RS",
+    "product_name": "RS",
+    "instrument_type": "futures",
+    "multiplier": null,
+    "tick_size": null,
+    "as_of": "20261211",
+    "margin_long": 0.08,
+    "margin_short": 0.08,
+    "fee_open": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:SA:futures",
+    "exchange": "CZCE",
+    "product_code": "SA",
+    "product_name": "纯碱",
+    "instrument_type": "futures",
+    "multiplier": 20,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": 0.08,
+    "margin_short": 0.08,
+    "fee_open": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:SF:futures",
+    "exchange": "CZCE",
+    "product_code": "SF",
+    "product_name": "硅铁",
+    "instrument_type": "futures",
+    "multiplier": 5,
+    "tick_size": 2,
+    "as_of": "20261211",
+    "margin_long": 0.07,
+    "margin_short": 0.07,
+    "fee_open": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:SH:futures",
+    "exchange": "CZCE",
+    "product_code": "SH",
+    "product_name": "烧碱",
+    "instrument_type": "futures",
+    "multiplier": 30,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": 0.08,
+    "margin_short": 0.08,
+    "fee_open": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:SM:futures",
+    "exchange": "CZCE",
+    "product_code": "SM",
+    "product_name": "锰硅",
+    "instrument_type": "futures",
+    "multiplier": 5,
+    "tick_size": 2,
+    "as_of": "20261211",
+    "margin_long": 0.07,
+    "margin_short": 0.07,
+    "fee_open": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:SO:futures",
+    "exchange": "CZCE",
+    "product_code": "SO",
+    "product_name": "SO",
+    "instrument_type": "futures",
+    "multiplier": null,
+    "tick_size": null,
+    "as_of": "20261211",
+    "margin_long": 0.08,
+    "margin_short": 0.08,
+    "fee_open": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:SR:futures",
+    "exchange": "CZCE",
+    "product_code": "SR",
+    "product_name": "白糖",
+    "instrument_type": "futures",
+    "multiplier": 10,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": 0.06,
+    "margin_short": 0.06,
+    "fee_open": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:TA:futures",
+    "exchange": "CZCE",
+    "product_code": "TA",
+    "product_name": "PTA",
+    "instrument_type": "futures",
+    "multiplier": 5,
+    "tick_size": 2,
+    "as_of": "20261211",
+    "margin_long": 0.07,
+    "margin_short": 0.07,
+    "fee_open": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:UR:futures",
+    "exchange": "CZCE",
+    "product_code": "UR",
+    "product_name": "尿素",
+    "instrument_type": "futures",
+    "multiplier": 20,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": 0.08,
+    "margin_short": 0.08,
+    "fee_open": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:WH:futures",
+    "exchange": "CZCE",
+    "product_code": "WH",
+    "product_name": "WH",
+    "instrument_type": "futures",
+    "multiplier": null,
+    "tick_size": null,
+    "as_of": "20261211",
+    "margin_long": 0.15,
+    "margin_short": 0.15,
+    "fee_open": {
+      "type": "fixed",
+      "value": 30.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 30.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 30.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:ZC:futures",
+    "exchange": "CZCE",
+    "product_code": "ZC",
+    "product_name": "动力煤",
+    "instrument_type": "futures",
+    "multiplier": 100,
+    "tick_size": 0.2,
+    "as_of": "20261211",
+    "margin_long": 0.5,
+    "margin_short": 0.5,
+    "fee_open": {
+      "type": "fixed",
+      "value": 150.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 150.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 150.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:AP:options",
+    "exchange": "CZCE",
+    "product_code": "AP",
+    "product_name": "苹果",
+    "instrument_type": "options",
+    "multiplier": 10,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:AP:options",
+    "exchange": "CZCE",
+    "product_code": "AP",
+    "product_name": "苹果期权",
+    "instrument_type": "options",
+    "multiplier": 10,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:CF:options",
+    "exchange": "CZCE",
+    "product_code": "CF",
+    "product_name": "棉花",
+    "instrument_type": "options",
+    "multiplier": 5,
+    "tick_size": 5,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:CF:options",
+    "exchange": "CZCE",
+    "product_code": "CF",
+    "product_name": "棉花期权",
+    "instrument_type": "options",
+    "multiplier": 5,
+    "tick_size": 5,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:CJ:options",
+    "exchange": "CZCE",
+    "product_code": "CJ",
+    "product_name": "红枣",
+    "instrument_type": "options",
+    "multiplier": 5,
+    "tick_size": 5,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:CJ:options",
+    "exchange": "CZCE",
+    "product_code": "CJ",
+    "product_name": "红枣期权",
+    "instrument_type": "options",
+    "multiplier": 5,
+    "tick_size": 5,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:FG:options",
+    "exchange": "CZCE",
+    "product_code": "FG",
+    "product_name": "玻璃",
+    "instrument_type": "options",
+    "multiplier": 20,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:FG:options",
+    "exchange": "CZCE",
+    "product_code": "FG",
+    "product_name": "玻璃期权",
+    "instrument_type": "options",
+    "multiplier": 20,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:MA:options",
+    "exchange": "CZCE",
+    "product_code": "MA",
+    "product_name": "甲醇",
+    "instrument_type": "options",
+    "multiplier": 10,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:MA:options",
+    "exchange": "CZCE",
+    "product_code": "MA",
+    "product_name": "甲醇期权",
+    "instrument_type": "options",
+    "multiplier": 10,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:OI:options",
+    "exchange": "CZCE",
+    "product_code": "OI",
+    "product_name": "菜籽油",
+    "instrument_type": "options",
+    "multiplier": 10,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:OI:options",
+    "exchange": "CZCE",
+    "product_code": "OI",
+    "product_name": "菜籽油期权",
+    "instrument_type": "options",
+    "multiplier": 10,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:PF:options",
+    "exchange": "CZCE",
+    "product_code": "PF",
+    "product_name": "短纤",
+    "instrument_type": "options",
+    "multiplier": 5,
+    "tick_size": 2,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:PF:options",
+    "exchange": "CZCE",
+    "product_code": "PF",
+    "product_name": "短纤期权",
+    "instrument_type": "options",
+    "multiplier": 5,
+    "tick_size": 2,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:PK:options",
+    "exchange": "CZCE",
+    "product_code": "PK",
+    "product_name": "花生",
+    "instrument_type": "options",
+    "multiplier": 5,
+    "tick_size": 2,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 0.8
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 0.8
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 0.8
+    },
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:PK:options",
+    "exchange": "CZCE",
+    "product_code": "PK",
+    "product_name": "花生期权",
+    "instrument_type": "options",
+    "multiplier": 5,
+    "tick_size": 2,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 0.8
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 0.8
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 0.8
+    },
+    "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:PL:options",
+    "exchange": "CZCE",
+    "product_code": "PL",
+    "product_name": "丙烯",
+    "instrument_type": "options",
+    "multiplier": 5,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:PL:options",
+    "exchange": "CZCE",
+    "product_code": "PL",
+    "product_name": "丙烯期权",
+    "instrument_type": "options",
+    "multiplier": 5,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:PR:options",
+    "exchange": "CZCE",
+    "product_code": "PR",
+    "product_name": "瓶片",
+    "instrument_type": "options",
+    "multiplier": 15,
+    "tick_size": 2,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:PR:options",
+    "exchange": "CZCE",
+    "product_code": "PR",
+    "product_name": "瓶片期权",
+    "instrument_type": "options",
+    "multiplier": 15,
+    "tick_size": 2,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:PX:options",
+    "exchange": "CZCE",
+    "product_code": "PX",
+    "product_name": "对二甲苯",
+    "instrument_type": "options",
+    "multiplier": 5,
+    "tick_size": 2,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:PX:options",
+    "exchange": "CZCE",
+    "product_code": "PX",
+    "product_name": "对二甲苯期权",
+    "instrument_type": "options",
+    "multiplier": 5,
+    "tick_size": 2,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:RM:options",
+    "exchange": "CZCE",
+    "product_code": "RM",
+    "product_name": "菜籽粕",
+    "instrument_type": "options",
+    "multiplier": 10,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 0.8
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 0.8
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 0.8
+    },
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:RM:options",
+    "exchange": "CZCE",
+    "product_code": "RM",
+    "product_name": "菜籽粕期权",
+    "instrument_type": "options",
+    "multiplier": 10,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 0.8
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 0.8
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 0.8
+    },
+    "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:SA:options",
+    "exchange": "CZCE",
+    "product_code": "SA",
+    "product_name": "纯碱",
+    "instrument_type": "options",
+    "multiplier": 20,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:SA:options",
+    "exchange": "CZCE",
+    "product_code": "SA",
+    "product_name": "纯碱期权",
+    "instrument_type": "options",
+    "multiplier": 20,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:SF:options",
+    "exchange": "CZCE",
+    "product_code": "SF",
+    "product_name": "硅铁",
+    "instrument_type": "options",
+    "multiplier": 5,
+    "tick_size": 2,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:SF:options",
+    "exchange": "CZCE",
+    "product_code": "SF",
+    "product_name": "硅铁期权",
+    "instrument_type": "options",
+    "multiplier": 5,
+    "tick_size": 2,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:SH:options",
+    "exchange": "CZCE",
+    "product_code": "SH",
+    "product_name": "烧碱",
+    "instrument_type": "options",
+    "multiplier": 30,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:SH:options",
+    "exchange": "CZCE",
+    "product_code": "SH",
+    "product_name": "烧碱期权",
+    "instrument_type": "options",
+    "multiplier": 30,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:SM:options",
+    "exchange": "CZCE",
+    "product_code": "SM",
+    "product_name": "锰硅",
+    "instrument_type": "options",
+    "multiplier": 5,
+    "tick_size": 2,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:SM:options",
+    "exchange": "CZCE",
+    "product_code": "SM",
+    "product_name": "锰硅期权",
+    "instrument_type": "options",
+    "multiplier": 5,
+    "tick_size": 2,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:SO:options",
+    "exchange": "CZCE",
+    "product_code": "SO",
+    "product_name": "SO",
+    "instrument_type": "options",
+    "multiplier": null,
+    "tick_size": null,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:SO:options",
+    "exchange": "CZCE",
+    "product_code": "SO",
+    "product_name": "SO期权",
+    "instrument_type": "options",
+    "multiplier": null,
+    "tick_size": null,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:SR:options",
+    "exchange": "CZCE",
+    "product_code": "SR",
+    "product_name": "白糖",
+    "instrument_type": "options",
+    "multiplier": 10,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:SR:options",
+    "exchange": "CZCE",
+    "product_code": "SR",
+    "product_name": "白糖期权",
+    "instrument_type": "options",
+    "multiplier": 10,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:TA:options",
+    "exchange": "CZCE",
+    "product_code": "TA",
+    "product_name": "PTA",
+    "instrument_type": "options",
+    "multiplier": 5,
+    "tick_size": 2,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:TA:options",
+    "exchange": "CZCE",
+    "product_code": "TA",
+    "product_name": "PTA期权",
+    "instrument_type": "options",
+    "multiplier": 5,
+    "tick_size": 2,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 0.5
+    },
+    "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:UR:options",
+    "exchange": "CZCE",
+    "product_code": "UR",
+    "product_name": "尿素",
+    "instrument_type": "options",
+    "multiplier": 20,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:UR:options",
+    "exchange": "CZCE",
+    "product_code": "UR",
+    "product_name": "尿素期权",
+    "instrument_type": "options",
+    "multiplier": 20,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:ZC:options",
+    "exchange": "CZCE",
+    "product_code": "ZC",
+    "product_name": "动力煤",
+    "instrument_type": "options",
+    "multiplier": 100,
+    "tick_size": 0.2,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 150.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 150.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 150.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 150.0
+    },
+    "notes": null,
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "CZCE:ZC:options",
+    "exchange": "CZCE",
+    "product_code": "ZC",
+    "product_name": "动力煤期权",
+    "instrument_type": "options",
+    "multiplier": 100,
+    "tick_size": 0.2,
+    "as_of": "20261211",
+    "margin_long": null,
+    "margin_short": null,
+    "fee_open": {
+      "type": "fixed",
+      "value": 150.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 150.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 150.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": {
+      "type": "fixed",
+      "value": 150.0
+    },
+    "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "DCE:a:futures",
+    "exchange": "DCE",
+    "product_code": "a",
+    "product_name": "黄大豆1号",
+    "instrument_type": "futures",
+    "multiplier": 10,
+    "tick_size": 1,
+    "as_of": "20261213",
+    "margin_long": 0.07,
+    "margin_short": 0.07,
+    "fee_open": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": "交易所标准约2元/手量级；期货公司公示常为8-10元含加收",
+    "data_quality": "broker_proxy",
+    "source_urls": [
+      "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+      "https://appfz.sywgqh.com.cn/Pc/Aboutus/Public_Info/sxfgs"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "DCE:c:futures",
+    "exchange": "DCE",
+    "product_code": "c",
+    "product_name": "玉米",
+    "instrument_type": "futures",
+    "multiplier": 10,
+    "tick_size": 1,
+    "as_of": "20261213",
+    "margin_long": 0.07,
+    "margin_short": 0.07,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.2
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.2
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 1.2
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": "交易所官网动态接口未拿到时，用期货公司公示中的交易所口径整理；实际以交易所当日参数为准",
+    "data_quality": "broker_proxy",
+    "source_urls": [
+      "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+      "https://appfz.sywgqh.com.cn/Pc/Aboutus/Public_Info/sxfgs"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "DCE:cs:futures",
+    "exchange": "DCE",
+    "product_code": "cs",
+    "product_name": "玉米淀粉",
+    "instrument_type": "futures",
+    "multiplier": 10,
+    "tick_size": 1,
+    "as_of": "20261213",
+    "margin_long": 0.06,
+    "margin_short": 0.06,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": "交易所官网动态接口未拿到时，用期货公司公示中的交易所口径整理；实际以交易所当日参数为准",
+    "data_quality": "broker_proxy",
+    "source_urls": [
+      "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+      "https://appfz.sywgqh.com.cn/Pc/Aboutus/Public_Info/sxfgs"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "DCE:eb:futures",
+    "exchange": "DCE",
+    "product_code": "eb",
+    "product_name": "苯乙烯",
+    "instrument_type": "futures",
+    "multiplier": 5,
+    "tick_size": 1,
+    "as_of": "20261213",
+    "margin_long": 0.07,
+    "margin_short": 0.07,
+    "fee_open": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": "交易所官网动态接口未拿到时，用期货公司公示中的交易所口径整理；实际以交易所当日参数为准",
+    "data_quality": "broker_proxy",
+    "source_urls": [
+      "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+      "https://appfz.sywgqh.com.cn/Pc/Aboutus/Public_Info/sxfgs"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "DCE:eg:futures",
+    "exchange": "DCE",
+    "product_code": "eg",
+    "product_name": "乙二醇",
+    "instrument_type": "futures",
+    "multiplier": 10,
+    "tick_size": 1,
+    "as_of": "20261213",
+    "margin_long": 0.08,
+    "margin_short": 0.08,
+    "fee_open": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": "交易所官网动态接口未拿到时，用期货公司公示中的交易所口径整理；实际以交易所当日参数为准",
+    "data_quality": "broker_proxy",
+    "source_urls": [
+      "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+      "https://appfz.sywgqh.com.cn/Pc/Aboutus/Public_Info/sxfgs"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "DCE:i:futures",
+    "exchange": "DCE",
+    "product_code": "i",
+    "product_name": "铁矿石",
+    "instrument_type": "futures",
+    "multiplier": 100,
+    "tick_size": 0.5,
+    "as_of": "20261213",
+    "margin_long": 0.11,
+    "margin_short": 0.11,
+    "fee_open": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": "交易所官网动态接口未拿到时，用期货公司公示中的交易所口径整理；实际以交易所当日参数为准",
+    "data_quality": "broker_proxy",
+    "source_urls": [
+      "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+      "https://appfz.sywgqh.com.cn/Pc/Aboutus/Public_Info/sxfgs"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "DCE:j:futures",
+    "exchange": "DCE",
+    "product_code": "j",
+    "product_name": "焦炭",
+    "instrument_type": "futures",
+    "multiplier": 100,
+    "tick_size": 0.5,
+    "as_of": "20261213",
+    "margin_long": 0.12,
+    "margin_short": 0.12,
+    "fee_open": {
+      "type": "rate",
+      "value": 0.00014
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 0.00014
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 0.00014
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": "大商所：日内开仓+平今均按平今标准；焦炭日内常高于非日内",
+    "data_quality": "broker_proxy",
+    "source_urls": [
+      "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+      "https://appfz.sywgqh.com.cn/Pc/Aboutus/Public_Info/sxfgs"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "DCE:jd:futures",
+    "exchange": "DCE",
+    "product_code": "jd",
+    "product_name": "鸡蛋",
+    "instrument_type": "futures",
+    "multiplier": 10,
+    "tick_size": 1,
+    "as_of": "20261213",
+    "margin_long": 0.08,
+    "margin_short": 0.08,
+    "fee_open": {
+      "type": "rate",
+      "value": 0.00015
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 0.00015
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 0.00015
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": "交易所官网动态接口未拿到时，用期货公司公示中的交易所口径整理；实际以交易所当日参数为准",
+    "data_quality": "broker_proxy",
+    "source_urls": [
+      "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+      "https://appfz.sywgqh.com.cn/Pc/Aboutus/Public_Info/sxfgs"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "DCE:jm:futures",
+    "exchange": "DCE",
+    "product_code": "jm",
+    "product_name": "焦煤",
+    "instrument_type": "futures",
+    "multiplier": 60,
+    "tick_size": 0.5,
+    "as_of": "20261213",
+    "margin_long": 0.12,
+    "margin_short": 0.12,
+    "fee_open": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": "交易所官网动态接口未拿到时，用期货公司公示中的交易所口径整理；实际以交易所当日参数为准",
+    "data_quality": "broker_proxy",
+    "source_urls": [
+      "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+      "https://appfz.sywgqh.com.cn/Pc/Aboutus/Public_Info/sxfgs"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "DCE:l:futures",
+    "exchange": "DCE",
+    "product_code": "l",
+    "product_name": "聚乙烯",
+    "instrument_type": "futures",
+    "multiplier": 5,
+    "tick_size": 1,
+    "as_of": "20261213",
+    "margin_long": 0.07,
+    "margin_short": 0.07,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": "交易所官网动态接口未拿到时，用期货公司公示中的交易所口径整理；实际以交易所当日参数为准",
+    "data_quality": "broker_proxy",
+    "source_urls": [
+      "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+      "https://appfz.sywgqh.com.cn/Pc/Aboutus/Public_Info/sxfgs"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "DCE:lg:futures",
+    "exchange": "DCE",
+    "product_code": "lg",
+    "product_name": "原木",
+    "instrument_type": "futures",
+    "multiplier": 90,
+    "tick_size": 0.5,
+    "as_of": "20261213",
+    "margin_long": 0.08,
+    "margin_short": 0.08,
+    "fee_open": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": "交易所官网动态接口未拿到时，用期货公司公示中的交易所口径整理；实际以交易所当日参数为准",
+    "data_quality": "broker_proxy",
+    "source_urls": [
+      "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+      "https://appfz.sywgqh.com.cn/Pc/Aboutus/Public_Info/sxfgs"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "DCE:lh:futures",
+    "exchange": "DCE",
+    "product_code": "lh",
+    "product_name": "生猪",
+    "instrument_type": "futures",
+    "multiplier": 16,
+    "tick_size": 5,
+    "as_of": "20261213",
+    "margin_long": 0.08,
+    "margin_short": 0.08,
+    "fee_open": {
+      "type": "rate",
+      "value": 0.0002
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 0.0002
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 0.0002
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": "生猪日内手续费显著高于非日内（公司公示常至千分之一量级）",
+    "data_quality": "broker_proxy",
+    "source_urls": [
+      "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+      "https://appfz.sywgqh.com.cn/Pc/Aboutus/Public_Info/sxfgs"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "DCE:m:futures",
+    "exchange": "DCE",
+    "product_code": "m",
+    "product_name": "豆粕",
+    "instrument_type": "futures",
+    "multiplier": 10,
+    "tick_size": 1,
+    "as_of": "20261213",
+    "margin_long": 0.07,
+    "margin_short": 0.07,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": "交易所官网动态接口未拿到时，用期货公司公示中的交易所口径整理；实际以交易所当日参数为准",
+    "data_quality": "broker_proxy",
+    "source_urls": [
+      "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+      "https://appfz.sywgqh.com.cn/Pc/Aboutus/Public_Info/sxfgs"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "DCE:p:futures",
+    "exchange": "DCE",
+    "product_code": "p",
+    "product_name": "棕榈油",
+    "instrument_type": "futures",
+    "multiplier": 10,
+    "tick_size": 2,
+    "as_of": "20261213",
+    "margin_long": 0.08,
+    "margin_short": 0.08,
+    "fee_open": {
+      "type": "fixed",
+      "value": 2.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 2.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 2.5
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": "交易所官网动态接口未拿到时，用期货公司公示中的交易所口径整理；实际以交易所当日参数为准",
+    "data_quality": "broker_proxy",
+    "source_urls": [
+      "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+      "https://appfz.sywgqh.com.cn/Pc/Aboutus/Public_Info/sxfgs"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "DCE:pg:futures",
+    "exchange": "DCE",
+    "product_code": "pg",
+    "product_name": "液化石油气",
+    "instrument_type": "futures",
+    "multiplier": 20,
+    "tick_size": 1,
+    "as_of": "20261213",
+    "margin_long": 0.08,
+    "margin_short": 0.08,
+    "fee_open": {
+      "type": "fixed",
+      "value": 6.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 6.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 6.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": "交易所官网动态接口未拿到时，用期货公司公示中的交易所口径整理；实际以交易所当日参数为准",
+    "data_quality": "broker_proxy",
+    "source_urls": [
+      "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+      "https://appfz.sywgqh.com.cn/Pc/Aboutus/Public_Info/sxfgs"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "DCE:pp:futures",
+    "exchange": "DCE",
+    "product_code": "pp",
+    "product_name": "聚丙烯",
+    "instrument_type": "futures",
+    "multiplier": 5,
+    "tick_size": 1,
+    "as_of": "20261213",
+    "margin_long": 0.07,
+    "margin_short": 0.07,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": "交易所官网动态接口未拿到时，用期货公司公示中的交易所口径整理；实际以交易所当日参数为准",
+    "data_quality": "broker_proxy",
+    "source_urls": [
+      "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+      "https://appfz.sywgqh.com.cn/Pc/Aboutus/Public_Info/sxfgs"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "DCE:v:futures",
+    "exchange": "DCE",
+    "product_code": "v",
+    "product_name": "聚氯乙烯",
+    "instrument_type": "futures",
+    "multiplier": 5,
+    "tick_size": 1,
+    "as_of": "20261213",
+    "margin_long": 0.07,
+    "margin_short": 0.07,
+    "fee_open": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": "交易所官网动态接口未拿到时，用期货公司公示中的交易所口径整理；实际以交易所当日参数为准",
+    "data_quality": "broker_proxy",
+    "source_urls": [
+      "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+      "https://appfz.sywgqh.com.cn/Pc/Aboutus/Public_Info/sxfgs"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "DCE:y:futures",
+    "exchange": "DCE",
+    "product_code": "y",
+    "product_name": "豆油",
+    "instrument_type": "futures",
+    "multiplier": 10,
+    "tick_size": 2,
+    "as_of": "20261213",
+    "margin_long": 0.07,
+    "margin_short": 0.07,
+    "fee_open": {
+      "type": "fixed",
+      "value": 2.5
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 2.5
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 2.5
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": null,
+    "exercise_fee": null,
+    "notes": "交易所官网动态接口未拿到时，用期货公司公示中的交易所口径整理；实际以交易所当日参数为准",
+    "data_quality": "broker_proxy",
+    "source_urls": [
+      "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+      "https://appfz.sywgqh.com.cn/Pc/Aboutus/Public_Info/sxfgs"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "GFEX:lc:futures",
+    "exchange": "GFEX",
+    "product_code": "lc",
+    "product_name": "碳酸锂",
+    "instrument_type": "futures",
+    "multiplier": 1,
+    "tick_size": 50,
+    "as_of": "20261213",
+    "margin_long": 0.12,
+    "margin_short": 0.12,
+    "fee_open": {
+      "type": "rate",
+      "value": 8e-05
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 8e-05
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": 0.0,
+    "exercise_fee": null,
+    "notes": "碳酸锂部分合约曾提高至万分之八且平今加倍，需看当日参数",
+    "data_quality": "broker_proxy",
+    "source_urls": [
+      "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+      "https://appfz.sywgqh.com.cn/Pc/Aboutus/Public_Info/sxfgs"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "GFEX:li:futures",
+    "exchange": "GFEX",
+    "product_code": "li",
+    "product_name": "氢氧化锂",
+    "instrument_type": "futures",
+    "multiplier": 1,
+    "tick_size": 50,
+    "as_of": "20261213",
+    "margin_long": 0.12,
+    "margin_short": 0.12,
+    "fee_open": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": 1.0,
+    "exercise_fee": null,
+    "notes": "交易所官网动态接口未拿到时，用期货公司公示中的交易所口径整理；实际以交易所当日参数为准",
+    "data_quality": "broker_proxy",
+    "source_urls": [
+      "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+      "https://appfz.sywgqh.com.cn/Pc/Aboutus/Public_Info/sxfgs"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "GFEX:pd:futures",
+    "exchange": "GFEX",
+    "product_code": "pd",
+    "product_name": "钯",
+    "instrument_type": "futures",
+    "multiplier": 1000,
+    "tick_size": 0.05,
+    "as_of": "20261213",
+    "margin_long": 0.1,
+    "margin_short": 0.1,
+    "fee_open": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": 0.0,
+    "exercise_fee": null,
+    "notes": "交易所官网动态接口未拿到时，用期货公司公示中的交易所口径整理；实际以交易所当日参数为准",
+    "data_quality": "broker_proxy",
+    "source_urls": [
+      "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+      "https://appfz.sywgqh.com.cn/Pc/Aboutus/Public_Info/sxfgs"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "GFEX:ps:futures",
+    "exchange": "GFEX",
+    "product_code": "ps",
+    "product_name": "多晶硅",
+    "instrument_type": "futures",
+    "multiplier": 3,
+    "tick_size": 5,
+    "as_of": "20261213",
+    "margin_long": 0.12,
+    "margin_short": 0.12,
+    "fee_open": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 0.00025
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": 2.5,
+    "exercise_fee": null,
+    "notes": "多晶硅部分合约平今约万分之12.5",
+    "data_quality": "broker_proxy",
+    "source_urls": [
+      "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+      "https://appfz.sywgqh.com.cn/Pc/Aboutus/Public_Info/sxfgs"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "GFEX:pt:futures",
+    "exchange": "GFEX",
+    "product_code": "pt",
+    "product_name": "铂",
+    "instrument_type": "futures",
+    "multiplier": 1000,
+    "tick_size": 0.05,
+    "as_of": "20261213",
+    "margin_long": 0.1,
+    "margin_short": 0.1,
+    "fee_open": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": 0.0,
+    "exercise_fee": null,
+    "notes": "交易所官网动态接口未拿到时，用期货公司公示中的交易所口径整理；实际以交易所当日参数为准",
+    "data_quality": "broker_proxy",
+    "source_urls": [
+      "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+      "https://appfz.sywgqh.com.cn/Pc/Aboutus/Public_Info/sxfgs"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "GFEX:si:futures",
+    "exchange": "GFEX",
+    "product_code": "si",
+    "product_name": "工业硅",
+    "instrument_type": "futures",
+    "multiplier": 5,
+    "tick_size": 5,
+    "as_of": "20261213",
+    "margin_long": 0.09,
+    "margin_short": 0.09,
+    "fee_open": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 0.0
+    },
+    "close_today_rate_pct": null,
+    "close_today_discount": 0.0,
+    "exercise_fee": null,
+    "notes": "工业硅平今常免收",
+    "data_quality": "broker_proxy",
+    "source_urls": [
+      "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+      "https://appfz.sywgqh.com.cn/Pc/Aboutus/Public_Info/sxfgs"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "INE:bc:futures",
+    "exchange": "INE",
+    "product_code": "bc",
+    "product_name": "国际铜",
+    "instrument_type": "futures",
+    "multiplier": 5,
+    "tick_size": 10,
+    "as_of": "20261211",
+    "ref_symbol": "bc2711",
+    "margin_long": 0.09,
+    "margin_short": 0.09,
+    "fee_open": {
+      "type": "rate",
+      "value": 1e-05
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 1e-05
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 5e-06
+    },
+    "notes": "上期所/能源中心官方结算参数 JSON；比例字段按千分之(‰)换算",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f",
+      "E:/KimiData/fee-play-cursor/_raw/shfe_js_20261211.dat"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "INE:ec:futures",
+    "exchange": "INE",
+    "product_code": "ec",
+    "product_name": "集运指数(欧线)",
+    "instrument_type": "futures",
+    "multiplier": 50,
+    "tick_size": 0.1,
+    "as_of": "20261211",
+    "ref_symbol": "ec2709",
+    "margin_long": 0.17,
+    "margin_short": 0.17,
+    "fee_open": {
+      "type": "rate",
+      "value": 0.0006
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 0.0006
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 0.0003
+    },
+    "notes": "上期所/能源中心官方结算参数 JSON；比例字段按千分之(‰)换算",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f",
+      "E:/KimiData/fee-play-cursor/_raw/shfe_js_20261211.dat"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "INE:lu:futures",
+    "exchange": "INE",
+    "product_code": "lu",
+    "product_name": "低硫燃料油",
+    "instrument_type": "futures",
+    "multiplier": 10,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "ref_symbol": "lu2712",
+    "margin_long": 0.16,
+    "margin_short": 0.16,
+    "fee_open": {
+      "type": "rate",
+      "value": 1e-05
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 1e-05
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 5e-06
+    },
+    "notes": "上期所/能源中心官方结算参数 JSON；比例字段按千分之(‰)换算",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f",
+      "E:/KimiData/fee-play-cursor/_raw/shfe_js_20261211.dat"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "INE:nr:futures",
+    "exchange": "INE",
+    "product_code": "nr",
+    "product_name": "20号胶",
+    "instrument_type": "futures",
+    "multiplier": 10,
+    "tick_size": 5,
+    "as_of": "20261211",
+    "ref_symbol": "nr2711",
+    "margin_long": 0.09,
+    "margin_short": 0.09,
+    "fee_open": {
+      "type": "rate",
+      "value": 2e-05
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 2e-05
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 1e-05
+    },
+    "notes": "上期所/能源中心官方结算参数 JSON；比例字段按千分之(‰)换算",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f",
+      "E:/KimiData/fee-play-cursor/_raw/shfe_js_20261211.dat"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "INE:sc:futures",
+    "exchange": "INE",
+    "product_code": "sc",
+    "product_name": "原油",
+    "instrument_type": "futures",
+    "multiplier": 1000,
+    "tick_size": 0.1,
+    "as_of": "20261211",
+    "ref_symbol": "sc2912",
+    "margin_long": 0.16,
+    "margin_short": 0.16,
+    "fee_open": {
+      "type": "fixed",
+      "value": 20.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 20.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 10.0
+    },
+    "notes": "上期所/能源中心官方结算参数 JSON；比例字段按千分之(‰)换算",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f",
+      "E:/KimiData/fee-play-cursor/_raw/shfe_js_20261211.dat"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "SHFE:ad:futures",
+    "exchange": "SHFE",
+    "product_code": "ad",
+    "product_name": "铸造铝合金",
+    "instrument_type": "futures",
+    "multiplier": 10,
+    "tick_size": 5,
+    "as_of": "20261211",
+    "ref_symbol": "ad2711",
+    "margin_long": 0.07,
+    "margin_short": 0.07,
+    "fee_open": {
+      "type": "rate",
+      "value": 5e-05
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 5e-05
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 2.5e-05
+    },
+    "notes": "上期所/能源中心官方结算参数 JSON；比例字段按千分之(‰)换算",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f",
+      "E:/KimiData/fee-play-cursor/_raw/shfe_js_20261211.dat"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "SHFE:ag:futures",
+    "exchange": "SHFE",
+    "product_code": "ag",
+    "product_name": "白银",
+    "instrument_type": "futures",
+    "multiplier": 15,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "ref_symbol": "ag2711",
+    "margin_long": 0.16,
+    "margin_short": 0.16,
+    "fee_open": {
+      "type": "rate",
+      "value": 1e-05
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 1e-05
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 5e-06
+    },
+    "notes": "上期所/能源中心官方结算参数 JSON；比例字段按千分之(‰)换算",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f",
+      "E:/KimiData/fee-play-cursor/_raw/shfe_js_20261211.dat"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "SHFE:al:futures",
+    "exchange": "SHFE",
+    "product_code": "al",
+    "product_name": "铝",
+    "instrument_type": "futures",
+    "multiplier": 5,
+    "tick_size": 5,
+    "as_of": "20261211",
+    "ref_symbol": "al2711",
+    "margin_long": 0.09,
+    "margin_short": 0.09,
+    "fee_open": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "notes": "上期所/能源中心官方结算参数 JSON；比例字段按千分之(‰)换算",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f",
+      "E:/KimiData/fee-play-cursor/_raw/shfe_js_20261211.dat"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "SHFE:ao:futures",
+    "exchange": "SHFE",
+    "product_code": "ao",
+    "product_name": "氧化铝",
+    "instrument_type": "futures",
+    "multiplier": 20,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "ref_symbol": "ao2711",
+    "margin_long": 0.09,
+    "margin_short": 0.09,
+    "fee_open": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 0.0001
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 5e-05
+    },
+    "notes": "上期所/能源中心官方结算参数 JSON；比例字段按千分之(‰)换算",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f",
+      "E:/KimiData/fee-play-cursor/_raw/shfe_js_20261211.dat"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "SHFE:au:futures",
+    "exchange": "SHFE",
+    "product_code": "au",
+    "product_name": "黄金",
+    "instrument_type": "futures",
+    "multiplier": 1000,
+    "tick_size": 0.02,
+    "as_of": "20261211",
+    "ref_symbol": "au2712",
+    "margin_long": 0.16,
+    "margin_short": 0.16,
+    "fee_open": {
+      "type": "fixed",
+      "value": 20.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 20.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 10.0
+    },
+    "notes": "上期所/能源中心官方结算参数 JSON；比例字段按千分之(‰)换算",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f",
+      "E:/KimiData/fee-play-cursor/_raw/shfe_js_20261211.dat"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "SHFE:br:futures",
+    "exchange": "SHFE",
+    "product_code": "br",
+    "product_name": "丁二烯橡胶",
+    "instrument_type": "futures",
+    "multiplier": 5,
+    "tick_size": 5,
+    "as_of": "20261211",
+    "ref_symbol": "br2711",
+    "margin_long": 0.12,
+    "margin_short": 0.12,
+    "fee_open": {
+      "type": "rate",
+      "value": 2e-05
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 2e-05
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 1e-05
+    },
+    "notes": "上期所/能源中心官方结算参数 JSON；比例字段按千分之(‰)换算",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f",
+      "E:/KimiData/fee-play-cursor/_raw/shfe_js_20261211.dat"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "SHFE:bu:futures",
+    "exchange": "SHFE",
+    "product_code": "bu",
+    "product_name": "石油沥青",
+    "instrument_type": "futures",
+    "multiplier": 10,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "ref_symbol": "bu2809",
+    "margin_long": 0.12,
+    "margin_short": 0.12,
+    "fee_open": {
+      "type": "rate",
+      "value": 5e-05
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 5e-05
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 2.5e-05
+    },
+    "notes": "上期所/能源中心官方结算参数 JSON；比例字段按千分之(‰)换算",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f",
+      "E:/KimiData/fee-play-cursor/_raw/shfe_js_20261211.dat"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "SHFE:cu:futures",
+    "exchange": "SHFE",
+    "product_code": "cu",
+    "product_name": "铜",
+    "instrument_type": "futures",
+    "multiplier": 5,
+    "tick_size": 10,
+    "as_of": "20261211",
+    "ref_symbol": "cu2711",
+    "margin_long": 0.09,
+    "margin_short": 0.09,
+    "fee_open": {
+      "type": "rate",
+      "value": 5e-05
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 5e-05
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 2.5e-05
+    },
+    "notes": "上期所/能源中心官方结算参数 JSON；比例字段按千分之(‰)换算",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f",
+      "E:/KimiData/fee-play-cursor/_raw/shfe_js_20261211.dat"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "SHFE:fu:futures",
+    "exchange": "SHFE",
+    "product_code": "fu",
+    "product_name": "燃料油",
+    "instrument_type": "futures",
+    "multiplier": 10,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "ref_symbol": "fu2712",
+    "margin_long": 0.16,
+    "margin_short": 0.16,
+    "fee_open": {
+      "type": "rate",
+      "value": 1e-05
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 1e-05
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 5e-06
+    },
+    "notes": "上期所/能源中心官方结算参数 JSON；比例字段按千分之(‰)换算",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f",
+      "E:/KimiData/fee-play-cursor/_raw/shfe_js_20261211.dat"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "SHFE:hc:futures",
+    "exchange": "SHFE",
+    "product_code": "hc",
+    "product_name": "热轧卷板",
+    "instrument_type": "futures",
+    "multiplier": 10,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "ref_symbol": "hc2711",
+    "margin_long": 0.07,
+    "margin_short": 0.07,
+    "fee_open": {
+      "type": "rate",
+      "value": 2e-05
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 2e-05
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 1e-05
+    },
+    "notes": "上期所/能源中心官方结算参数 JSON；比例字段按千分之(‰)换算",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f",
+      "E:/KimiData/fee-play-cursor/_raw/shfe_js_20261211.dat"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "SHFE:ni:futures",
+    "exchange": "SHFE",
+    "product_code": "ni",
+    "product_name": "镍",
+    "instrument_type": "futures",
+    "multiplier": 1,
+    "tick_size": 10,
+    "as_of": "20261211",
+    "ref_symbol": "ni2711",
+    "margin_long": 0.1,
+    "margin_short": 0.1,
+    "fee_open": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "notes": "上期所/能源中心官方结算参数 JSON；比例字段按千分之(‰)换算",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f",
+      "E:/KimiData/fee-play-cursor/_raw/shfe_js_20261211.dat"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "SHFE:op:futures",
+    "exchange": "SHFE",
+    "product_code": "op",
+    "product_name": "胶版印刷纸",
+    "instrument_type": "futures",
+    "multiplier": null,
+    "tick_size": null,
+    "as_of": "20261211",
+    "ref_symbol": "op2711",
+    "margin_long": 0.07,
+    "margin_short": 0.07,
+    "fee_open": {
+      "type": "rate",
+      "value": 2e-05
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 2e-05
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 1e-05
+    },
+    "notes": "上期所/能源中心官方结算参数 JSON；比例字段按千分之(‰)换算",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f",
+      "E:/KimiData/fee-play-cursor/_raw/shfe_js_20261211.dat"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "SHFE:pb:futures",
+    "exchange": "SHFE",
+    "product_code": "pb",
+    "product_name": "铅",
+    "instrument_type": "futures",
+    "multiplier": 5,
+    "tick_size": 5,
+    "as_of": "20261211",
+    "ref_symbol": "pb2711",
+    "margin_long": 0.09,
+    "margin_short": 0.09,
+    "fee_open": {
+      "type": "rate",
+      "value": 4e-05
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 4e-05
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 2e-05
+    },
+    "notes": "上期所/能源中心官方结算参数 JSON；比例字段按千分之(‰)换算",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f",
+      "E:/KimiData/fee-play-cursor/_raw/shfe_js_20261211.dat"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "SHFE:rb:futures",
+    "exchange": "SHFE",
+    "product_code": "rb",
+    "product_name": "螺纹钢",
+    "instrument_type": "futures",
+    "multiplier": 10,
+    "tick_size": 1,
+    "as_of": "20261211",
+    "ref_symbol": "rb2711",
+    "margin_long": 0.07,
+    "margin_short": 0.07,
+    "fee_open": {
+      "type": "rate",
+      "value": 2e-05
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 2e-05
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 1e-05
+    },
+    "notes": "上期所/能源中心官方结算参数 JSON；比例字段按千分之(‰)换算",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f",
+      "E:/KimiData/fee-play-cursor/_raw/shfe_js_20261211.dat"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "SHFE:ru:futures",
+    "exchange": "SHFE",
+    "product_code": "ru",
+    "product_name": "天然橡胶",
+    "instrument_type": "futures",
+    "multiplier": 10,
+    "tick_size": 5,
+    "as_of": "20261211",
+    "ref_symbol": "ru2711",
+    "margin_long": 0.09,
+    "margin_short": 0.09,
+    "fee_open": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "notes": "上期所/能源中心官方结算参数 JSON；比例字段按千分之(‰)换算",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f",
+      "E:/KimiData/fee-play-cursor/_raw/shfe_js_20261211.dat"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "SHFE:sn:futures",
+    "exchange": "SHFE",
+    "product_code": "sn",
+    "product_name": "锡",
+    "instrument_type": "futures",
+    "multiplier": 1,
+    "tick_size": 10,
+    "as_of": "20261211",
+    "ref_symbol": "sn2711",
+    "margin_long": 0.13,
+    "margin_short": 0.13,
+    "fee_open": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "notes": "上期所/能源中心官方结算参数 JSON；比例字段按千分之(‰)换算",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f",
+      "E:/KimiData/fee-play-cursor/_raw/shfe_js_20261211.dat"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "SHFE:sp:futures",
+    "exchange": "SHFE",
+    "product_code": "sp",
+    "product_name": "纸浆",
+    "instrument_type": "futures",
+    "multiplier": 10,
+    "tick_size": 2,
+    "as_of": "20261211",
+    "ref_symbol": "sp2711",
+    "margin_long": 0.07,
+    "margin_short": 0.07,
+    "fee_open": {
+      "type": "rate",
+      "value": 2e-05
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 2e-05
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 1e-05
+    },
+    "notes": "上期所/能源中心官方结算参数 JSON；比例字段按千分之(‰)换算",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f",
+      "E:/KimiData/fee-play-cursor/_raw/shfe_js_20261211.dat"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "SHFE:ss:futures",
+    "exchange": "SHFE",
+    "product_code": "ss",
+    "product_name": "不锈钢",
+    "instrument_type": "futures",
+    "multiplier": 5,
+    "tick_size": 5,
+    "as_of": "20261211",
+    "ref_symbol": "ss2711",
+    "margin_long": 0.07,
+    "margin_short": 0.07,
+    "fee_open": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 2.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 1.0
+    },
+    "notes": "上期所/能源中心官方结算参数 JSON；比例字段按千分之(‰)换算",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f",
+      "E:/KimiData/fee-play-cursor/_raw/shfe_js_20261211.dat"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "SHFE:wr:futures",
+    "exchange": "SHFE",
+    "product_code": "wr",
+    "product_name": "线材",
+    "instrument_type": "futures",
+    "multiplier": null,
+    "tick_size": null,
+    "as_of": "20261211",
+    "ref_symbol": "wr2711",
+    "margin_long": 0.12,
+    "margin_short": 0.12,
+    "fee_open": {
+      "type": "rate",
+      "value": 4e-05
+    },
+    "fee_close": {
+      "type": "rate",
+      "value": 4e-05
+    },
+    "fee_close_today": {
+      "type": "rate",
+      "value": 2e-05
+    },
+    "notes": "上期所/能源中心官方结算参数 JSON；比例字段按千分之(‰)换算",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f",
+      "E:/KimiData/fee-play-cursor/_raw/shfe_js_20261211.dat"
+    ],
+    "tradable": true
+  },
+  {
+    "id": "SHFE:zn:futures",
+    "exchange": "SHFE",
+    "product_code": "zn",
+    "product_name": "锌",
+    "instrument_type": "futures",
+    "multiplier": 5,
+    "tick_size": 5,
+    "as_of": "20261211",
+    "ref_symbol": "zn2711",
+    "margin_long": 0.09,
+    "margin_short": 0.09,
+    "fee_open": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close": {
+      "type": "fixed",
+      "value": 3.0
+    },
+    "fee_close_today": {
+      "type": "fixed",
+      "value": 1.5
+    },
+    "notes": "上期所/能源中心官方结算参数 JSON；比例字段按千分之(‰)换算",
+    "data_quality": "official",
+    "source_urls": [
+      "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f",
+      "E:/KimiData/fee-play-cursor/_raw/shfe_js_20261211.dat"
+    ],
+    "tradable": true
+  }
+]

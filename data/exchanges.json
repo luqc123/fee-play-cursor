@@ -1,0 +1,40 @@
+[
+  {
+    "code": "CFFEX",
+    "name": "中国金融期货交易所",
+    "site": "https://www.cffex.com.cn/",
+    "trade_params": "http://www.cffex.com.cn/cn/jycs.html",
+    "settle_params": "http://www.cffex.com.cn/cn/jscs.html"
+  },
+  {
+    "code": "CZCE",
+    "name": "郑州商品交易所",
+    "site": "https://www.czce.com.cn/",
+    "settle_params": "https://www.czce.com.cn/cn/jysj/jscs/H7703030402index_1.htm"
+  },
+  {
+    "code": "DCE",
+    "name": "大连商品交易所",
+    "site": "http://www.dce.com.cn/",
+    "trade_params": "http://www.dce.com.cn/dce/channel/list/180.html"
+  },
+  {
+    "code": "SHFE",
+    "name": "上海期货交易所",
+    "site": "https://www.shfe.com.cn/",
+    "settle_params": "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f"
+  },
+  {
+    "code": "INE",
+    "name": "上海国际能源交易中心",
+    "site": "https://www.ine.com.cn/",
+    "notes": "与上期所同属上海期货交易所体系，网站一并覆盖"
+  },
+  {
+    "code": "GFEX",
+    "name": "广州期货交易所",
+    "site": "http://www.gfex.com.cn/",
+    "trade_params": "http://www.gfex.com.cn/gfex/rjycs/ywcs.shtml",
+    "settle_params": "http://www.gfex.com.cn/gfex/rjscs/ywcs.shtml"
+  }
+]
