@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -12,7 +12,8 @@
     (function () {
       try {
         var t = localStorage.getItem("feeplay-theme");
-        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        if (t !== "light" && t !== "dark") t = "light";
+        document.documentElement.setAttribute("data-theme", t);
       } catch (e) {}
     })();
   </script>
@@ -30,7 +31,7 @@
           <a href="./spot-rules.html">现货机制</a>
           <a href="./sources.html">数据来源</a>
         </nav>
-        <button type="button" class="theme-btn" id="themeToggle">浅色</button>
+        <button type="button" class="theme-btn" id="themeToggle">深色</button>
       </div>
     </header>
 
@@ -79,7 +80,7 @@
       本站手续费为交易所公开参数或期货公司公示交叉整理的估算，不含期货公司加收、投资者保障基金、交返分成。限仓/交易限额未做实时校验。正式交易以各交易所当日参数与期货公司结算单为准。
     </footer>
   </div>
-  <script type="module" src="./js/theme.js?v=20261213t"></script>
+  <script type="module" src="./js/theme.js?v=20261213t2"></script>
   <script type="module" src="./js/app.js?v=20261213d"></script>
 </body>
 </html>

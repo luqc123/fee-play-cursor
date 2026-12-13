@@ -1,33 +1,4 @@
-:root, :root[data-theme="dark"] {
-  --bg0: #0c1210;
-  --bg1: #121a17;
-  --bg2: #1a2621;
-  --line: rgba(180, 220, 190, 0.14);
-  --text: #e7f2ea;
-  --muted: #8fa89a;
-  --accent: #c8f560;
-  --accent-2: #3dd6c6;
-  --warn: #ffb454;
-  --danger: #ff6b6b;
-  --ok: #5ce1a5;
-  --panel: rgba(18, 28, 24, 0.88);
-  --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-  --radius: 14px;
-  --font-display: "Syne", "Segoe UI", sans-serif;
-  --font-body: "Manrope", "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --grid-line: rgba(200, 245, 96, 0.05);
-  --hero-glow-a: rgba(61, 214, 198, 0.16);
-  --hero-glow-b: rgba(200, 245, 96, 0.12);
-  --page-grad: linear-gradient(180deg, #0b100e 0%, #101714 40%, #0c1210 100%);
-  --input-bg: var(--bg2);
-  --product-bg: rgba(255,255,255,0.02);
-  --product-hover: rgba(200,245,96,0.04);
-  --product-active: rgba(200,245,96,0.08);
-  --btn-grad: linear-gradient(180deg, rgba(200,245,96,0.16), rgba(200,245,96,0.05));
-}
-
-:root[data-theme="light"] {
+:root, :root[data-theme="light"] {
   --bg0: #f3f6f2;
   --bg1: #eef3ec;
   --bg2: #ffffff;
@@ -41,6 +12,10 @@
   --ok: #047857;
   --panel: rgba(255, 255, 255, 0.92);
   --shadow: 0 18px 40px rgba(24, 48, 36, 0.08);
+  --radius: 14px;
+  --font-display: "Syne", "Segoe UI", sans-serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --grid-line: rgba(47, 122, 62, 0.06);
   --hero-glow-a: rgba(15, 118, 110, 0.10);
   --hero-glow-b: rgba(47, 122, 62, 0.10);
@@ -50,6 +25,31 @@
   --product-hover: rgba(47, 122, 62, 0.06);
   --product-active: rgba(47, 122, 62, 0.10);
   --btn-grad: linear-gradient(180deg, rgba(47, 122, 62, 0.14), rgba(47, 122, 62, 0.05));
+}
+
+:root[data-theme="dark"] {
+  --bg0: #0c1210;
+  --bg1: #121a17;
+  --bg2: #1a2621;
+  --line: rgba(180, 220, 190, 0.14);
+  --text: #e7f2ea;
+  --muted: #8fa89a;
+  --accent: #c8f560;
+  --accent-2: #3dd6c6;
+  --warn: #ffb454;
+  --danger: #ff6b6b;
+  --ok: #5ce1a5;
+  --panel: rgba(18, 28, 24, 0.88);
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  --grid-line: rgba(200, 245, 96, 0.05);
+  --hero-glow-a: rgba(61, 214, 198, 0.16);
+  --hero-glow-b: rgba(200, 245, 96, 0.12);
+  --page-grad: linear-gradient(180deg, #0b100e 0%, #101714 40%, #0c1210 100%);
+  --input-bg: var(--bg2);
+  --product-bg: rgba(255,255,255,0.02);
+  --product-hover: rgba(200,245,96,0.04);
+  --product-active: rgba(200,245,96,0.08);
+  --btn-grad: linear-gradient(180deg, rgba(200,245,96,0.16), rgba(200,245,96,0.05));
 }
 
 * { box-sizing: border-box; }

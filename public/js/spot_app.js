@@ -6,7 +6,7 @@ import {
   qualityLabel,
   resolveCommissionRate,
 } from "./spot_engine.js?v=20261213p123";
-import { initTheme } from "./theme.js?v=20261213t";
+import { initTheme } from "./theme.js?v=20261213t2";
 
 initTheme();
 

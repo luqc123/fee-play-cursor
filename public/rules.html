@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -12,7 +12,8 @@
     (function () {
       try {
         var t = localStorage.getItem("feeplay-theme");
-        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        if (t !== "light" && t !== "dark") t = "light";
+        document.documentElement.setAttribute("data-theme", t);
       } catch (e) {}
     })();
   </script>
@@ -30,7 +31,7 @@
           <a href="./spot-rules.html">现货机制</a>
           <a href="./sources.html">数据来源</a>
         </nav>
-        <button type="button" class="theme-btn" id="themeToggle">浅色</button>
+        <button type="button" class="theme-btn" id="themeToggle">深色</button>
       </div>
     </header>
 
@@ -43,7 +44,7 @@
       <div class="loading">加载规则…</div>
     </div>
   </div>
-  <script type="module" src="./js/theme.js?v=20261213t"></script>
+  <script type="module" src="./js/theme.js?v=20261213t2"></script>
   <script type="module" src="./js/rules.js"></script>
 </body>
 </html>

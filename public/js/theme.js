@@ -4,11 +4,11 @@ const KEY = "feeplay-theme";
 export function getTheme() {
   const saved = localStorage.getItem(KEY);
   if (saved === "light" || saved === "dark") return saved;
-  return "dark";
+  return "light";
 }
 
 export function applyTheme(theme) {
-  const t = theme === "light" ? "light" : "dark";
+  const t = theme === "dark" ? "dark" : "light";
   document.documentElement.setAttribute("data-theme", t);
   localStorage.setItem(KEY, t);
   const btn = document.getElementById("themeToggle");
