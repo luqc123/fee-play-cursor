@@ -82,13 +82,19 @@ export function applyTrade(product, action, price, lots, state) {
     feeTotal += fee.amount;
     pos.long += n;
     pos.todayLong += n;
-    details.push(`买开 ${n} 手 @${p}；手续费 ${fee.amount.toFixed(2)}（${fee.detail}）`);
+    const tip = product.dce_intraday_rule
+      ? "；若当日平仓，大商所可能对开仓腿也按短线/平今档重计，以结算单为准"
+      : "";
+    details.push(`买开 ${n} 手 @${p}；手续费 ${fee.amount.toFixed(2)}（${fee.detail}${tip}）`);
   } else if (action === "sell_open") {
     const fee = calcOneSideFee(product.fee_open, p, n, product.multiplier);
     feeTotal += fee.amount;
     pos.short += n;
     pos.todayShort += n;
-    details.push(`卖开 ${n} 手 @${p}；手续费 ${fee.amount.toFixed(2)}（${fee.detail}）`);
+    const tip = product.dce_intraday_rule
+      ? "；若当日平仓，大商所可能对开仓腿也按短线/平今档重计，以结算单为准"
+      : "";
+    details.push(`卖开 ${n} 手 @${p}；手续费 ${fee.amount.toFixed(2)}（${fee.detail}${tip}）`);
   } else if (action === "sell_close") {
     if (n > pos.long) return { ok: false, message: `多头仅 ${pos.long} 手，不能卖平 ${n} 手`, state };
     closeTodayLots = Math.min(n, pos.todayLong);

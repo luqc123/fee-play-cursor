@@ -1,0 +1,812 @@
+{
+  "generated_at": "2026-12-13",
+  "official_api_rows": 0,
+  "scraped_rows": 23,
+  "products": [
+    {
+      "id": "DCE:i:futures",
+      "exchange": "DCE",
+      "product_code": "i",
+      "product_name": "铁矿石",
+      "instrument_type": "futures",
+      "multiplier": 100,
+      "tick_size": 0.5,
+      "as_of": "20261211",
+      "ref_symbol": "i2705",
+      "margin_long": 0.08,
+      "margin_short": 0.08,
+      "fee_open": {
+        "type": "rate",
+        "value": 0.0001
+      },
+      "fee_close": {
+        "type": "rate",
+        "value": 0.0001
+      },
+      "fee_close_today": {
+        "type": "rate",
+        "value": 0.0001
+      },
+      "notes": "九期量化「交易所标准」列校准（2026-12-11）；大商所官网 tradingParam 需 token。日内先开后平常按短线/平今档。",
+      "data_quality": "third_party_exchange_column",
+      "source_urls": [
+        "https://hq.9qihuo.com/shouxufei/jiaoyisuo/DCE",
+        "https://duokongzhidao.com/dce/",
+        "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+        "http://www.dce.com.cn/dce/channel/list/180.html"
+      ],
+      "tradable": true,
+      "dce_intraday_rule": true
+    },
+    {
+      "id": "DCE:j:futures",
+      "exchange": "DCE",
+      "product_code": "j",
+      "product_name": "焦炭",
+      "instrument_type": "futures",
+      "multiplier": 100,
+      "tick_size": 0.5,
+      "as_of": "20261211",
+      "ref_symbol": "j2701",
+      "margin_long": 0.12,
+      "margin_short": 0.12,
+      "fee_open": {
+        "type": "rate",
+        "value": 0.00014099999999999998
+      },
+      "fee_close": {
+        "type": "rate",
+        "value": 0.0001
+      },
+      "fee_close_today": {
+        "type": "rate",
+        "value": 0.00014099999999999998
+      },
+      "notes": "九期量化「交易所标准」列校准（2026-12-11）；大商所官网 tradingParam 需 token。日内先开后平常按短线/平今档。",
+      "data_quality": "third_party_exchange_column",
+      "source_urls": [
+        "https://hq.9qihuo.com/shouxufei/jiaoyisuo/DCE",
+        "https://duokongzhidao.com/dce/",
+        "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+        "http://www.dce.com.cn/dce/channel/list/180.html"
+      ],
+      "tradable": true,
+      "dce_intraday_rule": true
+    },
+    {
+      "id": "DCE:jm:futures",
+      "exchange": "DCE",
+      "product_code": "jm",
+      "product_name": "焦煤",
+      "instrument_type": "futures",
+      "multiplier": 60,
+      "tick_size": 0.5,
+      "as_of": "20261211",
+      "ref_symbol": "jm2701",
+      "margin_long": 0.12,
+      "margin_short": 0.12,
+      "fee_open": {
+        "type": "rate",
+        "value": 0.0001
+      },
+      "fee_close": {
+        "type": "rate",
+        "value": 0.0001
+      },
+      "fee_close_today": {
+        "type": "rate",
+        "value": 0.0001
+      },
+      "notes": "九期量化「交易所标准」列校准（2026-12-11）；大商所官网 tradingParam 需 token。日内先开后平常按短线/平今档。",
+      "data_quality": "third_party_exchange_column",
+      "source_urls": [
+        "https://hq.9qihuo.com/shouxufei/jiaoyisuo/DCE",
+        "https://duokongzhidao.com/dce/",
+        "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+        "http://www.dce.com.cn/dce/channel/list/180.html"
+      ],
+      "tradable": true,
+      "dce_intraday_rule": true
+    },
+    {
+      "id": "DCE:jd:futures",
+      "exchange": "DCE",
+      "product_code": "jd",
+      "product_name": "鸡蛋",
+      "instrument_type": "futures",
+      "multiplier": 10,
+      "tick_size": 1,
+      "as_of": "20261211",
+      "ref_symbol": "jd2702",
+      "margin_long": 0.07,
+      "margin_short": 0.07,
+      "fee_open": {
+        "type": "rate",
+        "value": 0.000151
+      },
+      "fee_close": {
+        "type": "rate",
+        "value": 0.000151
+      },
+      "fee_close_today": {
+        "type": "rate",
+        "value": 0.000151
+      },
+      "notes": "九期量化「交易所标准」列校准（2026-12-11）；大商所官网 tradingParam 需 token。日内先开后平常按短线/平今档。",
+      "data_quality": "third_party_exchange_column",
+      "source_urls": [
+        "https://hq.9qihuo.com/shouxufei/jiaoyisuo/DCE",
+        "https://duokongzhidao.com/dce/",
+        "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+        "http://www.dce.com.cn/dce/channel/list/180.html"
+      ],
+      "tradable": true,
+      "dce_intraday_rule": true
+    },
+    {
+      "id": "DCE:lh:futures",
+      "exchange": "DCE",
+      "product_code": "lh",
+      "product_name": "生猪",
+      "instrument_type": "futures",
+      "multiplier": 16,
+      "tick_size": 5,
+      "as_of": "20261211",
+      "ref_symbol": "lh2703",
+      "margin_long": 0.1,
+      "margin_short": 0.1,
+      "fee_open": {
+        "type": "rate",
+        "value": 0.0002
+      },
+      "fee_close": {
+        "type": "rate",
+        "value": 0.0001
+      },
+      "fee_close_today": {
+        "type": "rate",
+        "value": 0.0002
+      },
+      "notes": "九期量化「交易所标准」列校准（2026-12-11）；大商所官网 tradingParam 需 token。日内先开后平常按短线/平今档。",
+      "data_quality": "third_party_exchange_column",
+      "source_urls": [
+        "https://hq.9qihuo.com/shouxufei/jiaoyisuo/DCE",
+        "https://duokongzhidao.com/dce/",
+        "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+        "http://www.dce.com.cn/dce/channel/list/180.html"
+      ],
+      "tradable": true,
+      "dce_intraday_rule": true
+    },
+    {
+      "id": "DCE:bb:futures",
+      "exchange": "DCE",
+      "product_code": "bb",
+      "product_name": "胶合板",
+      "instrument_type": "futures",
+      "multiplier": 500,
+      "tick_size": 0.05,
+      "as_of": "20261211",
+      "ref_symbol": "bb2707",
+      "margin_long": 0.08,
+      "margin_short": 0.08,
+      "fee_open": {
+        "type": "rate",
+        "value": 5.1e-05
+      },
+      "fee_close": {
+        "type": "rate",
+        "value": 5.1e-05
+      },
+      "fee_close_today": {
+        "type": "rate",
+        "value": 5.1e-05
+      },
+      "notes": "九期量化「交易所标准」列校准（2026-12-11）；大商所官网 tradingParam 需 token。日内先开后平常按短线/平今档。",
+      "data_quality": "third_party_exchange_column",
+      "source_urls": [
+        "https://hq.9qihuo.com/shouxufei/jiaoyisuo/DCE",
+        "https://duokongzhidao.com/dce/",
+        "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+        "http://www.dce.com.cn/dce/channel/list/180.html"
+      ],
+      "tradable": true,
+      "dce_intraday_rule": true
+    },
+    {
+      "id": "DCE:fb:futures",
+      "exchange": "DCE",
+      "product_code": "fb",
+      "product_name": "纤维板",
+      "instrument_type": "futures",
+      "multiplier": 10,
+      "tick_size": 0.5,
+      "as_of": "20261211",
+      "ref_symbol": "fb2703",
+      "margin_long": 0.08,
+      "margin_short": 0.08,
+      "fee_open": {
+        "type": "rate",
+        "value": 5.1e-05
+      },
+      "fee_close": {
+        "type": "rate",
+        "value": 5.1e-05
+      },
+      "fee_close_today": {
+        "type": "rate",
+        "value": 5.1e-05
+      },
+      "notes": "九期量化「交易所标准」列校准（2026-12-11）；大商所官网 tradingParam 需 token。日内先开后平常按短线/平今档。",
+      "data_quality": "third_party_exchange_column",
+      "source_urls": [
+        "https://hq.9qihuo.com/shouxufei/jiaoyisuo/DCE",
+        "https://duokongzhidao.com/dce/",
+        "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+        "http://www.dce.com.cn/dce/channel/list/180.html"
+      ],
+      "tradable": true,
+      "dce_intraday_rule": true
+    },
+    {
+      "id": "DCE:lg:futures",
+      "exchange": "DCE",
+      "product_code": "lg",
+      "product_name": "原木",
+      "instrument_type": "futures",
+      "multiplier": 90,
+      "tick_size": 0.5,
+      "as_of": "20261211",
+      "ref_symbol": "lg2701",
+      "margin_long": 0.06,
+      "margin_short": 0.06,
+      "fee_open": {
+        "type": "rate",
+        "value": 3.1e-05
+      },
+      "fee_close": {
+        "type": "rate",
+        "value": 3.1e-05
+      },
+      "fee_close_today": {
+        "type": "rate",
+        "value": 3.1e-05
+      },
+      "notes": "九期量化「交易所标准」列校准（2026-12-11）；大商所官网 tradingParam 需 token。日内先开后平常按短线/平今档。",
+      "data_quality": "third_party_exchange_column",
+      "source_urls": [
+        "https://hq.9qihuo.com/shouxufei/jiaoyisuo/DCE",
+        "https://duokongzhidao.com/dce/",
+        "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+        "http://www.dce.com.cn/dce/channel/list/180.html"
+      ],
+      "tradable": true,
+      "dce_intraday_rule": true
+    },
+    {
+      "id": "DCE:a:futures",
+      "exchange": "DCE",
+      "product_code": "a",
+      "product_name": "黄大豆1号",
+      "instrument_type": "futures",
+      "multiplier": 10,
+      "tick_size": 1,
+      "as_of": "20261211",
+      "ref_symbol": "a2701",
+      "margin_long": 0.07,
+      "margin_short": 0.07,
+      "fee_open": {
+        "type": "fixed",
+        "value": 2.0
+      },
+      "fee_close": {
+        "type": "fixed",
+        "value": 2.0
+      },
+      "fee_close_today": {
+        "type": "fixed",
+        "value": 2.0
+      },
+      "notes": "黄大豆1号；固定元/手为交易所口径交叉整理（公司加收另计）。官网 tradingParam 接口需申请 API token。",
+      "data_quality": "broker_proxy",
+      "source_urls": [
+        "https://hq.9qihuo.com/shouxufei/jiaoyisuo/DCE",
+        "https://duokongzhidao.com/dce/",
+        "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+        "http://www.dce.com.cn/dce/channel/list/180.html"
+      ],
+      "tradable": true,
+      "dce_intraday_rule": true
+    },
+    {
+      "id": "DCE:b:futures",
+      "exchange": "DCE",
+      "product_code": "b",
+      "product_name": "黄大豆2号",
+      "instrument_type": "futures",
+      "multiplier": 10,
+      "tick_size": 1,
+      "as_of": "20261211",
+      "ref_symbol": "b2701",
+      "margin_long": 0.07,
+      "margin_short": 0.07,
+      "fee_open": {
+        "type": "fixed",
+        "value": 1.0
+      },
+      "fee_close": {
+        "type": "fixed",
+        "value": 1.0
+      },
+      "fee_close_today": {
+        "type": "fixed",
+        "value": 1.0
+      },
+      "notes": "黄大豆2号；固定元/手为交易所口径交叉整理（公司加收另计）。官网 tradingParam 接口需申请 API token。",
+      "data_quality": "broker_proxy",
+      "source_urls": [
+        "https://hq.9qihuo.com/shouxufei/jiaoyisuo/DCE",
+        "https://duokongzhidao.com/dce/",
+        "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+        "http://www.dce.com.cn/dce/channel/list/180.html"
+      ],
+      "tradable": true,
+      "dce_intraday_rule": true
+    },
+    {
+      "id": "DCE:c:futures",
+      "exchange": "DCE",
+      "product_code": "c",
+      "product_name": "玉米",
+      "instrument_type": "futures",
+      "multiplier": 10,
+      "tick_size": 1,
+      "as_of": "20261211",
+      "ref_symbol": "c2703",
+      "margin_long": 0.07,
+      "margin_short": 0.07,
+      "fee_open": {
+        "type": "fixed",
+        "value": 1.2
+      },
+      "fee_close": {
+        "type": "fixed",
+        "value": 1.2
+      },
+      "fee_close_today": {
+        "type": "fixed",
+        "value": 1.2
+      },
+      "notes": "玉米；固定元/手为交易所口径交叉整理（公司加收另计）。官网 tradingParam 接口需申请 API token。",
+      "data_quality": "broker_proxy",
+      "source_urls": [
+        "https://hq.9qihuo.com/shouxufei/jiaoyisuo/DCE",
+        "https://duokongzhidao.com/dce/",
+        "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+        "http://www.dce.com.cn/dce/channel/list/180.html"
+      ],
+      "tradable": true,
+      "dce_intraday_rule": true
+    },
+    {
+      "id": "DCE:cs:futures",
+      "exchange": "DCE",
+      "product_code": "cs",
+      "product_name": "玉米淀粉",
+      "instrument_type": "futures",
+      "multiplier": 10,
+      "tick_size": 1,
+      "as_of": "20261211",
+      "ref_symbol": "cs2703",
+      "margin_long": 0.06,
+      "margin_short": 0.06,
+      "fee_open": {
+        "type": "fixed",
+        "value": 1.5
+      },
+      "fee_close": {
+        "type": "fixed",
+        "value": 1.5
+      },
+      "fee_close_today": {
+        "type": "fixed",
+        "value": 1.5
+      },
+      "notes": "玉米淀粉；固定元/手为交易所口径交叉整理（公司加收另计）。官网 tradingParam 接口需申请 API token。",
+      "data_quality": "broker_proxy",
+      "source_urls": [
+        "https://hq.9qihuo.com/shouxufei/jiaoyisuo/DCE",
+        "https://duokongzhidao.com/dce/",
+        "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+        "http://www.dce.com.cn/dce/channel/list/180.html"
+      ],
+      "tradable": true,
+      "dce_intraday_rule": true
+    },
+    {
+      "id": "DCE:m:futures",
+      "exchange": "DCE",
+      "product_code": "m",
+      "product_name": "豆粕",
+      "instrument_type": "futures",
+      "multiplier": 10,
+      "tick_size": 1,
+      "as_of": "20261211",
+      "ref_symbol": "m2705",
+      "margin_long": 0.07,
+      "margin_short": 0.07,
+      "fee_open": {
+        "type": "fixed",
+        "value": 1.5
+      },
+      "fee_close": {
+        "type": "fixed",
+        "value": 1.5
+      },
+      "fee_close_today": {
+        "type": "fixed",
+        "value": 1.5
+      },
+      "notes": "豆粕；固定元/手为交易所口径交叉整理（公司加收另计）。官网 tradingParam 接口需申请 API token。",
+      "data_quality": "broker_proxy",
+      "source_urls": [
+        "https://hq.9qihuo.com/shouxufei/jiaoyisuo/DCE",
+        "https://duokongzhidao.com/dce/",
+        "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+        "http://www.dce.com.cn/dce/channel/list/180.html"
+      ],
+      "tradable": true,
+      "dce_intraday_rule": true
+    },
+    {
+      "id": "DCE:y:futures",
+      "exchange": "DCE",
+      "product_code": "y",
+      "product_name": "豆油",
+      "instrument_type": "futures",
+      "multiplier": 10,
+      "tick_size": 2,
+      "as_of": "20261211",
+      "ref_symbol": "y2705",
+      "margin_long": 0.07,
+      "margin_short": 0.07,
+      "fee_open": {
+        "type": "fixed",
+        "value": 2.5
+      },
+      "fee_close": {
+        "type": "fixed",
+        "value": 2.5
+      },
+      "fee_close_today": {
+        "type": "fixed",
+        "value": 2.5
+      },
+      "notes": "豆油；固定元/手为交易所口径交叉整理（公司加收另计）。官网 tradingParam 接口需申请 API token。",
+      "data_quality": "broker_proxy",
+      "source_urls": [
+        "https://hq.9qihuo.com/shouxufei/jiaoyisuo/DCE",
+        "https://duokongzhidao.com/dce/",
+        "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+        "http://www.dce.com.cn/dce/channel/list/180.html"
+      ],
+      "tradable": true,
+      "dce_intraday_rule": true
+    },
+    {
+      "id": "DCE:p:futures",
+      "exchange": "DCE",
+      "product_code": "p",
+      "product_name": "棕榈油",
+      "instrument_type": "futures",
+      "multiplier": 10,
+      "tick_size": 2,
+      "as_of": "20261211",
+      "ref_symbol": "p2705",
+      "margin_long": 0.08,
+      "margin_short": 0.08,
+      "fee_open": {
+        "type": "fixed",
+        "value": 2.5
+      },
+      "fee_close": {
+        "type": "fixed",
+        "value": 2.5
+      },
+      "fee_close_today": {
+        "type": "fixed",
+        "value": 2.5
+      },
+      "notes": "棕榈油；固定元/手为交易所口径交叉整理（公司加收另计）。官网 tradingParam 接口需申请 API token。",
+      "data_quality": "broker_proxy",
+      "source_urls": [
+        "https://hq.9qihuo.com/shouxufei/jiaoyisuo/DCE",
+        "https://duokongzhidao.com/dce/",
+        "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+        "http://www.dce.com.cn/dce/channel/list/180.html"
+      ],
+      "tradable": true,
+      "dce_intraday_rule": true
+    },
+    {
+      "id": "DCE:l:futures",
+      "exchange": "DCE",
+      "product_code": "l",
+      "product_name": "聚乙烯",
+      "instrument_type": "futures",
+      "multiplier": 5,
+      "tick_size": 1,
+      "as_of": "20261211",
+      "ref_symbol": "l2701",
+      "margin_long": 0.07,
+      "margin_short": 0.07,
+      "fee_open": {
+        "type": "fixed",
+        "value": 1.0
+      },
+      "fee_close": {
+        "type": "fixed",
+        "value": 1.0
+      },
+      "fee_close_today": {
+        "type": "fixed",
+        "value": 1.0
+      },
+      "notes": "聚乙烯；固定元/手为交易所口径交叉整理（公司加收另计）。官网 tradingParam 接口需申请 API token。",
+      "data_quality": "broker_proxy",
+      "source_urls": [
+        "https://hq.9qihuo.com/shouxufei/jiaoyisuo/DCE",
+        "https://duokongzhidao.com/dce/",
+        "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+        "http://www.dce.com.cn/dce/channel/list/180.html"
+      ],
+      "tradable": true,
+      "dce_intraday_rule": true
+    },
+    {
+      "id": "DCE:v:futures",
+      "exchange": "DCE",
+      "product_code": "v",
+      "product_name": "聚氯乙烯",
+      "instrument_type": "futures",
+      "multiplier": 5,
+      "tick_size": 1,
+      "as_of": "20261211",
+      "ref_symbol": "v2701",
+      "margin_long": 0.07,
+      "margin_short": 0.07,
+      "fee_open": {
+        "type": "fixed",
+        "value": 1.0
+      },
+      "fee_close": {
+        "type": "fixed",
+        "value": 1.0
+      },
+      "fee_close_today": {
+        "type": "fixed",
+        "value": 1.0
+      },
+      "notes": "聚氯乙烯；固定元/手为交易所口径交叉整理（公司加收另计）。官网 tradingParam 接口需申请 API token。",
+      "data_quality": "broker_proxy",
+      "source_urls": [
+        "https://hq.9qihuo.com/shouxufei/jiaoyisuo/DCE",
+        "https://duokongzhidao.com/dce/",
+        "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+        "http://www.dce.com.cn/dce/channel/list/180.html"
+      ],
+      "tradable": true,
+      "dce_intraday_rule": true
+    },
+    {
+      "id": "DCE:pp:futures",
+      "exchange": "DCE",
+      "product_code": "pp",
+      "product_name": "聚丙烯",
+      "instrument_type": "futures",
+      "multiplier": 5,
+      "tick_size": 1,
+      "as_of": "20261211",
+      "ref_symbol": "pp2701",
+      "margin_long": 0.07,
+      "margin_short": 0.07,
+      "fee_open": {
+        "type": "fixed",
+        "value": 1.0
+      },
+      "fee_close": {
+        "type": "fixed",
+        "value": 1.0
+      },
+      "fee_close_today": {
+        "type": "fixed",
+        "value": 1.0
+      },
+      "notes": "聚丙烯；固定元/手为交易所口径交叉整理（公司加收另计）。官网 tradingParam 接口需申请 API token。",
+      "data_quality": "broker_proxy",
+      "source_urls": [
+        "https://hq.9qihuo.com/shouxufei/jiaoyisuo/DCE",
+        "https://duokongzhidao.com/dce/",
+        "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+        "http://www.dce.com.cn/dce/channel/list/180.html"
+      ],
+      "tradable": true,
+      "dce_intraday_rule": true
+    },
+    {
+      "id": "DCE:eg:futures",
+      "exchange": "DCE",
+      "product_code": "eg",
+      "product_name": "乙二醇",
+      "instrument_type": "futures",
+      "multiplier": 10,
+      "tick_size": 1,
+      "as_of": "20261211",
+      "ref_symbol": "eg2701",
+      "margin_long": 0.07,
+      "margin_short": 0.07,
+      "fee_open": {
+        "type": "fixed",
+        "value": 3.0
+      },
+      "fee_close": {
+        "type": "fixed",
+        "value": 3.0
+      },
+      "fee_close_today": {
+        "type": "fixed",
+        "value": 3.0
+      },
+      "notes": "乙二醇；固定元/手为交易所口径交叉整理（公司加收另计）。官网 tradingParam 接口需申请 API token。",
+      "data_quality": "broker_proxy",
+      "source_urls": [
+        "https://hq.9qihuo.com/shouxufei/jiaoyisuo/DCE",
+        "https://duokongzhidao.com/dce/",
+        "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+        "http://www.dce.com.cn/dce/channel/list/180.html"
+      ],
+      "tradable": true,
+      "dce_intraday_rule": true
+    },
+    {
+      "id": "DCE:eb:futures",
+      "exchange": "DCE",
+      "product_code": "eb",
+      "product_name": "苯乙烯",
+      "instrument_type": "futures",
+      "multiplier": 5,
+      "tick_size": 1,
+      "as_of": "20261211",
+      "ref_symbol": "eb2701",
+      "margin_long": 0.08,
+      "margin_short": 0.08,
+      "fee_open": {
+        "type": "fixed",
+        "value": 3.0
+      },
+      "fee_close": {
+        "type": "fixed",
+        "value": 3.0
+      },
+      "fee_close_today": {
+        "type": "fixed",
+        "value": 3.0
+      },
+      "notes": "苯乙烯；固定元/手为交易所口径交叉整理（公司加收另计）。官网 tradingParam 接口需申请 API token。",
+      "data_quality": "broker_proxy",
+      "source_urls": [
+        "https://hq.9qihuo.com/shouxufei/jiaoyisuo/DCE",
+        "https://duokongzhidao.com/dce/",
+        "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+        "http://www.dce.com.cn/dce/channel/list/180.html"
+      ],
+      "tradable": true,
+      "dce_intraday_rule": true
+    },
+    {
+      "id": "DCE:pg:futures",
+      "exchange": "DCE",
+      "product_code": "pg",
+      "product_name": "液化石油气",
+      "instrument_type": "futures",
+      "multiplier": 20,
+      "tick_size": 1,
+      "as_of": "20261211",
+      "ref_symbol": "pg2701",
+      "margin_long": 0.11,
+      "margin_short": 0.11,
+      "fee_open": {
+        "type": "fixed",
+        "value": 6.0
+      },
+      "fee_close": {
+        "type": "fixed",
+        "value": 6.0
+      },
+      "fee_close_today": {
+        "type": "fixed",
+        "value": 6.0
+      },
+      "notes": "液化石油气；固定元/手为交易所口径交叉整理（公司加收另计）。官网 tradingParam 接口需申请 API token。",
+      "data_quality": "broker_proxy",
+      "source_urls": [
+        "https://hq.9qihuo.com/shouxufei/jiaoyisuo/DCE",
+        "https://duokongzhidao.com/dce/",
+        "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+        "http://www.dce.com.cn/dce/channel/list/180.html"
+      ],
+      "tradable": true,
+      "dce_intraday_rule": true
+    },
+    {
+      "id": "DCE:bz:futures",
+      "exchange": "DCE",
+      "product_code": "bz",
+      "product_name": "纯苯",
+      "instrument_type": "futures",
+      "multiplier": 30,
+      "tick_size": 1,
+      "as_of": "20261211",
+      "ref_symbol": "bz2701",
+      "margin_long": 0.07,
+      "margin_short": 0.07,
+      "fee_open": {
+        "type": "fixed",
+        "value": 3.0
+      },
+      "fee_close": {
+        "type": "fixed",
+        "value": 3.0
+      },
+      "fee_close_today": {
+        "type": "fixed",
+        "value": 3.0
+      },
+      "notes": "纯苯；固定元/手为交易所口径交叉整理（公司加收另计）。官网 tradingParam 接口需申请 API token。",
+      "data_quality": "broker_proxy",
+      "source_urls": [
+        "https://hq.9qihuo.com/shouxufei/jiaoyisuo/DCE",
+        "https://duokongzhidao.com/dce/",
+        "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+        "http://www.dce.com.cn/dce/channel/list/180.html"
+      ],
+      "tradable": true,
+      "dce_intraday_rule": true
+    },
+    {
+      "id": "DCE:rr:futures",
+      "exchange": "DCE",
+      "product_code": "rr",
+      "product_name": "粳米",
+      "instrument_type": "futures",
+      "multiplier": 10,
+      "tick_size": 1,
+      "as_of": "20261211",
+      "ref_symbol": "rr2701",
+      "margin_long": 0.06,
+      "margin_short": 0.06,
+      "fee_open": {
+        "type": "fixed",
+        "value": 1.0
+      },
+      "fee_close": {
+        "type": "fixed",
+        "value": 1.0
+      },
+      "fee_close_today": {
+        "type": "fixed",
+        "value": 1.0
+      },
+      "notes": "粳米；固定元/手为交易所口径交叉整理（公司加收另计）。官网 tradingParam 接口需申请 API token。",
+      "data_quality": "broker_proxy",
+      "source_urls": [
+        "https://hq.9qihuo.com/shouxufei/jiaoyisuo/DCE",
+        "https://duokongzhidao.com/dce/",
+        "https://www.cjfco.com.cn/main/customerservice/tradingguide/gssxfbzgs/index.shtml",
+        "http://www.dce.com.cn/dce/channel/list/180.html"
+      ],
+      "tradable": true,
+      "dce_intraday_rule": true
+    }
+  ]
+}
