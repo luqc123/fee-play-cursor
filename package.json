@@ -1,0 +1,9 @@
+{
+  "name": "fee-play-cursor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/js/*.test.js",
+    "test:data": "python -m pytest tests/python -q"
+  }
+}
