@@ -12,14 +12,26 @@
 | SHFE / INE | 上海期货交易所 / 上期能源 | https://www.shfe.com.cn/ |
 | GFEX | 广州期货交易所 | http://www.gfex.com.cn/ |
 
-## 快速开始
+## 在线访问
+
+GitHub Pages：https://luqc123.github.io/fee-play-cursor/
+
+仓库：https://github.com/luqc123/fee-play-cursor
+
+- 期货模拟：`/public/`
+- 现货/港股：`/public/spot.html`
+- 券商分层：`/public/broker.html`
+- 期货交返：`/public/rules.html`
+
+## 本地快速开始
 
 ```bash
 # 1) 抓取/整理近月交易与结算参数
 python scripts/fetch_exchange_data.py
 
 # 2) 启动本地站点（必须用 HTTP，勿直接 file://）
-python -m http.server 8080
+python scripts/serve_utf8.py
+# 或: python -m http.server 8080
 ```
 
 浏览器打开：http://127.0.0.1:8080/public/
