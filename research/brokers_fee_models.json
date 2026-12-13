@@ -1,0 +1,345 @@
+{
+  "as_of": "2026-12-13",
+  "title": "券商加价与客户分层",
+  "notes": "交易所/中登规费底座相同；差异在券商加价、协议佣金、免五、期货交返资格。公示多为上限或默认档，账户实收以交割单/结算单为准。详见 research/broker_fee_markup.md、research/quant_vs_retail_fees.md。",
+  "formulas": {
+    "spot_a_share": {
+      "id": "spot_a_share",
+      "label": "A 股现货",
+      "buy": "佣金 = 免五 ? A×r : max(A×r, min_fee)；合计 = 佣金 + 过户费",
+      "sell": "佣金同上；合计 = 佣金 + 印花税(A×0.05%) + 过户费(A×0.001%)",
+      "warn": "若佣金含经手费/证管费，勿再单独加一层"
+    },
+    "futures_multiple": {
+      "id": "futures_multiple",
+      "label": "期货·倍数",
+      "expr": "F客户 = N × F交易所（开/平/平今分别乘）"
+    },
+    "futures_addon": {
+      "id": "futures_addon",
+      "label": "期货·加收",
+      "expr": "F客户 = F交易所 + F加收"
+    },
+    "futures_schedule": {
+      "id": "futures_schedule",
+      "label": "期货·绝对价目",
+      "expr": "F客户 = F价目表；隐含倍数 N = F价目 / F交易所"
+    }
+  },
+  "client_tiers": {
+    "doc": "research/quant_vs_retail_fees.md",
+    "tiers": [
+      {
+        "id": "retail",
+        "name": "个人散户",
+        "badge": "零售",
+        "spot_r": 0.00025,
+        "spot_r_label": "万 2.5",
+        "spot_min_fee": 5,
+        "spot_waive_min_fee": false,
+        "futures_multiple": 3,
+        "futures_addon": 0,
+        "futures_rebate_share": 0,
+        "program_trading_excluded": false,
+        "flow_fee_line": false,
+        "summary": "佣金偏高，常有 5 元起点；期货倍数常见 2–3；交返很少。",
+        "notes": "零售通常更高佣金，几乎拿不到期货交返分成。"
+      },
+      {
+        "id": "quant_pb",
+        "name": "量化 / PB 大客户",
+        "badge": "量化",
+        "spot_r": 0.00012,
+        "spot_r_label": "万 1.2（媒体基准）",
+        "spot_r_range": [0.0001, 0.00015],
+        "spot_min_fee": 5,
+        "spot_waive_min_fee": true,
+        "futures_multiple": 1.1,
+        "futures_addon": 0,
+        "futures_rebate_share": 0.5,
+        "program_trading_excluded": true,
+        "flow_fee_line": false,
+        "summary": "协议佣金更低，常谈免五；流量成本多打包进佣金；程序化账户可能吃不到交返。",
+        "notes": "媒体调查口述区间万 1–万 1.5，基准约万 1.2；证券返佣禁止；特定程序化可能被排除出期货减收。",
+        "evidence": [
+          "https://www.nbd.com.cn/articles/2025-08-07/4005227.html",
+          "https://one.sse.com.cn/member/hyjgzj/hy_hyzc_cjwt/",
+          "https://finance.caixin.com/m/2024-01-08/102154365.html"
+        ]
+      },
+      {
+        "id": "institution",
+        "name": "其他机构（含公募）",
+        "badge": "机构",
+        "spot_r": 0.0003,
+        "spot_r_label": "按协议（公募曾更高）",
+        "spot_min_fee": 5,
+        "spot_waive_min_fee": false,
+        "futures_multiple": 1.2,
+        "futures_addon": 1,
+        "futures_rebate_share": 0.6,
+        "program_trading_excluded": false,
+        "flow_fee_line": false,
+        "summary": "机构≠一律更便宜。公募曾因研究服务等高于散户；产业户可谈交返。",
+        "notes": "证券时报 2024：公募股票佣金曾显著高于个人常见万 1–万 3。",
+        "evidence": ["https://www.stcn.com/article/detail/1192105.html"]
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "spot_10k_buy",
+      "title": "沪市买入 1 万元",
+      "amount": 10000,
+      "side": "buy",
+      "desc": "同一成交额：散户易被 5 元起点抬高；量化靠低费率 + 免五压成本。印花税买入为 0。"
+    },
+    {
+      "id": "futures_10_yuan",
+      "title": "期货一手（交易所 10 元）",
+      "f_exchange": 10,
+      "desc": "零售 3 倍 vs 机构加收 1 元；若程序化排除交返，量化净成本未必全面更优。"
+    }
+  ],
+  "model_labels": {
+    "commission_cap_with_bundled_exchange_fees": "佣金上限（含经手/证管）",
+    "commission_cap": "佣金上限",
+    "commission_cap_plus_historical_passthrough_cut": "佣金上限 + 历史规费下调传导",
+    "absolute_schedule": "绝对价目表",
+    "multiple_or_personalized_addon": "倍数或个性化加收",
+    "exchange_plus_addon": "交易所标准 + 加收",
+    "multiple": "交易所倍数",
+    "company_standard_notices": "公司标准通知/价目",
+    "portal_fee_standard": "营业厅/门户手续费标准",
+    "to_classify_after_pdf": "待入库 PDF 后归类"
+  },
+  "brokers": [
+    {
+      "id": "CITICS",
+      "name": "中信证券",
+      "type": "securities",
+      "model": "commission_cap_with_bundled_exchange_fees",
+      "spot": {
+        "a_share_commission_cap": 0.003,
+        "min_fee": 5,
+        "commission_includes": ["handling_fee", "regulator_fee", "szse_transfer_fee"],
+        "sse_transfer_fee_separate": true
+      },
+      "evidence": ["https://www.citics.com/newsite/xxgs/cgxm_21852/index.html"],
+      "verify": "对照交割单佣金+印花税+沪市过户费；勿重复加经手/证管。"
+    },
+    {
+      "id": "HTSC",
+      "name": "华泰证券",
+      "type": "securities",
+      "model": "commission_cap_with_bundled_exchange_fees",
+      "spot": {
+        "a_share_commission_cap": 0.003,
+        "min_fee": 5,
+        "commission_includes": ["handling_fee", "regulator_fee"]
+      },
+      "evidence": ["华泰证券官网费用公示；涨乐 APP 佣金查询"],
+      "verify": "先取 APP 账户费率 r，再用 A 股公式验算。"
+    },
+    {
+      "id": "CMS",
+      "name": "招商证券",
+      "type": "securities",
+      "model": "commission_cap",
+      "spot": { "a_share_commission_cap": 0.003, "min_fee": 5 },
+      "evidence": ["https://www.newone.com.cn/"],
+      "verify": "股票佣金与两融利息分栏，勿混算。"
+    },
+    {
+      "id": "GF",
+      "name": "广发证券",
+      "type": "securities",
+      "model": "commission_cap",
+      "spot": { "a_share_commission_cap": 0.003, "min_fee": 5 },
+      "evidence": [
+        "https://www.gf.com.cn/web/article/detail/63f7212d216517001a7ac652",
+        "https://edu.gf.com.cn/knowledge/detail/5d79ec1332cd64b2200001da"
+      ],
+      "verify": "按公示表核 A 股与港股通佣金结构。"
+    },
+    {
+      "id": "CSC",
+      "name": "中信建投",
+      "type": "securities",
+      "model": "commission_cap",
+      "spot": { "a_share_commission_cap": 0.003, "min_fee": 5 },
+      "evidence": ["https://www.csc108.com/aboutus/info/transactionfees"],
+      "verify": "用费用公示附件 + 交割单交叉核。"
+    },
+    {
+      "id": "GUOSEN",
+      "name": "国信证券",
+      "type": "securities",
+      "model": "commission_cap",
+      "spot": { "a_share_commission_cap": 0.003, "min_fee": 5 },
+      "evidence": ["国信证券官网收费公示"],
+      "verify": "需账户实际 r；上限仅作边界检查。"
+    },
+    {
+      "id": "GTHT",
+      "name": "国泰海通",
+      "type": "securities",
+      "model": "commission_cap_plus_historical_passthrough_cut",
+      "spot": {
+        "a_share_commission_cap": 0.003,
+        "min_fee": 5,
+        "historical_cut_20230828": 0.0000146
+      },
+      "evidence": [
+        "https://www.haitong.com/ChannelHome/73663/5894462.shtml",
+        "https://www.cnfin.com/kx/detail/20230824/3920314_1.html"
+      ],
+      "verify": "历史：r_new=r_old−0.0000146；今日以 APP 查询为准。"
+    },
+    {
+      "id": "CTSEC",
+      "name": "财通证券",
+      "type": "securities",
+      "model": "commission_cap",
+      "spot": { "a_share_commission_cap": 0.003, "min_fee": 5 },
+      "evidence": ["https://www.ctsec.com/news/detail/9316859"],
+      "verify": "期权按张收费，勿套用股票佣金公式。"
+    },
+    {
+      "id": "DFZQ",
+      "name": "东方证券",
+      "type": "securities",
+      "model": "commission_cap",
+      "spot": {
+        "a_share_commission_cap": 0.003,
+        "min_fee": 5,
+        "flow_fee_default_to_client": false
+      },
+      "evidence": [
+        "东方证券官网费用公示",
+        "https://one.sse.com.cn/member/hyjgzj/hy_hyzc_cjwt/"
+      ],
+      "verify": "默认不加流量费，除非合同明示且合规。"
+    },
+    {
+      "id": "XYZQ",
+      "name": "兴业证券",
+      "type": "securities",
+      "model": "commission_cap",
+      "spot": { "a_share_commission_cap": 0.003, "min_fee": 5 },
+      "evidence": ["兴业证券官网收费标准"],
+      "verify": "用账户 r + A 股公式。"
+    },
+    {
+      "id": "CITICF",
+      "name": "中信期货",
+      "type": "futures",
+      "model": "absolute_schedule",
+      "futures": {
+        "publish_form": "absolute_open_close_today_by_contract",
+        "typical_implied_multiple_speculation": 3,
+        "hedge_often_half_of_speculation": true
+      },
+      "evidence": [
+        "https://www.citicsf.com/e-futures/content/000213/775602",
+        "https://www.citicf.com/e-futures/csc/question/66"
+      ],
+      "verify": "F客户=价目表；N隐含=价目/交易所。"
+    },
+    {
+      "id": "BHFCC",
+      "name": "渤海期货",
+      "type": "futures",
+      "model": "multiple_or_personalized_addon",
+      "futures": {
+        "account_modes": ["multiple", "personalized_addon"],
+        "on_exchange_change": "倍数账户保持 N；个性化账户随交易所变动调加收"
+      },
+      "evidence": [
+        "https://www.bhfcc.com/m/p-enter-Notice_cid_95.html",
+        "https://www.bhfcc.com/research-deta_Id_6154.html"
+      ],
+      "verify": "先判断账户模式，再套倍数或加收。"
+    },
+    {
+      "id": "SDICAX",
+      "name": "国投安信期货",
+      "type": "futures",
+      "model": "exchange_plus_addon",
+      "futures": { "negotiable_addon": true },
+      "evidence": ["国投安信期货官网费用标准栏目"],
+      "verify": "F客户=F交易所+协议加收。"
+    },
+    {
+      "id": "GUOSENQH",
+      "name": "国信期货",
+      "type": "futures",
+      "model": "exchange_plus_addon",
+      "futures": {
+        "table_header": "在交易所手续费基础上加收",
+        "example_add_al_cny": 15
+      },
+      "evidence": [
+        "https://www.guosenqh.com.cn/main/custservice/varietyinfo/infohz/jjywsxf/index.html"
+      ],
+      "verify": "加收列 ≠ 全包价；要加在交易所费之上。"
+    },
+    {
+      "id": "NANHUA",
+      "name": "南华期货",
+      "type": "futures",
+      "model": "multiple",
+      "futures": {
+        "default_trade_multiple": 3,
+        "delivery_physical_multiple": 2,
+        "delivery_cash_multiple": 1.5,
+        "agreement_overrides": true
+      },
+      "evidence": ["https://www.nanhua.net/subpage/productservice/fee.html"],
+      "verify": "默认交易 3 倍；交割另有倍数；以结算单为准。"
+    },
+    {
+      "id": "YHQH",
+      "name": "银河期货",
+      "type": "futures",
+      "model": "company_standard_notices",
+      "futures": { "periodic_standard_notices": true },
+      "evidence": ["https://www.yhqh.com.cn/col72/list.html"],
+      "verify": "按生效日通知价目，再反推倍数或加收。"
+    },
+    {
+      "id": "YAQH",
+      "name": "永安期货",
+      "type": "futures",
+      "model": "portal_fee_standard",
+      "evidence": ["https://www.yaqh.com/yingyeting.html"],
+      "verify": "先把门户价目归类为倍数/加收/绝对，再算。"
+    },
+    {
+      "id": "OSEC",
+      "name": "东证期货",
+      "type": "futures",
+      "model": "exchange_plus_addon",
+      "futures": { "negotiable_addon": true, "public_full_schedule": "limited" },
+      "evidence": ["结算单 / 开户协议"],
+      "verify": "需客户费率卡；证据强度=结算单。"
+    },
+    {
+      "id": "EBSCN_FUT",
+      "name": "光大期货",
+      "type": "futures",
+      "model": "exchange_plus_addon",
+      "futures": { "negotiable_addon": true, "public_full_schedule": "limited" },
+      "evidence": ["结算单 / 开户协议"],
+      "verify": "同东证：以结算单拆分核对。"
+    },
+    {
+      "id": "FOUNDER_MID",
+      "name": "方正中期期货",
+      "type": "futures",
+      "model": "to_classify_after_pdf",
+      "evidence": ["公司官网手续费公示（待入库 data/raw/brokers）"],
+      "verify": "下载 PDF 归类模型后再套公式。"
+    }
+  ]
+}

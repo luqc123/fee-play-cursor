@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fee Play · 券商加价与客户分层</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/app.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("feeplay-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">Fee <span>Play</span> <small>Brokers</small></div>
+      <div class="topbar-actions">
+        <nav class="nav nav-scroll">
+          <a href="./index.html">期货模拟</a>
+          <a href="./spot.html">现货/港股</a>
+          <a class="active" href="./broker.html">券商分层</a>
+          <a href="./rules.html">期货交返</a>
+          <a href="./spot-rules.html">现货机制</a>
+          <a href="./sources.html">数据来源</a>
+        </nav>
+        <button type="button" class="theme-btn" id="themeToggle">浅色</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>券商加价<br />与客户分层</h1>
+      <p>交易所规费底座相同；差在协议佣金、免五、期货倍数/加收与交返资格。下方可对照散户 / 量化 / 其他机构，并浏览约 20 家券商公示模型。</p>
+      <p class="meta" id="loadStatus" style="color:var(--muted);font-family:var(--font-mono);font-size:0.8rem;margin-top:0.6rem">加载中</p>
+    </section>
+
+    <section class="section-block">
+      <div class="panel-h" style="padding:0 0 0.75rem;border:0">
+        <h2>客户档对照</h2>
+      </div>
+      <div id="tierCards" class="tier-grid"></div>
+    </section>
+
+    <section class="section-block">
+      <div class="panel">
+        <div class="panel-h">
+          <h2>分层试算</h2>
+        </div>
+        <div class="panel-b">
+          <div class="filters filters-4">
+            <label>现货成交额（元）
+              <input id="spotAmount" type="number" value="10000" min="1" step="100" />
+            </label>
+            <label>方向
+              <select id="spotSide">
+                <option value="buy">买入</option>
+                <option value="sell">卖出</option>
+              </select>
+            </label>
+            <label>期货交易所费（元/手）
+              <input id="futExchange" type="number" value="10" min="0" step="0.1" />
+            </label>
+            <label>交易所减收额（元/手）
+              <input id="futRebate" type="number" value="2" min="0" step="0.1" title="会员侧减收，再按分成传导" />
+            </label>
+          </div>
+
+          <h3 class="subhead">现货：三档对照</h3>
+          <div id="spotCompare"></div>
+
+          <h3 class="subhead">期货：三档对照</h3>
+          <div id="futCompare"></div>
+
+          <h3 class="subhead">自定协议（what-if）</h3>
+          <div class="filters filters-4">
+            <label>协议佣金 r
+              <input id="customR" type="number" value="0.00012" min="0" max="0.003" step="0.00001" />
+            </label>
+            <label class="check"><input id="customWaive" type="checkbox" checked /> 免五</label>
+            <label>期货倍数 N
+              <input id="customN" type="number" value="1.1" min="1" step="0.1" />
+            </label>
+            <label>或加收（元）
+              <input id="customAddon" type="number" value="0" min="0" step="0.1" />
+            </label>
+            <label class="check"><input id="customProgram" type="checkbox" checked /> 特定程序化（排除交返）</label>
+          </div>
+          <div class="tier-actions">
+            <button type="button" class="btn" id="btnApplyRetail">套用散户预设</button>
+            <button type="button" class="btn" id="btnApplyQuant">套用量化预设</button>
+            <button type="button" class="btn" id="btnApplyInst">套用机构预设</button>
+          </div>
+          <div id="customResult" style="margin-top:0.9rem"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="layout">
+        <section class="panel">
+          <div class="panel-h">
+            <h2>券商目录</h2>
+          </div>
+          <div class="panel-b">
+            <div class="filters">
+              <label>类型
+                <select id="filterType"></select>
+              </label>
+              <label>搜索
+                <input id="filterQuery" placeholder="名称 / 代码" />
+              </label>
+            </div>
+            <div id="brokerList" class="product-list"></div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-h">
+            <h2>加价模型</h2>
+          </div>
+          <div class="panel-b" id="brokerDetail">
+            <div class="loading">选择左侧券商</div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <footer class="footer">
+      本页为公开公示与媒体调查区间的验算框架，不是某家量化与券商的合同价。证券禁止向投资者返佣；流量费默认不向零售单列。实盘以交割单 / 结算单为准。调研笔记：<code>research/broker_fee_markup.md</code>、<code>research/quant_vs_retail_fees.md</code>。
+    </footer>
+  </div>
+  <script type="module" src="./js/broker_app.js?v=20261213b1"></script>
+</body>
+</html>
