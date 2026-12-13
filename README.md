@@ -23,6 +23,15 @@ GitHub Pages：https://luqc123.github.io/fee-play-cursor/
 - 券商分层：`/public/broker.html`
 - 期货交返：`/public/rules.html`
 
+## 质量保障
+
+```bash
+npm test                  # Node：手续费引擎 / 分享状态
+python -m pytest tests/python -q   # 数据完整性 + freshness
+```
+
+GitHub Actions：`CI`（push/PR）、`Deploy GitHub Pages`、`Refresh fee data`（每周一尝试抓取）。
+
 ## 本地快速开始
 
 ```bash
