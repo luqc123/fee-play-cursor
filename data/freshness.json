@@ -1,0 +1,19 @@
+{
+  "generated_on": "2026-12-13",
+  "summarized_at": "2026-12-13T19:18:16",
+  "product_count": 130,
+  "max_as_of": "2026-12-11",
+  "min_as_of": "2026-11-23",
+  "stale": false,
+  "by_exchange_max_as_of": {
+    "CFFEX": "2026-11-27",
+    "CZCE": "2026-12-11",
+    "DCE": "2026-12-11",
+    "GFEX": "2026-12-11",
+    "SHFE": "2026-12-11"
+  },
+  "quality_counts": {
+    "broker_proxy": 32,
+    "official": 98
+  }
+}

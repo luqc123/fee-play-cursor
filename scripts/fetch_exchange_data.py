@@ -839,7 +839,26 @@ def main() -> None:
                 "tradable": p.get("tradable", True),
             }
         )
-    save_json(DATA / "fees.json", fees)
+    # Keep object shape expected by the frontend / CI (items + generated_on).
+    existing_meta: dict[str, Any] = {}
+    fees_path = DATA / "fees.json"
+    if fees_path.exists():
+        try:
+            old = json.loads(fees_path.read_text(encoding="utf-8"))
+            if isinstance(old, dict):
+                for key in ("convention", "close_today_rule_enum"):
+                    if key in old:
+                        existing_meta[key] = old[key]
+        except Exception:
+            existing_meta = {}
+    save_json(
+        fees_path,
+        {
+            "generated_on": date.today().isoformat(),
+            **existing_meta,
+            "items": fees,
+        },
+    )
 
     # Settlement snapshots summary (recent CZCE days + CFFEX)
     snapshots = {

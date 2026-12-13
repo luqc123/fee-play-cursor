@@ -65,9 +65,16 @@ def test_brokers_fee_models_json():
         assert b.get("id") and b.get("name") and b.get("type") in {"securities", "futures"}
 
 
-def test_freshness_helper_if_present():
-    path = DATA / "freshness.json"
-    if not path.exists():
-        pytest.skip("freshness.json not generated yet")
-    data = json.loads(path.read_text(encoding="utf-8"))
-    assert data.get("generated_on") or data.get("max_as_of")
+def test_freshness_json_present():
+    data = load("freshness.json")
+    assert data.get("product_count", 0) >= 50
+    assert data.get("max_as_of")
+
+
+def test_summarize_freshness_script():
+    from scripts.summarize_freshness import summarize
+
+    payload = load("fees.json")
+    summary = summarize(payload)
+    assert summary["product_count"] == len(payload["items"])
+    assert summary["max_as_of"]

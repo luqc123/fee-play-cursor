@@ -5,6 +5,11 @@ import {
   formatFee,
   qualityLabel,
 } from "./engine.js?v=20261213d";
+import {
+  formatFreshness,
+  loadFreshnessFile,
+  maxAsOf,
+} from "./freshness.js?v=20261213f1";
 
 const EX_LABEL = {
   CFFEX: "中金所",
@@ -62,7 +67,25 @@ async function loadData() {
     const payload = await res.json();
     products = normalizeProducts(payload);
     if (!products.length) throw new Error("fees.json 无可用品种（需要数组或 items 字段）");
-    status.textContent = `已加载 ${products.length} 个品种/系列`;
+    const freshFile = await loadFreshnessFile();
+    const generatedOn = freshFile?.generated_on || payload.generated_on || null;
+    const maxDay = freshFile?.max_as_of || maxAsOf(products);
+    const stale =
+      freshFile?.stale ??
+      (maxDay
+        ? (Date.now() - Date.parse(maxDay + "T00:00:00")) / 86400000 > 14
+        : false);
+    status.textContent = formatFreshness({
+      generatedOn,
+      maxAsOf: maxDay,
+      count: products.length,
+      stale,
+    });
+    status.title = stale
+      ? "部分交易所参数可能超过两周，可用 Actions「Refresh fee data」手动刷新"
+      : "数据来自仓库 curated fees.json";
+    if (stale) status.classList.add("status-stale");
+    else status.classList.remove("status-stale");
     fillFilters();
     renderList();
   } catch (e) {

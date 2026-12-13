@@ -683,3 +683,7 @@ label.check input {
 }
 
 .meta { color: var(--muted); }
+
+.status-stale {
+  color: var(--warn) !important;
+}
