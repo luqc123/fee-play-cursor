@@ -1,15 +1,21 @@
 import {
+  applyFuturesMarkup,
   applyTrade,
   canTrade,
   emptyState,
   formatFee,
   qualityLabel,
-} from "./engine.js?v=20261213d";
+} from "./engine.js?v=20261213d2";
 import {
   formatFreshness,
   loadFreshnessFile,
   maxAsOf,
 } from "./freshness.js?v=20261213f1";
+import { getTier, tierOptionsHtml } from "./client_tier.js?v=20261213c1";
+
+let clientTierId = "exchange";
+let markupN = 1;
+let markupAdd = 0;
 
 const EX_LABEL = {
   CFFEX: "中金所",
@@ -183,6 +189,11 @@ function renderDetail() {
     </div>
     <p class="note">${formatNotes(p)}</p>
     <div class="trade-form">
+      <label>客户档
+        <select id="clientTier">${tierOptionsHtml(clientTierId)}</select>
+      </label>
+      <label>期货倍数 N<input id="markupN" type="number" min="1" step="0.1" value="${markupN}" /></label>
+      <label>或加收（元）<input id="markupAdd" type="number" min="0" step="0.1" value="${markupAdd}" /></label>
       <label>价格<input id="price" type="number" step="any" value="${guessPrice(p)}" /></label>
       <label>手数<input id="lots" type="number" min="1" step="1" value="1" /></label>
       <label>可交易性<input value="${openCheck.ok ? "可交易(模拟)" : openCheck.reason}" disabled /></label>
@@ -207,10 +218,33 @@ function renderDetail() {
   box.querySelectorAll("[data-act]").forEach((btn) => {
     btn.addEventListener("click", () => doTrade(btn.getAttribute("data-act")));
   });
+  $("clientTier")?.addEventListener("change", () => {
+    clientTierId = $("clientTier").value;
+    const t = getTier(clientTierId);
+    markupN = t.futures.multiple;
+    markupAdd = t.futures.addon;
+    if ($("markupN")) $("markupN").value = String(markupN);
+    if ($("markupAdd")) $("markupAdd").value = String(markupAdd);
+  });
+  $("markupN")?.addEventListener("change", () => {
+    markupN = Number($("markupN").value) || 1;
+  });
+  $("markupAdd")?.addEventListener("change", () => {
+    markupAdd = Number($("markupAdd").value) || 0;
+  });
   $("resetPos")?.addEventListener("click", () => {
     stateByProduct.set(p.id, emptyState());
     renderDetail();
   });
+}
+
+function currentMarkup() {
+  const add = Number($("markupAdd")?.value ?? markupAdd) || 0;
+  const n = Number($("markupN")?.value ?? markupN) || 1;
+  markupAdd = add;
+  markupN = n;
+  if (add > 0) return { mode: "addon", addon: add, multiple: 1 };
+  return { mode: "multiple", multiple: n, addon: 0 };
 }
 
 function guessPrice(p) {
@@ -237,14 +271,20 @@ function doTrade(action) {
     return;
   }
   stateByProduct.set(selected.id, result.state);
+  const marked = applyFuturesMarkup(result.fee, currentMarkup());
+  let msg = result.message;
+  if (marked.markupAmount > 1e-9) {
+    msg += `\n客户应付(含加价) ${marked.customer.toFixed(2)} 元（加价 ${marked.markupAmount.toFixed(2)}；模式 ${marked.mode}${marked.multiple ? " N=" + marked.multiple : ""}）`;
+  } else {
+    msg += `\n客户应付 = 交易所口径 ${marked.customer.toFixed(2)} 元（未加价）`;
+  }
   el.className = "result ok";
-  el.textContent = result.message;
+  el.textContent = msg;
   renderDetail();
-  // keep result after re-render
   const el2 = $("tradeResult");
   if (el2) {
     el2.className = "result ok";
-    el2.textContent = result.message;
+    el2.textContent = msg;
   }
 }
 

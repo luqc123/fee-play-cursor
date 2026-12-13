@@ -203,3 +203,25 @@ export function qualityLabel(q) {
   if (q === "broker_proxy") return "公示交叉";
   return q || "未知";
 }
+
+/** Map exchange-side fee to customer payable under a broker markup model. */
+export function applyFuturesMarkup(exchangeFee, markup = null) {
+  const base = Number(exchangeFee) || 0;
+  if (!markup) {
+    return { exchange: base, customer: base, markupAmount: 0, mode: "exchange" };
+  }
+  const mode =
+    markup.mode === "addon" || (markup.mode !== "multiple" && Number(markup.addon) > 0)
+      ? "addon"
+      : "multiple";
+  if (mode === "addon") {
+    const add = Number(markup.addon) || 0;
+    return { exchange: base, customer: base + add, markupAmount: add, mode };
+  }
+  const n = Number(markup.multiple) || 1;
+  if (n === 1) {
+    return { exchange: base, customer: base, markupAmount: 0, mode: "exchange", multiple: 1 };
+  }
+  const customer = base * n;
+  return { exchange: base, customer, markupAmount: customer - base, mode, multiple: n };
+}

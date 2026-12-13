@@ -57,7 +57,7 @@ function pushCommission(lines, product, amount, rate, opts = {}) {
   const minFee = Number(product.commission?.min_fee || 0);
   let commission = amount * rate;
   const currency = product.commission?.currency || "CNY";
-  if (minFee > 0 && commission > 0 && commission < minFee) {
+  if (!opts.waiveMinFee && minFee > 0 && commission > 0 && commission < minFee) {
     lines.push({
       id: "commission_min",
       label: "佣金（已达起点）",
@@ -66,6 +66,16 @@ function pushCommission(lines, product, amount, rate, opts = {}) {
       detail: `费率 ${pct(rate)}，不足起点按 ${minFee} ${currency} 计`,
     });
     return minFee;
+  }
+  if (opts.waiveMinFee && minFee > 0 && commission > 0 && commission < minFee) {
+    lines.push({
+      id: "commission",
+      label: "佣金（协议免五）",
+      amount: commission,
+      who: "investor",
+      detail: `费率 ${pct(rate)}，已按协议不执行 ${minFee} ${currency} 起点`,
+    });
+    return commission;
   }
   lines.push({
     id: "commission",
@@ -145,7 +155,9 @@ function calcAmountMode(product, opts) {
     return { ok: false, reason: `佣金率超过公示上限 ${pct(cap)}` };
   }
 
-  let investorTotal = pushCommission(lines, product, amount, rate);
+  let investorTotal = pushCommission(lines, product, amount, rate, {
+    waiveMinFee: !!opts.waiveMinFee,
+  });
   const feePart = applyRateFees(product, side, amount, lines, { faceValue: opts.faceValue });
   investorTotal += feePart.investorTotal;
   let memberTotal = feePart.memberTotal;

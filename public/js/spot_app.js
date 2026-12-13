@@ -5,10 +5,13 @@ import {
   pct,
   qualityLabel,
   resolveCommissionRate,
-} from "./spot_engine.js?v=20261213p123";
+} from "./spot_engine.js?v=20261213p124";
 import { initTheme } from "./theme.js?v=20261213t2";
+import { getTier, tierOptionsHtml } from "./client_tier.js?v=20261213c1";
 
 initTheme();
+
+let spotTierId = "exchange";
 
 const MARKET_LABEL = {
   SSE: "上交所",
@@ -238,14 +241,19 @@ function formFields(p) {
       <label>平仓线<input id="closeLine" type="number" step="any" value="${r.close_line ?? 1.3}" /></label>`;
   }
 
+  const tier = getTier(spotTierId);
+  const defaultR =
+    tier.spot.r != null ? tier.spot.r : resolveCommissionRate(p, { tenor: p.tenors?.[0] });
   // amount mode
   return `
+    <label>客户档<select id="clientTier">${tierOptionsHtml(spotTierId)}</select></label>
     <label>方向<select id="side">${p.sides.map((s) => `<option value="${s}">${sideLabel(p, s)}</option>`).join("")}</select></label>
     <label>${isHk ? "成交金额（港币）" : "成交金额（元）"}
       <input id="amount" type="number" min="0" step="any" value="100000" /></label>
     ${isRepo ? `<label>期限（天）<select id="tenor">${(p.tenors || [1]).map((t) => `<option value="${t}">${t}天</option>`).join("")}</select></label>` : ""}
     <label>佣金率（小数）
-      <input id="commissionRate" type="number" min="0" step="any" value="${resolveCommissionRate(p, { tenor: p.tenors?.[0] })}" /></label>
+      <input id="commissionRate" type="number" min="0" step="any" value="${defaultR}" /></label>
+    <label class="check"><input id="waiveMinFee" type="checkbox" ${tier.spot.waiveMin ? "checked" : ""} />免五（协议不执行起点）</label>
     <label class="check"><input id="includeMember" type="checkbox" />成本分解计入会员侧经手费/证管费</label>
     <label class="check"><input id="estFlow" type="checkbox" />估算会员流量费</label>
     <label>申报笔数<input id="orderCount" type="number" min="0" step="1" value="2" /></label>`;
@@ -284,9 +292,21 @@ function renderDetail() {
   `;
 
   $("tenor")?.addEventListener("change", () => {
-    if ($("commissionRate")) {
+    if ($("commissionRate") && spotTierId === "exchange") {
       $("commissionRate").value = resolveCommissionRate(p, { tenor: Number($("tenor").value) });
     }
+    runCalc();
+  });
+
+  $("clientTier")?.addEventListener("change", () => {
+    spotTierId = $("clientTier").value;
+    const t = getTier(spotTierId);
+    if ($("commissionRate")) {
+      $("commissionRate").value = String(
+        t.spot.r != null ? t.spot.r : resolveCommissionRate(p, { tenor: Number($("tenor")?.value) })
+      );
+    }
+    if ($("waiveMinFee")) $("waiveMinFee").checked = !!t.spot.waiveMin;
     runCalc();
   });
 
@@ -363,6 +383,7 @@ function collectOpts(p) {
     ...base,
     amount: Number($("amount")?.value),
     commissionRate: Number($("commissionRate")?.value),
+    waiveMinFee: !!$("waiveMinFee")?.checked,
     tenor: $("tenor") ? Number($("tenor").value) : undefined,
   };
 }

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  applyFuturesMarkup,
   applyTrade,
   calcOneSideFee,
   canTrade,
@@ -65,3 +66,17 @@ describe("qualityLabel", () => {
     assert.equal(qualityLabel("broker_proxy"), "公示交叉");
   });
 });
+
+describe("applyFuturesMarkup", () => {
+  it("keeps exchange-only fee", () => {
+    const r = applyFuturesMarkup(10, { mode: "multiple", multiple: 1 });
+    assert.equal(r.customer, 10);
+    assert.equal(r.markupAmount, 0);
+  });
+
+  it("applies multiple and addon", () => {
+    assert.equal(applyFuturesMarkup(10, { mode: "multiple", multiple: 3 }).customer, 30);
+    assert.equal(applyFuturesMarkup(10, { mode: "addon", addon: 1 }).customer, 11);
+  });
+});
+
