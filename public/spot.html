@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fee Play · 现货 / 港股通费用模拟</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/app.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("feeplay-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">Fee <span>Play</span> <small>Spot / HK</small></div>
+      <div class="topbar-actions">
+        <nav class="nav nav-scroll">
+          <a href="./index.html">期货模拟</a>
+          <a class="active" href="./spot.html">现货/港股</a>
+          <a href="./rules.html">期货交返</a>
+          <a href="./spot-rules.html">现货机制</a>
+          <a href="./sources.html">数据来源</a>
+        </nav>
+        <button type="button" class="theme-btn" id="themeToggle">浅色</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>现货 · 债券 · 港股<br />费用模拟</h1>
+      <p>P0–P3：沪深北竞价、基金、债券、逆回购、港股通、ETF 申赎、期权、股票质押、港股本地账户、融资融券与维保试算。费率按规则大类覆盖。</p>
+    </section>
+
+    <div class="layout">
+      <section class="panel">
+        <div class="panel-h">
+          <h2>品种大类</h2>
+          <span id="loadStatus" class="meta" style="color:var(--muted);font-family:var(--font-mono);font-size:0.8rem">加载中</span>
+        </div>
+        <div class="panel-b">
+          <div class="filters filters-4">
+            <label>市场<select id="filterMarket"></select></label>
+            <label>类型<select id="filterClass"></select></label>
+            <label>分期<select id="filterPhase"></select></label>
+            <label>搜索<input id="filterQuery" placeholder="名称 / 代码 / P1" /></label>
+          </div>
+          <div id="productList" class="product-list"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-h">
+          <h2>费用试算</h2>
+        </div>
+        <div class="panel-b" id="detail">
+          <div class="loading">选择左侧品种大类后开始模拟</div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      本页为公开标准与券商示例利率的估算工具。A 股向客户返佣被禁止；流量费默认不进零售账单。实盘以交割单为准。
+    </footer>
+  </div>
+  <script type="module" src="./js/spot_app.js?v=20261213p123"></script>
+</body>
+</html>

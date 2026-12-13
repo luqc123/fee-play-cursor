@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,6 +8,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./css/app.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("feeplay-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
   <style>
     .md-body {
       max-width: 920px;
@@ -46,11 +54,16 @@
   <div class="wrap">
     <header class="topbar">
       <div class="brand">Fee <span>Play</span> <small>Sources</small></div>
-      <nav class="nav">
-        <a href="./index.html">模拟交易</a>
-        <a href="./rules.html">交返与申报费</a>
-        <a class="active" href="./sources.html">数据来源</a>
-      </nav>
+      <div class="topbar-actions">
+        <nav class="nav nav-scroll">
+          <a href="./index.html">期货模拟</a>
+          <a href="./spot.html">现货/港股</a>
+          <a href="./rules.html">期货交返</a>
+          <a href="./spot-rules.html">现货机制</a>
+          <a class="active" href="./sources.html">数据来源</a>
+        </nav>
+        <button type="button" class="theme-btn" id="themeToggle">浅色</button>
+      </div>
     </header>
 
     <section class="hero">
@@ -145,5 +158,6 @@
       box.innerHTML = `<p class="note">加载失败：${escapeHtml(e.message)}</p>`;
     }
   </script>
+  <script type="module" src="./js/theme.js?v=20261213t"></script>
 </body>
 </html>

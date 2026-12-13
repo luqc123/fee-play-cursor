@@ -1,0 +1,581 @@
+{
+  "as_of": "2026-12-13",
+  "currency": "CNY",
+  "disclaimer": "费率按品种大类整理。佣金为监管上限或券商常见上限，可在模拟页改写。经手费/证管费多为会员侧成本，默认计入「成本分解」供对照，是否已含在佣金中取决于券商约定。实盘以交易所、中登与交割单为准。",
+  "roadmap": {
+    "P0": ["equity", "etf_trade", "bond", "convertible", "repo", "hk_connect"],
+    "P1": ["etf_primary"],
+    "P2": ["option", "stock_pledge_repo", "hk_local"],
+    "P3": ["margin"]
+  },
+  "markets": [
+    {"code": "SSE", "name": "上交所"},
+    {"code": "SZSE", "name": "深交所"},
+    {"code": "BSE", "name": "北交所"},
+    {"code": "SSE_HK", "name": "沪港通"},
+    {"code": "SZSE_HK", "name": "深港通"},
+    {"code": "HKEX", "name": "港交所本地"}
+  ],
+  "margin_defaults": {
+    "financing_margin_min": 1.0,
+    "securities_lending_margin_min": 0.5,
+    "maintenance_extract": 3.0,
+    "broker_example": {
+      "financing_annual_rate": 0.0835,
+      "lending_annual_rate": 0.1035,
+      "warn_line": 1.5,
+      "close_line": 1.3,
+      "note": "利率与警戒/平仓线为券商示例（如招商/山证公示量级），可改写；交易所规定融资保证金比例不得低于100%（深证上〔2026〕31号自2026-01-19），融券不得低于50%。"
+    },
+    "evidence": [
+      "https://www.szse.cn/disclosure/notice/t20260114_618495.html",
+      "https://www.newone.com.cn/newonefront/finance-xx-ll.html"
+    ]
+  },
+  "flow_fee": {
+    "label": "交易单元流量费（会员侧）",
+    "pass_through_default": false,
+    "szse": {
+      "trade_order_cny": 0.1,
+      "non_trade_order_cny": 0.01,
+      "free_trade_orders_per_seat_year": 30000,
+      "evidence": "https://www.szse.cn/marketServices/deal/payFees/index.html"
+    },
+    "sse_note": "上交所 FAQ：佣金无法覆盖流量费时，会员仍不得向客户收取流量费。https://one.sse.com.cn/member/hyjgzj/hy_hyzc_cjwt/"
+  },
+  "rebate": {
+    "a_share_commission_rebate_allowed": false,
+    "note": "证券经纪向投资者返还佣金被监管禁止；与期货交返不同。",
+    "evidence": ["证券经纪业务管理办法（证监会令第204号）第八条"]
+  },
+  "products": [
+    {
+      "id": "SSE:A_EQUITY",
+      "market": "SSE",
+      "asset_class": "equity",
+      "code": "A",
+      "name": "上交所A股/存托凭证（竞价）",
+      "sample_symbols": ["600519", "688981"],
+      "sides": ["buy", "sell"],
+      "commission": {"cap_rate": 0.003, "default_rate": 0.00025, "min_fee": 5, "currency": "CNY"},
+      "fees": [
+        {"id": "stamp_tax", "label": "印花税", "rate": 0.0005, "side": "sell", "who": "investor", "note": "法定1‰减半征收，仅卖出"},
+        {"id": "transfer_fee", "label": "过户费", "rate": 0.00001, "side": "both", "who": "investor"},
+        {"id": "handling_fee", "label": "经手费", "rate": 0.0000341, "side": "both", "who": "member"},
+        {"id": "regulator_fee", "label": "证管费", "rate": 0.00002, "side": "both", "who": "member"}
+      ],
+      "evidence": ["https://www.sse.com.cn/services/tradingservice/charge/ssecharge/"],
+      "data_quality": "official"
+    },
+    {
+      "id": "SZSE:A_EQUITY",
+      "market": "SZSE",
+      "asset_class": "equity",
+      "code": "A",
+      "name": "深交所A股/存托凭证（竞价）",
+      "sample_symbols": ["000001", "300750"],
+      "sides": ["buy", "sell"],
+      "commission": {"cap_rate": 0.003, "default_rate": 0.00025, "min_fee": 5, "currency": "CNY"},
+      "fees": [
+        {"id": "stamp_tax", "label": "印花税", "rate": 0.0005, "side": "sell", "who": "investor", "note": "法定1‰减半征收，仅卖出"},
+        {"id": "transfer_fee", "label": "过户费", "rate": 0.00001, "side": "both", "who": "investor"},
+        {"id": "handling_fee", "label": "经手费", "rate": 0.0000341, "side": "both", "who": "member"},
+        {"id": "regulator_fee", "label": "证管费", "rate": 0.00002, "side": "both", "who": "member"}
+      ],
+      "evidence": ["https://www.szse.cn/marketServices/deal/payFees/index.html"],
+      "data_quality": "official"
+    },
+    {
+      "id": "BSE:A_EQUITY",
+      "market": "BSE",
+      "asset_class": "equity",
+      "code": "A",
+      "name": "北交所A股",
+      "sample_symbols": ["830799"],
+      "sides": ["buy", "sell"],
+      "commission": {"cap_rate": 0.0015, "default_rate": 0.00025, "min_fee": 5, "currency": "CNY"},
+      "fees": [
+        {"id": "stamp_tax", "label": "印花税", "rate": 0.0005, "side": "sell", "who": "investor"},
+        {"id": "transfer_fee", "label": "过户费", "rate": 0.00001, "side": "both", "who": "investor"},
+        {"id": "handling_fee", "label": "经手费", "rate": 0.000125, "side": "both", "who": "member", "note": "北证公告〔2023〕54号，自2023-08-28"}
+      ],
+      "evidence": ["https://www.csco.com.cn/uploadfiles/2026/01/20260109140747747.pdf"],
+      "data_quality": "official"
+    },
+    {
+      "id": "SSE:ETF_TRADE",
+      "market": "SSE",
+      "asset_class": "etf_trade",
+      "code": "ETF",
+      "name": "上交所ETF/基金二级市场",
+      "sample_symbols": ["510300", "511880"],
+      "sides": ["buy", "sell"],
+      "commission": {"cap_rate": 0.003, "default_rate": 0.0002, "min_fee": 5, "currency": "CNY"},
+      "fees": [
+        {"id": "stamp_tax", "label": "印花税", "rate": 0, "side": "both", "who": "investor"},
+        {"id": "handling_fee", "label": "经手费", "rate": 0.00004, "side": "both", "who": "member", "waivers": ["货币ETF", "债券ETF"]}
+      ],
+      "notes": "货币ETF、债券ETF经手费暂免。无过户费、无印花税。",
+      "evidence": ["https://www.sse.com.cn/services/tradingservice/charge/ssecharge/"],
+      "data_quality": "official"
+    },
+    {
+      "id": "SZSE:ETF_TRADE",
+      "market": "SZSE",
+      "asset_class": "etf_trade",
+      "code": "ETF",
+      "name": "深交所ETF/基金二级市场",
+      "sample_symbols": ["159915", "159001"],
+      "sides": ["buy", "sell"],
+      "commission": {"cap_rate": 0.003, "default_rate": 0.0002, "min_fee": 5, "currency": "CNY"},
+      "fees": [
+        {"id": "stamp_tax", "label": "印花税", "rate": 0, "side": "both", "who": "investor"},
+        {"id": "handling_fee", "label": "经手费", "rate": 0.00004, "side": "both", "who": "member", "waivers": ["货币ETF", "债券ETF"]}
+      ],
+      "notes": "货币ETF、债券ETF经手费暂免。公募REITs等减免见交易所目录。",
+      "evidence": ["https://www.szse.cn/marketServices/deal/payFees/index.html"],
+      "data_quality": "official"
+    },
+    {
+      "id": "SSE:BOND",
+      "market": "SSE",
+      "asset_class": "bond",
+      "code": "BOND",
+      "name": "上交所债券现券（不含可转债）",
+      "sample_symbols": ["019742"],
+      "sides": ["buy", "sell"],
+      "commission": {"cap_rate": 0.0002, "default_rate": 0.00005, "min_fee": 1, "currency": "CNY"},
+      "fees": [
+        {"id": "stamp_tax", "label": "印花税", "rate": 0, "side": "both", "who": "investor"},
+        {"id": "handling_fee", "label": "经手费", "rate": 0.000001, "side": "both", "who": "member", "status": "waived", "waiver_until": "2028-12-31", "cap_per_fill": 100}
+      ],
+      "notes": "2022-07-01至2028-12-31暂免债券现券经手费（不含可转债）。",
+      "evidence": ["https://www.sse.com.cn/services/tradingservice/charge/ssecharge/"],
+      "data_quality": "official"
+    },
+    {
+      "id": "SZSE:BOND",
+      "market": "SZSE",
+      "asset_class": "bond",
+      "code": "BOND",
+      "name": "深交所债券现券（不含可转债）",
+      "sample_symbols": ["100303"],
+      "sides": ["buy", "sell"],
+      "commission": {"cap_rate": 0.0002, "default_rate": 0.00005, "min_fee": 0, "currency": "CNY"},
+      "fees": [
+        {"id": "stamp_tax", "label": "印花税", "rate": 0, "side": "both", "who": "investor"},
+        {"id": "handling_fee", "label": "经手费", "rate": 0, "side": "both", "who": "member", "status": "waived", "waiver_until": "2028-12-31", "note": "原标准为分笔固定费，现暂免"}
+      ],
+      "notes": "2022-07-01至2028年底暂免（不含可转债）。",
+      "evidence": ["https://www.szse.cn/marketServices/deal/payFees/index.html"],
+      "data_quality": "official"
+    },
+    {
+      "id": "SSE:CONVERTIBLE",
+      "market": "SSE",
+      "asset_class": "convertible",
+      "code": "CB",
+      "name": "上交所可转债/可交换债",
+      "sample_symbols": ["113050"],
+      "sides": ["buy", "sell"],
+      "commission": {"cap_rate": 0.001, "default_rate": 0.0001, "min_fee": 1, "currency": "CNY"},
+      "fees": [
+        {"id": "stamp_tax", "label": "印花税", "rate": 0, "side": "both", "who": "investor"},
+        {"id": "handling_fee", "label": "经手费", "rate": 0.00004, "side": "both", "who": "member"}
+      ],
+      "notes": "可转债不在债券现券经手费暂免范围内。",
+      "evidence": ["https://www.sse.com.cn/services/tradingservice/charge/ssecharge/"],
+      "data_quality": "official"
+    },
+    {
+      "id": "SZSE:CONVERTIBLE",
+      "market": "SZSE",
+      "asset_class": "convertible",
+      "code": "CB",
+      "name": "深交所可转债/可交换债",
+      "sample_symbols": ["127045"],
+      "sides": ["buy", "sell"],
+      "commission": {"cap_rate": 0.001, "default_rate": 0.0001, "min_fee": 0, "currency": "CNY"},
+      "fees": [
+        {"id": "stamp_tax", "label": "印花税", "rate": 0, "side": "both", "who": "investor"},
+        {"id": "handling_fee", "label": "经手费", "rate": 0.00004, "side": "both", "who": "member"}
+      ],
+      "evidence": ["https://www.szse.cn/marketServices/deal/payFees/index.html"],
+      "data_quality": "official"
+    },
+    {
+      "id": "SSE:REPO",
+      "market": "SSE",
+      "asset_class": "repo",
+      "code": "GC",
+      "name": "上交所国债逆回购",
+      "sample_symbols": ["204001", "204007", "204014"],
+      "sides": ["buy"],
+      "side_labels": {"buy": "逆回购（融出资金）"},
+      "commission": {
+        "cap_by_tenor": {
+          "1": 0.00001,
+          "2": 0.00002,
+          "3": 0.00003,
+          "4": 0.00004,
+          "7": 0.00005,
+          "14": 0.0001,
+          "28": 0.0002,
+          "91": 0.0003,
+          "182": 0.0003
+        },
+        "default_rate": 0.00001,
+        "min_fee": 0,
+        "currency": "CNY",
+        "note": "券商公示上限，非交易所统一价"
+      },
+      "fees": [
+        {"id": "handling_fee", "label": "经手费", "rate": 0, "side": "both", "who": "member", "status": "waived"}
+      ],
+      "tenors": [1, 2, 3, 4, 7, 14, 28, 91, 182],
+      "notes": "交易所回购经手费暂免；客户成本主要为券商佣金。",
+      "evidence": ["https://www.sse.com.cn/services/tradingservice/charge/ssecharge/"],
+      "data_quality": "broker_cap"
+    },
+    {
+      "id": "SZSE:REPO",
+      "market": "SZSE",
+      "asset_class": "repo",
+      "code": "R",
+      "name": "深交所国债逆回购",
+      "sample_symbols": ["131810", "131801", "131802"],
+      "sides": ["buy"],
+      "side_labels": {"buy": "逆回购（融出资金）"},
+      "commission": {
+        "cap_by_tenor": {
+          "1": 0.00001,
+          "2": 0.00002,
+          "3": 0.00003,
+          "4": 0.00004,
+          "7": 0.00005,
+          "14": 0.0001,
+          "28": 0.0002,
+          "91": 0.0003,
+          "182": 0.0003
+        },
+        "default_rate": 0.00001,
+        "min_fee": 0,
+        "currency": "CNY"
+      },
+      "fees": [
+        {"id": "handling_fee", "label": "经手费", "rate": 0, "side": "both", "who": "member", "status": "waived"}
+      ],
+      "tenors": [1, 2, 3, 4, 7, 14, 28, 91, 182],
+      "evidence": ["https://www.szse.cn/marketServices/deal/payFees/index.html"],
+      "data_quality": "broker_cap"
+    },
+    {
+      "id": "SSE_HK:HK_EQUITY",
+      "market": "SSE_HK",
+      "asset_class": "hk_connect",
+      "code": "HK",
+      "name": "沪港通股票",
+      "sample_symbols": ["00700", "09988"],
+      "sides": ["buy", "sell"],
+      "currency": "HKD",
+      "commission": {"cap_rate": 0.003, "default_rate": 0.00025, "min_fee": 10, "currency": "CNY", "note": "佣金按人民币结算常见口径，起点约10元"},
+      "fees": [
+        {"id": "stamp_duty_hk", "label": "印花税(港)", "rate": 0.001, "side": "both", "who": "investor", "round": "ceil_hkd_1"},
+        {"id": "trading_fee", "label": "交易费", "rate": 0.0000565, "side": "both", "who": "investor"},
+        {"id": "transaction_levy", "label": "交易征费", "rate": 0.000027, "side": "both", "who": "investor"},
+        {"id": "frc_levy", "label": "会财局征费", "rate": 0.0000015, "side": "both", "who": "investor"},
+        {"id": "ccass_fee", "label": "股份交收费", "rate": 0.000042, "side": "both", "who": "investor", "note": "2025-06-30起无最低/最高"},
+        {"id": "investor_compensation_levy", "label": "投资者赔偿征费", "rate": 0.00002, "side": "both", "who": "investor", "status": "suspended"},
+        {"id": "special_levy", "label": "特别征费", "rate": 0.0003, "side": "both", "who": "investor", "status": "suspended"}
+      ],
+      "evidence": ["https://www.sse.com.cn/services/hkexsc/tax/"],
+      "data_quality": "official"
+    },
+    {
+      "id": "SZSE_HK:HK_EQUITY",
+      "market": "SZSE_HK",
+      "asset_class": "hk_connect",
+      "code": "HK",
+      "name": "深港通股票",
+      "sample_symbols": ["01810", "03690"],
+      "sides": ["buy", "sell"],
+      "currency": "HKD",
+      "commission": {"cap_rate": 0.003, "default_rate": 0.00025, "min_fee": 10, "currency": "CNY"},
+      "fees": [
+        {"id": "stamp_duty_hk", "label": "印花税(港)", "rate": 0.001, "side": "both", "who": "investor", "round": "ceil_hkd_1"},
+        {"id": "trading_fee", "label": "交易费", "rate": 0.0000565, "side": "both", "who": "investor"},
+        {"id": "transaction_levy", "label": "交易征费", "rate": 0.000027, "side": "both", "who": "investor"},
+        {"id": "frc_levy", "label": "会财局征费", "rate": 0.0000015, "side": "both", "who": "investor"},
+        {"id": "ccass_fee", "label": "股份交收费", "rate": 0.000042, "side": "both", "who": "investor"},
+        {"id": "investor_compensation_levy", "label": "投资者赔偿征费", "rate": 0.00002, "side": "both", "who": "investor", "status": "suspended"},
+        {"id": "special_levy", "label": "特别征费", "rate": 0.0003, "side": "both", "who": "investor", "status": "suspended"}
+      ],
+      "evidence": ["https://www.sse.com.cn/services/hkexsc/tax/"],
+      "data_quality": "official"
+    },
+    {
+      "id": "SSE_HK:HK_ETF",
+      "market": "SSE_HK",
+      "asset_class": "hk_connect",
+      "code": "HKETF",
+      "name": "沪港通ETF",
+      "sample_symbols": ["02800"],
+      "sides": ["buy", "sell"],
+      "currency": "HKD",
+      "commission": {"cap_rate": 0.003, "default_rate": 0.00025, "min_fee": 10, "currency": "CNY"},
+      "fees": [
+        {"id": "stamp_duty_hk", "label": "印花税(港)", "rate": 0, "side": "both", "who": "investor", "note": "港股通ETF暂免"},
+        {"id": "trading_fee", "label": "交易费", "rate": 0.0000565, "side": "both", "who": "investor"},
+        {"id": "transaction_levy", "label": "交易征费", "rate": 0.000027, "side": "both", "who": "investor"},
+        {"id": "frc_levy", "label": "会财局征费", "rate": 0.0000015, "side": "both", "who": "investor"},
+        {"id": "ccass_fee", "label": "股份交收费", "rate": 0.000042, "side": "both", "who": "investor"}
+      ],
+      "evidence": ["https://www.sse.com.cn/services/hkexsc/tax/"],
+      "data_quality": "official"
+    },
+    {
+      "id": "SSE:ETF_PRIMARY",
+      "market": "SSE",
+      "asset_class": "etf_primary",
+      "phase": "P1",
+      "pricing_mode": "etf_primary",
+      "code": "ETF申赎",
+      "name": "上交所ETF申购/赎回",
+      "sample_symbols": ["510300"],
+      "sides": ["create", "redeem"],
+      "side_labels": {"create": "申购", "redeem": "赎回"},
+      "commission": {"cap_rate": 0.005, "default_rate": 0.005, "min_fee": 0, "currency": "CNY", "base": "share_value", "note": "代理券商上限通常不超过份额市值的0.5%，含交易所/登记相关费用"},
+      "fees": [
+        {"id": "stamp_tax", "label": "印花税", "rate": 0, "side": "both", "who": "investor"}
+      ],
+      "notes": "对价含组合证券、现金替代、现金差额；清单由基金管理人每日公布。本模拟用「份额市值」估佣金，现金差额单独加减，不替代真实申赎清单。",
+      "evidence": [
+        "https://www.sse.com.cn/assortment/fund/etf/question/",
+        "http://docs.static.szse.cn/www/lawrules/rule/allrules/bussiness/W020220610536157903323.pdf"
+      ],
+      "data_quality": "official"
+    },
+    {
+      "id": "SZSE:ETF_PRIMARY",
+      "market": "SZSE",
+      "asset_class": "etf_primary",
+      "phase": "P1",
+      "pricing_mode": "etf_primary",
+      "code": "ETF申赎",
+      "name": "深交所ETF申购/赎回",
+      "sample_symbols": ["159915"],
+      "sides": ["create", "redeem"],
+      "side_labels": {"create": "申购", "redeem": "赎回"},
+      "commission": {"cap_rate": 0.005, "default_rate": 0.005, "min_fee": 0, "currency": "CNY", "base": "share_value"},
+      "fees": [
+        {"id": "stamp_tax", "label": "印花税", "rate": 0, "side": "both", "who": "investor"}
+      ],
+      "notes": "同沪市：份额申购/赎回；代理佣金上限常见 0.5%。",
+      "evidence": ["http://docs.static.szse.cn/www/lawrules/rule/allrules/bussiness/W020220610536157903323.pdf"],
+      "data_quality": "official"
+    },
+    {
+      "id": "SSE:ETF_OPTION",
+      "market": "SSE",
+      "asset_class": "option",
+      "phase": "P2",
+      "pricing_mode": "contracts",
+      "code": "ETF期权",
+      "name": "上交所ETF期权",
+      "sample_symbols": ["510050"],
+      "sides": ["buy_open", "sell_open", "close", "exercise"],
+      "side_labels": {
+        "buy_open": "买入开仓",
+        "sell_open": "卖出开仓/备兑",
+        "close": "平仓",
+        "exercise": "行权"
+      },
+      "commission": {"cap_per_contract": 17, "default_per_contract": 2, "currency": "CNY", "note": "券商佣金上限常见不超过17元/张"},
+      "contract_fees": [
+        {"id": "handling_fee", "label": "经手费", "per_contract": 1.3, "who": "member", "waive_on": ["sell_open"], "note": "ETF期权1.3元/张；卖出开仓试点暂免"},
+        {"id": "settle_fee", "label": "交易结算费", "per_contract": 0.3, "who": "investor", "waive_on": ["sell_open", "exercise"], "note": "ETF期权0.3元/张；卖出开仓暂免"},
+        {"id": "exercise_settle", "label": "行权结算费", "per_contract": 0.6, "who": "investor", "only_on": ["exercise"], "note": "向行权方收取"}
+      ],
+      "evidence": ["https://one.sse.com.cn/onething/qqtz/", "https://www.sse.com.cn/services/tradingservice/charge/ssecharge/"],
+      "data_quality": "official"
+    },
+    {
+      "id": "SSE:STOCK_OPTION",
+      "market": "SSE",
+      "asset_class": "option",
+      "phase": "P2",
+      "pricing_mode": "contracts",
+      "code": "个股期权",
+      "name": "上交所个股期权",
+      "sample_symbols": ["600036"],
+      "sides": ["buy_open", "sell_open", "close", "exercise"],
+      "side_labels": {
+        "buy_open": "买入开仓",
+        "sell_open": "卖出开仓/备兑",
+        "close": "平仓",
+        "exercise": "行权"
+      },
+      "commission": {"cap_per_contract": 17, "default_per_contract": 3, "currency": "CNY"},
+      "contract_fees": [
+        {"id": "handling_fee", "label": "经手费", "per_contract": 3, "who": "member", "waive_on": ["sell_open"]},
+        {"id": "settle_fee", "label": "交易结算费", "per_contract": 0.45, "who": "investor", "waive_on": ["sell_open", "exercise"]},
+        {"id": "exercise_settle", "label": "行权结算费", "per_contract": 0.9, "who": "investor", "only_on": ["exercise"]},
+        {"id": "exercise_transfer", "label": "行权过户费", "rate_on_face": 0.0005, "who": "investor", "only_on": ["exercise"], "note": "按股票面值0.5‰向过入方收取；需填写面值金额"}
+      ],
+      "evidence": ["https://one.sse.com.cn/onething/qqtz/"],
+      "data_quality": "official"
+    },
+    {
+      "id": "SZSE:ETF_OPTION",
+      "market": "SZSE",
+      "asset_class": "option",
+      "phase": "P2",
+      "pricing_mode": "contracts",
+      "code": "ETF期权",
+      "name": "深交所ETF期权",
+      "sample_symbols": ["159919"],
+      "sides": ["buy_open", "sell_open", "close", "exercise"],
+      "side_labels": {
+        "buy_open": "买入开仓",
+        "sell_open": "卖出开仓/备兑",
+        "close": "平仓",
+        "exercise": "行权"
+      },
+      "commission": {"cap_per_contract": 17, "default_per_contract": 2, "currency": "CNY"},
+      "contract_fees": [
+        {"id": "handling_fee", "label": "经手费", "per_contract": 1.3, "who": "member", "waive_on": ["sell_open"]},
+        {"id": "settle_fee", "label": "交易结算费", "per_contract": 0.3, "who": "investor", "waive_on": ["sell_open", "exercise"]},
+        {"id": "exercise_settle", "label": "行权结算费", "per_contract": 0.6, "who": "investor", "only_on": ["exercise"]}
+      ],
+      "evidence": ["https://www.szse.cn/marketServices/deal/payFees/index.html", "http://edu.chinaclear.cn/zdjs/gszsc/201912/47b8b2a570c94e2e97fcc48e936b863e.shtml"],
+      "data_quality": "official"
+    },
+    {
+      "id": "SSE:STOCK_PLEDGE",
+      "market": "SSE",
+      "asset_class": "stock_pledge_repo",
+      "phase": "P2",
+      "pricing_mode": "pledge",
+      "code": "股票质押",
+      "name": "上交所股票质押式回购（初始）",
+      "sides": ["initial"],
+      "side_labels": {"initial": "初始交易（融入方）"},
+      "fees": [
+        {"id": "handling_fee", "label": "经手费", "rate": 0.00001, "min_fee": 5, "cap_per_fill": 100, "side": "initial", "who": "investor", "note": "按初始交易金额0.001%向融入方单向收取，起点5元、最高100元"}
+      ],
+      "notes": "购回交易及利息由合同约定，本页只估交易所经手费。",
+      "evidence": ["https://www.sse.com.cn/services/tradingservice/charge/ssecharge/"],
+      "data_quality": "official"
+    },
+    {
+      "id": "SZSE:STOCK_PLEDGE",
+      "market": "SZSE",
+      "asset_class": "stock_pledge_repo",
+      "phase": "P2",
+      "pricing_mode": "pledge",
+      "code": "股票质押",
+      "name": "深交所股票质押式回购（初始）",
+      "sides": ["initial"],
+      "side_labels": {"initial": "初始交易"},
+      "fees": [
+        {"id": "handling_fee", "label": "经手费", "rate_on_face": 0.001, "cap_per_fill": 100, "side": "initial", "who": "investor", "note": "按每笔初始交易质押标的证券面值1‰收取，最高不超过100元"}
+      ],
+      "notes": "深市按面值计；请填写质押标的面值总额。",
+      "evidence": ["https://www.szse.cn/marketServices/deal/payFees/index.html"],
+      "data_quality": "official"
+    },
+    {
+      "id": "HKEX:LOCAL_EQUITY",
+      "market": "HKEX",
+      "asset_class": "hk_local",
+      "phase": "P2",
+      "code": "HK本地",
+      "name": "港交所本地账户股票",
+      "sample_symbols": ["00700", "00005"],
+      "sides": ["buy", "sell"],
+      "currency": "HKD",
+      "commission": {"cap_rate": null, "default_rate": 0.0025, "min_fee": 100, "currency": "HKD", "note": "经纪佣金自由议价；示例默认0.25%、最低100港元（多家港券公示量级）"},
+      "fees": [
+        {"id": "stamp_duty_hk", "label": "印花税", "rate": 0.001, "side": "both", "who": "investor", "round": "ceil_hkd_1"},
+        {"id": "trading_fee", "label": "交易费", "rate": 0.0000565, "side": "both", "who": "investor", "round": "nearest_cent"},
+        {"id": "transaction_levy", "label": "证监会征费", "rate": 0.000027, "side": "both", "who": "investor", "round": "nearest_cent"},
+        {"id": "frc_levy", "label": "会财局征费", "rate": 0.0000015, "side": "both", "who": "investor", "round": "nearest_cent"},
+        {"id": "ccass_fee", "label": "股份交收费", "rate": 0.000042, "side": "both", "who": "investor", "round": "nearest_cent"},
+        {"id": "investor_compensation_levy", "label": "投资者赔偿征费", "rate": 0.00002, "side": "both", "who": "investor", "status": "suspended"}
+      ],
+      "evidence": [
+        "https://www.hkex.com.hk/Services/Rules-and-Forms-and-Fees/Fees/Securities-(Hong-Kong)/Trading/Transaction?sc_lang=en"
+      ],
+      "data_quality": "official"
+    },
+    {
+      "id": "CN:MARGIN_FINANCING",
+      "market": "SSE",
+      "asset_class": "margin",
+      "phase": "P3",
+      "pricing_mode": "margin",
+      "code": "融资",
+      "name": "融资买入（规则+利息估算）",
+      "sides": ["finance_buy"],
+      "side_labels": {"finance_buy": "融资买入"},
+      "underlying": "SSE:A_EQUITY",
+      "margin_rule": {
+        "type": "financing",
+        "min_margin_ratio": 1.0,
+        "default_annual_rate": 0.0835,
+        "default_days": 30
+      },
+      "notes": "交易税费按标的普通买入计；另加融资利息=融资金额×年利率×天数/365。保证金比例不得低于交易所下限（当前融资100%）。利率为券商示例可改。",
+      "evidence": [
+        "https://www.szse.cn/disclosure/notice/t20260114_618495.html",
+        "https://www.newone.com.cn/newonefront/finance-xx-ll.html"
+      ],
+      "data_quality": "official+broker_example"
+    },
+    {
+      "id": "CN:MARGIN_LENDING",
+      "market": "SSE",
+      "asset_class": "margin",
+      "phase": "P3",
+      "pricing_mode": "margin",
+      "code": "融券",
+      "name": "融券卖出（规则+费用估算）",
+      "sides": ["lend_sell"],
+      "side_labels": {"lend_sell": "融券卖出"},
+      "underlying": "SSE:A_EQUITY",
+      "margin_rule": {
+        "type": "securities_lending",
+        "min_margin_ratio": 0.5,
+        "default_annual_rate": 0.1035,
+        "default_days": 30
+      },
+      "notes": "交易税费按标的普通卖出计（含印花税）；另加融券费用=市值×年费率×天数/365。融券保证金比例不得低于50%（私募基金另有更高要求时以通知为准）。",
+      "evidence": [
+        "https://docs.static.szse.cn/www/marketServices/deal/finance/busRules/W020230217568325595241.pdf",
+        "https://www.newone.com.cn/newonefront/finance-xx-ll.html"
+      ],
+      "data_quality": "official+broker_example"
+    },
+    {
+      "id": "CN:MARGIN_MAINTENANCE",
+      "market": "SSE",
+      "asset_class": "margin",
+      "phase": "P3",
+      "pricing_mode": "maintenance",
+      "code": "维保",
+      "name": "维持担保比例试算",
+      "sides": ["check"],
+      "side_labels": {"check": "维保测算"},
+      "margin_rule": {
+        "extract_line": 3.0,
+        "warn_line": 1.5,
+        "close_line": 1.3
+      },
+      "notes": "维保比例=(现金+信用账户证券市值+其他担保)/(融资买入金额+融券市值+利息费用)。提取线交易所规则常见为300%；警戒/平仓线由券商与客户约定，示例150%/130%。",
+      "evidence": [
+        "https://docs.static.szse.cn/www/marketServices/deal/finance/busRules/W020230217568325595241.pdf"
+      ],
+      "data_quality": "official"
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "as_of": "2026-12-13",
+  "notes": "Rule-level fees by asset class. Commission is broker-negotiated within regulatory caps. Evidence URLs in research/spot_hk_fee_rebate.md.",
+  "roadmap": {
+    "P0": "spot.html live",
+    "P1": "ETF primary create/redeem",
+    "P2": "options, stock pledge repo, HK local broker",
+    "P3": "margin trading / securities lending (融资融券)"
+  },
+  "markets": ["SSE", "SZSE", "BSE", "SSE_HK", "SZSE_HK"],
+  "rules": [
+    {
+      "id": "SSE_SZSE_A_EQUITY",
+      "markets": ["SSE", "SZSE"],
+      "asset_class": "equity",
+      "label": "A股/存托凭证竞价",
+      "investor_components": [
+        {"name": "stamp_tax", "rate": 0.0005, "side": "sell", "note": "法定1‰减半征收，仅出让方"},
+        {"name": "transfer_fee", "rate": 0.00001, "side": "both", "collector": "ChinaClear"},
+        {"name": "commission", "cap_rate": 0.003, "typical_min": 5, "side": "both", "collector": "broker"}
+      ],
+      "member_components": [
+        {"name": "handling_fee", "rate": 0.0000341, "side": "both", "collector": "exchange"},
+        {"name": "regulator_fee", "rate": 0.00002, "side": "both", "collector": "CSRC_via_exchange"}
+      ],
+      "evidence": [
+        "https://www.sse.com.cn/services/tradingservice/charge/ssecharge/",
+        "https://www.szse.cn/marketServices/deal/payFees/index.html",
+        "https://www.csrc.gov.cn/csrc/c100028/c7426794/content.shtml"
+      ]
+    },
+    {
+      "id": "BSE_A_EQUITY",
+      "markets": ["BSE"],
+      "asset_class": "equity",
+      "label": "北交所A股",
+      "investor_components": [
+        {"name": "stamp_tax", "rate": 0.0005, "side": "sell", "note": "同A股减半征收口径"},
+        {"name": "transfer_fee", "rate": 0.00001, "side": "both", "collector": "ChinaClear"},
+        {"name": "commission", "cap_rate": 0.0015, "side": "both", "collector": "broker", "note": "业内常见上限公示，以开户约定为准"}
+      ],
+      "member_components": [
+        {"name": "handling_fee", "rate": 0.000125, "side": "both", "collector": "BSE", "effective_from": "2023-08-28"}
+      ],
+      "evidence": [
+        "https://www.csco.com.cn/uploadfiles/2026/01/20260109140747747.pdf"
+      ]
+    },
+    {
+      "id": "SSE_SZSE_FUND_TRADE",
+      "markets": ["SSE", "SZSE"],
+      "asset_class": "etf_lof_closed",
+      "label": "基金二级市场（ETF/LOF/封闭式）",
+      "investor_components": [
+        {"name": "stamp_tax", "rate": 0, "side": "both"},
+        {"name": "commission", "cap_rate": 0.003, "typical_min": 5, "side": "both", "collector": "broker"}
+      ],
+      "member_components": [
+        {"name": "handling_fee", "rate": 0.00004, "side": "both", "waivers": ["money_market_etf", "bond_etf"]}
+      ],
+      "evidence": [
+        "https://www.sse.com.cn/services/tradingservice/charge/ssecharge/",
+        "https://www.szse.cn/marketServices/deal/payFees/index.html"
+      ]
+    },
+    {
+      "id": "ETF_PRIMARY_CREATE_REDEEM",
+      "markets": ["SSE", "SZSE"],
+      "asset_class": "etf_primary",
+      "label": "ETF申购赎回",
+      "investor_components": [
+        {"name": "stamp_tax", "rate": 0, "side": "both"},
+        {"name": "agent_commission", "cap_rate": 0.005, "side": "both", "note": "代理券商上限，含交易所/登记相关费用；产品公告为准"}
+      ],
+      "notes": "对价含组合证券/现金替代/现金差额，按每日申赎清单；无全市场统一固定费率。",
+      "evidence": [
+        "https://www.sse.com.cn/assortment/fund/etf/question/",
+        "http://docs.static.szse.cn/www/lawrules/rule/allrules/bussiness/W020220610536157903323.pdf"
+      ]
+    },
+    {
+      "id": "SSE_SZSE_BOND_CASH",
+      "markets": ["SSE", "SZSE"],
+      "asset_class": "bond",
+      "label": "债券现券（不含可转债）",
+      "investor_components": [
+        {"name": "stamp_tax", "rate": 0, "side": "both"},
+        {"name": "commission", "cap_rate": 0.0002, "side": "both", "collector": "broker", "note": "常见上限公示"}
+      ],
+      "member_components": [
+        {"name": "handling_fee", "status": "waived", "waiver_until": "2028-12-31", "note": "2022-07-01起暂免至2028年底"}
+      ],
+      "evidence": [
+        "https://www.szse.cn/marketServices/deal/payFees/index.html",
+        "https://www.sse.com.cn/services/tradingservice/charge/ssecharge/"
+      ]
+    },
+    {
+      "id": "SSE_SZSE_CONVERTIBLE",
+      "markets": ["SSE", "SZSE"],
+      "asset_class": "convertible",
+      "label": "可转债/可交换债",
+      "investor_components": [
+        {"name": "stamp_tax", "rate": 0, "side": "both"},
+        {"name": "commission", "cap_rate": 0.001, "side": "both", "collector": "broker", "note": "常见上限公示"}
+      ],
+      "member_components": [
+        {"name": "handling_fee", "rate": 0.00004, "side": "both", "note": "不在债券现券暂免范围内"}
+      ],
+      "evidence": [
+        "https://www.szse.cn/marketServices/deal/payFees/index.html"
+      ]
+    },
+    {
+      "id": "SSE_SZSE_REPO",
+      "markets": ["SSE", "SZSE"],
+      "asset_class": "repo",
+      "label": "债券质押式回购（含逆回购）",
+      "investor_components": [
+        {
+          "name": "commission",
+          "collector": "broker",
+          "by_tenor_cap_rate": {
+            "1D": 0.00001,
+            "2D": 0.00002,
+            "3D": 0.00003,
+            "4D": 0.00004,
+            "7D": 0.00005,
+            "14D": 0.0001,
+            "28D": 0.0002,
+            "91D": 0.0003,
+            "128D": 0.0003
+          },
+          "note": "券商公示上限，非交易所统一价"
+        }
+      ],
+      "member_components": [
+        {"name": "handling_fee", "status": "waived", "note": "回购交易经手费暂免"}
+      ],
+      "evidence": [
+        "https://www.szse.cn/marketServices/deal/payFees/index.html"
+      ]
+    },
+    {
+      "id": "STOCK_CONNECT_HK",
+      "markets": ["SSE_HK", "SZSE_HK"],
+      "asset_class": "hk_equity",
+      "label": "港股通股票",
+      "investor_components": [
+        {"name": "stamp_duty_hk", "rate": 0.001, "side": "both", "round": "ceil_to_hkd_1"},
+        {"name": "trading_fee_hkex", "rate": 0.0000565, "side": "both"},
+        {"name": "transaction_levy_sfc", "rate": 0.000027, "side": "both"},
+        {"name": "frc_transaction_levy", "rate": 0.0000015, "side": "both"},
+        {"name": "investor_compensation_levy", "rate": 0.00002, "status": "suspended"},
+        {"name": "special_levy", "rate": 0.0003, "status": "suspended"},
+        {"name": "ccass_settlement_fee", "rate": 0.000042, "side": "both", "effective_from": "2025-06-30", "note": "新结构无最低/最高"},
+        {"name": "commission", "cap_rate": 0.003, "typical_min": 10, "side": "both", "collector": "broker"}
+      ],
+      "evidence": [
+        "https://www.sse.com.cn/services/hkexsc/tax/",
+        "https://www.hkex.com.hk/-/media/HKEX-Market/News/News-Release/2025/250221news/New-SSF-Structure-Infosheet-May-2025-SC.pdf"
+      ]
+    },
+    {
+      "id": "STOCK_CONNECT_HK_ETF",
+      "markets": ["SSE_HK", "SZSE_HK"],
+      "asset_class": "hk_etf",
+      "label": "港股通ETF",
+      "inherits": "STOCK_CONNECT_HK",
+      "overrides": [
+        {"name": "stamp_duty_hk", "rate": 0, "note": "暂免印花税"}
+      ],
+      "evidence": [
+        "https://www.sse.com.cn/services/hkexsc/tax/"
+      ]
+    }
+  ],
+  "flow_fee": {
+    "scope": "member_trading_unit",
+    "szse": {
+      "trade_order_per_msg": 0.1,
+      "non_trade_order_per_msg": 0.01,
+      "free_msgs_per_seat_per_year": 30000,
+      "pass_through_to_retail": false,
+      "evidence": "https://www.szse.cn/marketServices/deal/payFees/index.html"
+    },
+    "sse_faq": {
+      "may_charge_client_when_commission_insufficient": false,
+      "evidence": "https://one.sse.com.cn/member/hyjgzj/hy_hyzc_cjwt/"
+    }
+  },
+  "rebate": {
+    "a_share_commission_rebate_to_investor": {
+      "allowed": false,
+      "basis": [
+        "证券经纪业务管理办法（证监会令第204号）第八条",
+        "关于调整证券交易佣金收取标准的通知"
+      ],
+      "contrast_with_futures": "期货交返是交易所对会员减收；A股向客户返佣属禁止行为"
+    }
+  }
+}

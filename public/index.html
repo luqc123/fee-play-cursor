@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,16 +8,29 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./css/app.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("feeplay-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <div class="wrap">
     <header class="topbar">
       <div class="brand">Fee <span>Play</span> <small>CN Futures</small></div>
-      <nav class="nav">
-        <a class="active" href="./index.html">模拟交易</a>
-        <a href="./rules.html">交返与申报费</a>
-        <a href="./sources.html">数据来源</a>
-      </nav>
+      <div class="topbar-actions">
+        <nav class="nav nav-scroll">
+          <a class="active" href="./index.html">期货模拟</a>
+          <a href="./spot.html">现货/港股</a>
+          <a href="./rules.html">期货交返</a>
+          <a href="./spot-rules.html">现货机制</a>
+          <a href="./sources.html">数据来源</a>
+        </nav>
+        <button type="button" class="theme-btn" id="themeToggle">浅色</button>
+      </div>
     </header>
 
     <section class="hero">
@@ -65,6 +78,7 @@
       本站手续费为交易所公开参数或期货公司公示交叉整理的估算，不含期货公司加收、投资者保障基金、交返分成。限仓/交易限额未做实时校验。正式交易以各交易所当日参数与期货公司结算单为准。
     </footer>
   </div>
+  <script type="module" src="./js/theme.js?v=20261213t"></script>
   <script type="module" src="./js/app.js?v=20261213d"></script>
 </body>
 </html>

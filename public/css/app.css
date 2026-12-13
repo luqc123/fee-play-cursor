@@ -1,4 +1,4 @@
-:root {
+:root, :root[data-theme="dark"] {
   --bg0: #0c1210;
   --bg1: #121a17;
   --bg2: #1a2621;
@@ -16,6 +16,40 @@
   --font-display: "Syne", "Segoe UI", sans-serif;
   --font-body: "Manrope", "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --grid-line: rgba(200, 245, 96, 0.05);
+  --hero-glow-a: rgba(61, 214, 198, 0.16);
+  --hero-glow-b: rgba(200, 245, 96, 0.12);
+  --page-grad: linear-gradient(180deg, #0b100e 0%, #101714 40%, #0c1210 100%);
+  --input-bg: var(--bg2);
+  --product-bg: rgba(255,255,255,0.02);
+  --product-hover: rgba(200,245,96,0.04);
+  --product-active: rgba(200,245,96,0.08);
+  --btn-grad: linear-gradient(180deg, rgba(200,245,96,0.16), rgba(200,245,96,0.05));
+}
+
+:root[data-theme="light"] {
+  --bg0: #f3f6f2;
+  --bg1: #eef3ec;
+  --bg2: #ffffff;
+  --line: rgba(28, 56, 42, 0.12);
+  --text: #15241c;
+  --muted: #5b6f64;
+  --accent: #2f7a3e;
+  --accent-2: #0f766e;
+  --warn: #b45309;
+  --danger: #c2410c;
+  --ok: #047857;
+  --panel: rgba(255, 255, 255, 0.92);
+  --shadow: 0 18px 40px rgba(24, 48, 36, 0.08);
+  --grid-line: rgba(47, 122, 62, 0.06);
+  --hero-glow-a: rgba(15, 118, 110, 0.10);
+  --hero-glow-b: rgba(47, 122, 62, 0.10);
+  --page-grad: linear-gradient(180deg, #f7faf6 0%, #eef4ec 45%, #f3f6f2 100%);
+  --input-bg: #ffffff;
+  --product-bg: rgba(22, 50, 36, 0.03);
+  --product-hover: rgba(47, 122, 62, 0.06);
+  --product-active: rgba(47, 122, 62, 0.10);
+  --btn-grad: linear-gradient(180deg, rgba(47, 122, 62, 0.14), rgba(47, 122, 62, 0.05));
 }
 
 * { box-sizing: border-box; }
@@ -25,10 +59,11 @@ body {
   color: var(--text);
   font-family: var(--font-body);
   background:
-    radial-gradient(1200px 600px at 10% -10%, rgba(61, 214, 198, 0.16), transparent 55%),
-    radial-gradient(900px 500px at 90% 0%, rgba(200, 245, 96, 0.12), transparent 50%),
-    linear-gradient(180deg, #0b100e 0%, #101714 40%, #0c1210 100%);
+    radial-gradient(1200px 600px at 10% -10%, var(--hero-glow-a), transparent 55%),
+    radial-gradient(900px 500px at 90% 0%, var(--hero-glow-b), transparent 50%),
+    var(--page-grad);
   background-attachment: fixed;
+  transition: color 0.2s ease, background 0.2s ease;
 }
 
 body::before {
@@ -38,11 +73,13 @@ body::before {
   pointer-events: none;
   opacity: 0.22;
   background-image:
-    linear-gradient(rgba(200, 245, 96, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(200, 245, 96, 0.05) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
 }
+
+:root[data-theme="light"] body::before { opacity: 0.35; }
 
 a { color: var(--accent-2); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { color: var(--accent); }
@@ -101,7 +138,23 @@ a:hover { color: var(--accent); }
 .nav a:hover, .nav a.active {
   color: var(--text);
   border-color: var(--line);
-  background: rgba(200, 245, 96, 0.06);
+  background: var(--product-active);
+}
+
+.theme-btn {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 0.45rem 0.8rem;
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+.theme-btn:hover {
+  color: var(--text);
+  border-color: var(--accent-2);
 }
 
 .hero {
@@ -167,9 +220,25 @@ a:hover { color: var(--accent); }
   gap: 0.7rem;
   margin-bottom: 0.9rem;
 }
-@media (max-width: 640px) {
-  .filters { grid-template-columns: 1fr; }
+.filters.filters-4 {
+  grid-template-columns: repeat(4, 1fr);
 }
+@media (max-width: 960px) {
+  .filters.filters-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .filters, .filters.filters-4 { grid-template-columns: 1fr; }
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.evidence-links a { word-break: break-all; }
 
 label {
   display: grid;
@@ -183,7 +252,7 @@ select, input {
   width: 100%;
   border-radius: 10px;
   border: 1px solid var(--line);
-  background: var(--bg2);
+  background: var(--input-bg);
   color: var(--text);
   padding: 0.65rem 0.75rem;
   font: inherit;
@@ -195,11 +264,12 @@ select:focus, input:focus {
 }
 
 .product-list {
-  max-height: 360px;
+  max-height: min(520px, 58vh);
   overflow: auto;
   display: grid;
   gap: 0.45rem;
   padding-right: 0.2rem;
+  scrollbar-width: thin;
 }
 .product {
   display: grid;
@@ -208,17 +278,22 @@ select:focus, input:focus {
   padding: 0.75rem 0.85rem;
   border-radius: 12px;
   border: 1px solid transparent;
-  background: rgba(255,255,255,0.02);
+  background: var(--product-bg);
   cursor: pointer;
   transition: 0.18s ease;
   text-align: left;
   color: inherit;
   font: inherit;
 }
-.product:hover { border-color: var(--line); background: rgba(200,245,96,0.04); }
+.product:hover { border-color: var(--line); background: var(--product-hover); }
 .product.active {
-  border-color: rgba(200,245,96,0.45);
-  background: rgba(200,245,96,0.08);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: var(--product-active);
+}
+.product:focus-visible, .btn:focus-visible, .theme-btn:focus-visible, .nav a:focus-visible,
+select:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
 }
 .product strong {
   font-family: var(--font-display);
@@ -249,7 +324,7 @@ select:focus, input:focus {
 }
 .btn {
   border: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(200,245,96,0.16), rgba(200,245,96,0.05));
+  background: var(--btn-grad);
   color: var(--text);
   border-radius: 12px;
   padding: 0.85rem 0.9rem;
@@ -280,7 +355,7 @@ select:focus, input:focus {
 .kv .cell {
   padding: 0.75rem;
   border-radius: 12px;
-  background: rgba(255,255,255,0.03);
+  background: var(--product-bg);
   border: 1px solid var(--line);
 }
 .kv .cell span {
@@ -310,7 +385,7 @@ select:focus, input:focus {
   padding: 0.9rem;
   border-radius: 12px;
   border: 1px solid var(--line);
-  background: rgba(0,0,0,0.18);
+  background: color-mix(in srgb, var(--bg0) 55%, transparent);
   font-family: var(--font-mono);
   font-size: 0.86rem;
   line-height: 1.55;
@@ -421,4 +496,97 @@ th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: 
   color: var(--muted);
   padding: 1rem 0;
   font-family: var(--font-mono);
+}
+
+.tag {
+  align-self: start;
+  font-size: 0.72rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.2rem 0.5rem;
+  color: var(--accent-2);
+  white-space: nowrap;
+}
+
+.detail-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: start;
+  margin-bottom: 0.75rem;
+}
+
+.grid-fees {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+.grid-fees .cell {
+  padding: 0.75rem;
+  border-radius: 12px;
+  background: var(--product-bg);
+  border: 1px solid var(--line);
+}
+.grid-fees .cell span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+.grid-fees .cell b {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+label.check {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.9rem;
+  color: var(--text);
+  grid-column: 1 / -1;
+}
+label.check input {
+  width: auto;
+  margin: 0;
+}
+
+.result-sum {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+}
+@media (max-width: 640px) {
+  .result-sum, .grid-fees { grid-template-columns: 1fr; }
+}
+.result-sum div {
+  padding: 0.7rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--product-bg);
+}
+.result-sum span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-body);
+}
+.result-sum b {
+  font-size: 1.05rem;
+  color: var(--accent);
+}
+
+.result:has(table) {
+  white-space: normal;
+  font-family: var(--font-body);
+}
+
+.nav-scroll {
+  max-width: 100%;
+  overflow-x: auto;
 }

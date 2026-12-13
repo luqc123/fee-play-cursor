@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>现货流量费与返佣 · Fee Play</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/app.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("feeplay-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">Fee <span>Play</span> <small>Spot Rules</small></div>
+      <div class="topbar-actions">
+        <nav class="nav nav-scroll">
+          <a href="./index.html">期货模拟</a>
+          <a href="./spot.html">现货/港股</a>
+          <a href="./rules.html">期货交返</a>
+          <a class="active" href="./spot-rules.html">现货机制</a>
+          <a href="./sources.html">数据来源</a>
+        </nav>
+        <button type="button" class="theme-btn" id="themeToggle">浅色</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>现货流量费<br />与佣金返还</h1>
+      <p>和期货「交返 / 申报费」不是同一套机制。完整证据见 <code>research/spot_hk_fee_rebate.md</code>。</p>
+    </section>
+
+    <div class="rules-grid">
+      <article class="rule-card">
+        <h3>1. 客户账单结构</h3>
+        <ul>
+          <li>A 股：印花税（卖出）+ 过户费 + 佣金；经手费/证管费多为会员成本。</li>
+          <li>ETF 二级无印花税；ETF 申赎代理佣金上限常见 0.5%，无全市场统一价。</li>
+          <li>期权：按张计经手费/结算费；卖出开仓试点常暂免部分费用。</li>
+          <li>港股通 / 港股本地：印花税、交易费、征费、股份交收费 + 佣金。</li>
+          <li>融资融券：标的交易税费 + 融资利息/融券费（券商定价）+ 保证金比例约束。</li>
+        </ul>
+      </article>
+
+      <article class="rule-card">
+        <h3>2. 流量费（会员侧）</h3>
+        <p>深市交易类申报 0.1 元/笔；上交所 FAQ：佣金覆盖不了流量费也<strong>不得</strong>向客户收取。</p>
+        <div class="evidence">
+          <a href="https://www.szse.cn/marketServices/deal/payFees/index.html" target="_blank" rel="noopener">深市收费</a>
+          <a href="https://one.sse.com.cn/member/hyjgzj/hy_hyzc_cjwt/" target="_blank" rel="noopener">上交所 FAQ</a>
+        </div>
+      </article>
+
+      <article class="rule-card">
+        <h3>3. 返佣禁止 vs 期货交返</h3>
+        <p>证券经纪向投资者返还佣金被监管禁止；期货交返是交易所对会员减收。勿混用。</p>
+      </article>
+
+      <article class="rule-card">
+        <h3>4. 分期（已落地）</h3>
+        <ul>
+          <li><strong>P0</strong>：沪深北竞价、基金买卖、债券/可转债、逆回购、港股通。</li>
+          <li><strong>P1</strong>：ETF 申购赎回。</li>
+          <li><strong>P2</strong>：场内期权、股票质押式回购、港股本地账户。</li>
+          <li><strong>P3</strong>：融资买入、融券卖出、维持担保比例试算。</li>
+        </ul>
+        <div class="evidence">
+          <a href="./spot.html">打开现货模拟</a>
+          <a href="https://www.szse.cn/disclosure/notice/t20260114_618495.html" target="_blank" rel="noopener">融资保证金比例通知</a>
+        </div>
+      </article>
+    </div>
+  </div>
+  <script type="module" src="./js/theme.js?v=20261213t"></script>
+</body>
+</html>
