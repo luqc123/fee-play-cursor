@@ -8,6 +8,7 @@ import {
 } from "./spot_engine.js?v=20261213p124";
 import { initTheme } from "./theme.js?v=20261213t3";
 import { getTier, tierOptionsHtml } from "./client_tier.js?v=20261213c1";
+import { isStaleAsOf } from "./freshness.js?v=20261213f2";
 
 initTheme();
 
@@ -123,14 +124,16 @@ function renderList() {
   box.innerHTML = rows
     .map((p) => {
       const active = selected && selected.id === p.id ? " active" : "";
+      const stale = isStaleAsOf(p.as_of || meta?.as_of);
       return `<button type="button" class="product${active}" data-id="${p.id}">
         <div>
           <strong>${p.name}</strong>
           <div class="meta">${MARKET_LABEL[p.market] || p.market} · ${CLASS_LABEL[p.asset_class] || p.asset_class}
             · ${productPhase(p)}
+            · 截至 ${p.as_of || meta?.as_of || "—"}
             ${p.sample_symbols?.length ? ` · 例 ${p.sample_symbols.slice(0, 2).join("/")}` : ""}</div>
         </div>
-        <span class="tag">${qualityLabel(p.data_quality)}</span>
+        <span class="tag">${qualityLabel(p.data_quality)}${stale ? "·旧" : ""}</span>
       </button>`;
     })
     .join("");

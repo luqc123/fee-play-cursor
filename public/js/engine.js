@@ -201,7 +201,16 @@ export function emptyState() {
 export function qualityLabel(q) {
   if (q === "official") return "官方";
   if (q === "broker_proxy") return "公示交叉";
+  if (q === "mixed") return "混合";
+  if (q === "broker_cap") return "券商上限";
+  if (q === "official+broker_example") return "官方+示例";
   return q || "未知";
+}
+
+export function qualityTone(q) {
+  if (q === "official") return "ok";
+  if (q === "broker_proxy" || q === "mixed" || q === "broker_cap") return "warn";
+  return "warn";
 }
 
 /** Map exchange-side fee to customer payable under a broker markup model. */

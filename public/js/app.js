@@ -5,12 +5,15 @@ import {
   emptyState,
   formatFee,
   qualityLabel,
-} from "./engine.js?v=20261213d2";
+  qualityTone,
+} from "./engine.js?v=20261213d3";
 import {
   formatFreshness,
+  isStaleAsOf,
   loadFreshnessFile,
   maxAsOf,
-} from "./freshness.js?v=20261213f1";
+  normalizeAsOf,
+} from "./freshness.js?v=20261213f2";
 import { getTier, tierOptionsHtml } from "./client_tier.js?v=20261213c1";
 
 let clientTierId = "exchange";
@@ -145,13 +148,15 @@ function renderList() {
     .map((p) => {
       const active = selected && selected.id === p.id ? "active" : "";
       const q = qualityLabel(p.data_quality);
-      const badgeClass = p.data_quality === "official" ? "ok" : "warn";
+      const badgeClass = qualityTone(p.data_quality);
+      const asOf = normalizeAsOf(p.as_of) || p.as_of || "—";
+      const stale = isStaleAsOf(p.as_of);
       return `<button class="product ${active}" data-id="${p.id}">
         <div>
           <strong>${p.product_name}</strong>
-          <div class="meta">${EX_LABEL[p.exchange] || p.exchange} · ${p.product_code} · ${p.instrument_type === "options" ? "期权" : "期货"} · 截至 ${p.as_of || "—"}</div>
+          <div class="meta">${EX_LABEL[p.exchange] || p.exchange} · ${p.product_code} · ${p.instrument_type === "options" ? "期权" : "期货"} · 截至 ${asOf}${stale ? " · 偏旧" : ""}</div>
         </div>
-        <span class="badge ${badgeClass}">${q}</span>
+        <span class="badge ${badgeClass}">${q}${stale ? "·旧" : ""}</span>
       </button>`;
     })
     .join("");
@@ -182,12 +187,19 @@ function renderDetail() {
     <div class="kv">
       <div class="cell"><span>交易所 / 品种</span><b>${EX_LABEL[p.exchange] || p.exchange} ${p.product_code}</b></div>
       <div class="cell"><span>类型 / 乘数</span><b>${p.instrument_type === "options" ? "期权" : "期货"} / ${p.multiplier ?? "—"}</b></div>
+      <div class="cell"><span>数据质量</span><b>${qualityLabel(p.data_quality)}${isStaleAsOf(p.as_of) ? " · 参数偏旧" : ""}</b></div>
+      <div class="cell"><span>参数截至</span><b>${normalizeAsOf(p.as_of) || p.as_of || "—"}</b></div>
       <div class="cell"><span>开仓手续费</span><b>${formatFee(p.fee_open)}</b></div>
       <div class="cell"><span>平仓手续费</span><b>${formatFee(p.fee_close)}</b></div>
       <div class="cell"><span>平今手续费</span><b>${formatFee(p.fee_close_today)}</b></div>
       <div class="cell"><span>${p.fee_open_intraday ? "日内开仓" : "保证金(多)"}</span><b>${p.fee_open_intraday ? formatFee(p.fee_open_intraday) : (p.margin_long != null ? (p.margin_long * 100).toFixed(2) + "%" : "—")}</b></div>
     </div>
     <p class="note">${formatNotes(p)}</p>
+    <div class="evidence">${(p.source_urls || []).slice(0, 4).map((u) => {
+      let host = u;
+      try { host = new URL(u).hostname.replace(/^www\\./, ""); } catch (_) {}
+      return `<a href="${u}" target="_blank" rel="noopener">${host}</a>`;
+    }).join("") || '<span class="evidence-plain">暂无源链接</span>'}</div>
     <div class="trade-form">
       <label>客户档
         <select id="clientTier">${tierOptionsHtml(clientTierId)}</select>
@@ -212,7 +224,6 @@ function renderDetail() {
       </div>
     </div>
     <div class="ledger">${(st.ledger || []).map((x) => `<div>${x.ts} ${x.action} ${x.lots}手 @${x.price} 费${x.fee.toFixed(2)} — ${x.details}</div>`).join("") || "<div>暂无成交记录</div>"}</div>
-    <p class="note">数据质量：${qualityLabel(p.data_quality)}。来源：${(p.source_urls || []).slice(0, 2).map((u) => `<a href="${u}" target="_blank" rel="noopener">链接</a>`).join(" / ") || "—"}</p>
   `;
 
   box.querySelectorAll("[data-act]").forEach((btn) => {

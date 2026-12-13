@@ -9,6 +9,7 @@ import {
   formatFee,
   pickCloseFee,
   qualityLabel,
+  qualityTone,
 } from "../../public/js/engine.js";
 
 const sample = {
@@ -64,6 +65,8 @@ describe("qualityLabel", () => {
   it("maps known qualities", () => {
     assert.equal(qualityLabel("official"), "官方");
     assert.equal(qualityLabel("broker_proxy"), "公示交叉");
+    assert.equal(qualityTone("official"), "ok");
+    assert.equal(qualityTone("broker_proxy"), "warn");
   });
 });
 
