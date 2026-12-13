@@ -32,11 +32,32 @@ export function pickCloseFee(product, isCloseToday) {
   return product.fee_close || product.fee_open;
 }
 
+/** 大商所：当日先开后平，开仓腿常按日内标准；开仓时先按非日内计，平今时补差。 */
+function dceIntradayOpenAdjustment(product, price, lots) {
+  const intra = product.fee_open_intraday;
+  const open = product.fee_open;
+  if (!intra || !open || intra.value == null || open.value == null) return null;
+  if (intra.type === open.type && Number(intra.value) === Number(open.value)) return null;
+  const charged = calcOneSideFee(open, price, lots, product.multiplier);
+  const should = calcOneSideFee(intra, price, lots, product.multiplier);
+  const delta = should.amount - charged.amount;
+  if (Math.abs(delta) < 1e-9) return null;
+  return {
+    amount: delta,
+    detail: `大商所日内开仓补差 ${delta.toFixed(2)}（开仓腿由非日内改按日内标准）`,
+  };
+}
+
 export function canTrade(product, action, positions) {
   if (!product) return { ok: false, reason: "未选择品种" };
   if (product.tradable === false) return { ok: false, reason: "该品种当前标记为不可交易" };
-  if (!product.fee_open) return { ok: false, reason: "缺少手续费参数，无法计价" };
-  if (!product.multiplier) return { ok: false, reason: "缺少合约乘数，无法计算按金额收费品种" };
+  if (!product.fee_open || product.fee_open.value == null) {
+    return { ok: false, reason: "缺少手续费参数，无法计价" };
+  }
+  // 仅按成交额收费时需要乘数；固定元/手可不强制
+  if (product.fee_open.type === "rate" && !product.multiplier) {
+    return { ok: false, reason: "缺少合约乘数，无法计算按金额收费品种" };
+  }
 
   const long = positions.long || 0;
   const short = positions.short || 0;
@@ -103,6 +124,11 @@ export function applyTrade(product, action, price, lots, state) {
       const fee = calcOneSideFee(pickCloseFee(product, true), p, closeTodayLots, product.multiplier);
       feeTotal += fee.amount;
       details.push(`卖平今 ${closeTodayLots} 手；手续费 ${fee.amount.toFixed(2)}（${fee.detail}）`);
+      const adj = dceIntradayOpenAdjustment(product, p, closeTodayLots);
+      if (adj) {
+        feeTotal += adj.amount;
+        details.push(adj.detail);
+      }
     }
     if (closeYdLots) {
       const fee = calcOneSideFee(pickCloseFee(product, false), p, closeYdLots, product.multiplier);
@@ -119,6 +145,11 @@ export function applyTrade(product, action, price, lots, state) {
       const fee = calcOneSideFee(pickCloseFee(product, true), p, closeTodayLots, product.multiplier);
       feeTotal += fee.amount;
       details.push(`买平今 ${closeTodayLots} 手；手续费 ${fee.amount.toFixed(2)}（${fee.detail}）`);
+      const adj = dceIntradayOpenAdjustment(product, p, closeTodayLots);
+      if (adj) {
+        feeTotal += adj.amount;
+        details.push(adj.detail);
+      }
     }
     if (closeYdLots) {
       const fee = calcOneSideFee(pickCloseFee(product, false), p, closeYdLots, product.multiplier);

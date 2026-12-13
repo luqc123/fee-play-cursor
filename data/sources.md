@@ -7,7 +7,7 @@
 ## 官方文件
 
 - 中金所结算参数 CSV（最近成功日 20261127）：`http://www.cffex.com.cn/sj/jscs/YYYYMM/DD/YYYYMMDD_1.csv`。交易参数说明页：http://www.cffex.com.cn/cn/jycs.html 。结算参数栏目：http://www.cffex.com.cn/cn/jscs.html 。
-- 成功下载的中金所交易日共 2 天。2026-12 的多数日期返回 404 页面（HTTP 仍是 200）。
+- 成功下载的中金所交易日共 2 天：20261123, 20261127。2026-12 的日期返回 404 页面（HTTP 仍是 200）。
 - 郑商所期货结算参数（最近 20261211）：`http://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/YYYYMMDD/FutureDataClearParams.txt`，成功 21 天。
 - 郑商所期权结算参数：http://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261211/OptionDataClearParams.txt
 - 上期所期货结算参数（最近 20261211）：`https://www.shfe.com.cn/data/tradedata/future/dailydata/jsYYYYMMDD.dat`，成功 21 天。比例字段 /1000 = 成交金额比例。
@@ -58,12 +58,3 @@
 - 大商所焦炭、生猪等平今高于平昨的品种：日内开仓也按平今标准收取。`fee_open` 写的是非日内开仓，`fee_open_intraday` 写日内开仓。
 - 近月保证金通常高于远月，差值在 `contract_overrides` 和结算快照的 min/max 里。
 - 期货公司对客户的实际手续费和保证金会在交易所标准上加收，本目录记录的是交易所标准或对其的转载，不是某一家期货公司的报价。
-
-
-## 大商所补充说明
-
-- 官网 `tradingParam` 接口需 API Key + Bearer Token（返回「无token」），本次未能直连官方手续费 JSON。
-- 日交易参数频道：http://www.dce.com.cn/dce/channel/list/180.html
-- 交叉校准：https://hq.9qihuo.com/shouxufei/jiaoyisuo/DCE （标注交易所标准列，2026-12-11）
-- 交叉校准：https://duokongzhidao.com/dce/
-- 合并结果：`data/raw/dce_fees_merged.json`；前端 `data/fees.json` 中 DCE 条目已更新（含开/平昨/平今分列，焦炭/生猪日内加收）。

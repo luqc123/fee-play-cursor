@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>数据来源 · Fee Play</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/app.css" />
+  <style>
+    .md-body {
+      max-width: 920px;
+      margin: 0 auto 3rem;
+      padding: 1.2rem 1.3rem 1.6rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      line-height: 1.7;
+      color: var(--muted);
+    }
+    .md-body h1, .md-body h2, .md-body h3 {
+      color: var(--text);
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+    }
+    .md-body h1 { margin-top: 0; font-size: 1.8rem; }
+    .md-body h2 { margin-top: 1.6rem; font-size: 1.2rem; }
+    .md-body a { word-break: break-all; }
+    .md-body code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      color: var(--accent);
+    }
+    .md-body table {
+      display: block;
+      overflow: auto;
+      margin: 0.8rem 0;
+    }
+    .md-body ul { padding-left: 1.2rem; }
+    .md-body li { margin: 0.35rem 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">Fee <span>Play</span> <small>Sources</small></div>
+      <nav class="nav">
+        <a href="./index.html">模拟交易</a>
+        <a href="./rules.html">交返与申报费</a>
+        <a class="active" href="./sources.html">数据来源</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>数据来源</h1>
+      <p>交易所官方文件、第三方交叉核对与可信度说明。原始 Markdown：<code>data/sources.md</code>（请用本页查看，避免浏览器按系统默认编码打开乱码）。</p>
+    </section>
+
+    <article id="content" class="md-body">
+      <div class="loading">正在加载数据来源…</div>
+    </article>
+  </div>
+
+  <script type="module">
+    function escapeHtml(s) {
+      return String(s)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+    }
+
+    function inline(s) {
+      let t = escapeHtml(s);
+      t = t.replace(/`([^`]+)`/g, "<code>$1</code>");
+      t = t.replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+      t = t.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+      return t;
+    }
+
+    function renderMarkdown(md) {
+      const lines = md.replace(/\r\n/g, "\n").split("\n");
+      const out = [];
+      let inUl = false;
+      let inTable = false;
+
+      const closeUl = () => { if (inUl) { out.push("</ul>"); inUl = false; } };
+      const closeTable = () => { if (inTable) { out.push("</tbody></table>"); inTable = false; } };
+
+      for (const raw of lines) {
+        const line = raw.trimEnd();
+        if (!line.trim()) {
+          closeUl();
+          closeTable();
+          continue;
+        }
+        if (line.startsWith("|") && line.includes("|")) {
+          closeUl();
+          const cells = line.split("|").slice(1, -1).map((c) => c.trim());
+          if (/^[\s:-]+$/.test(cells.join(""))) continue;
+          if (!inTable) {
+            out.push('<div class="table-wrap"><table><thead><tr>' +
+              cells.map((c) => `<th>${inline(c)}</th>`).join("") +
+              "</tr></thead><tbody>");
+            inTable = true;
+          } else {
+            out.push("<tr>" + cells.map((c) => `<td>${inline(c)}</td>`).join("") + "</tr>");
+          }
+          continue;
+        }
+        closeTable();
+        if (line.startsWith("# ")) {
+          closeUl();
+          out.push(`<h1>${inline(line.slice(2))}</h1>`);
+        } else if (line.startsWith("## ")) {
+          closeUl();
+          out.push(`<h2>${inline(line.slice(3))}</h2>`);
+        } else if (line.startsWith("### ")) {
+          closeUl();
+          out.push(`<h3>${inline(line.slice(4))}</h3>`);
+        } else if (line.startsWith("- ")) {
+          if (!inUl) { out.push("<ul>"); inUl = true; }
+          out.push(`<li>${inline(line.slice(2))}</li>`);
+        } else {
+          closeUl();
+          out.push(`<p>${inline(line)}</p>`);
+        }
+      }
+      closeUl();
+      closeTable();
+      if (inTable) out.push("</div>");
+      return out.join("\n");
+    }
+
+    const box = document.getElementById("content");
+    try {
+      const res = await fetch("../data/sources.md", { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      // Force UTF-8 decode even if server omits charset
+      const buf = await res.arrayBuffer();
+      const text = new TextDecoder("utf-8").decode(buf);
+      box.innerHTML = renderMarkdown(text);
+    } catch (e) {
+      box.innerHTML = `<p class="note">加载失败：${escapeHtml(e.message)}</p>`;
+    }
+  </script>
+</body>
+</html>

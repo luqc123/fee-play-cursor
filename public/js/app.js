@@ -4,7 +4,7 @@ import {
   emptyState,
   formatFee,
   qualityLabel,
-} from "./engine.js";
+} from "./engine.js?v=20261213d";
 
 const EX_LABEL = {
   CFFEX: "中金所",
@@ -21,13 +21,47 @@ let selected = null;
 
 const $ = (id) => document.getElementById(id);
 
+function normalizeProducts(payload) {
+  const rows = Array.isArray(payload)
+    ? payload
+    : Array.isArray(payload?.items)
+      ? payload.items
+      : Array.isArray(payload?.products)
+        ? payload.products
+        : [];
+  return rows
+    .filter((p) => p && p.exchange && p.product_code)
+    .map((p) => {
+      const name = String(p.product_name || "");
+      let instrument_type = p.instrument_type || "futures";
+      // 重建脚本有时把期权系列误标成 futures，按名称纠正
+      if (/期权/.test(name) || instrument_type === "option") {
+        instrument_type = "options";
+      }
+      const id = p.id || `${p.exchange}:${p.product_code}:${instrument_type}`;
+      return {
+        ...p,
+        id,
+        instrument_type,
+        ref_symbol: p.ref_symbol || p.benchmark_contract || p.product_code,
+        tradable: p.tradable !== false,
+        dce_intraday_rule:
+          p.dce_intraday_rule ||
+          p.dce_intraday_open_charged_as_close_today ||
+          (p.exchange === "DCE" && instrument_type === "futures"),
+      };
+    });
+}
+
 async function loadData() {
   const status = $("loadStatus");
   status.textContent = "正在加载手续费与交易参数…";
   try {
     const res = await fetch("../data/fees.json", { cache: "no-store" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    products = await res.json();
+    const payload = await res.json();
+    products = normalizeProducts(payload);
+    if (!products.length) throw new Error("fees.json 无可用品种（需要数组或 items 字段）");
     status.textContent = `已加载 ${products.length} 个品种/系列`;
     fillFilters();
     renderList();
@@ -36,9 +70,21 @@ async function loadData() {
   }
 }
 
+function formatNotes(p) {
+  const notes = Array.isArray(p.notes) ? p.notes.join("；") : p.notes;
+  if (notes) return notes;
+  if (p.close_today_charge_ratio != null) {
+    return `平今相对开仓收取比例 ${p.close_today_charge_ratio}；手续费为交易所口径估算，不含公司加收与交返。`;
+  }
+  if (p.close_today_rate_pct != null) {
+    return `平今仓收取率 ${p.close_today_rate_pct}%；手续费为交易所口径估算，不含公司加收与交返。`;
+  }
+  return "手续费为交易所口径估算；期货公司加收与交返未自动计入。";
+}
+
 function fillFilters() {
   const ex = $("filterExchange");
-  const exchanges = [...new Set(products.map((p) => p.exchange))];
+  const exchanges = [...new Set(products.map((p) => p.exchange).filter(Boolean))].sort();
   ex.innerHTML = `<option value="">全部交易所</option>` +
     exchanges.map((c) => `<option value="${c}">${EX_LABEL[c] || c}</option>`).join("");
 }
@@ -110,9 +156,9 @@ function renderDetail() {
       <div class="cell"><span>开仓手续费</span><b>${formatFee(p.fee_open)}</b></div>
       <div class="cell"><span>平仓手续费</span><b>${formatFee(p.fee_close)}</b></div>
       <div class="cell"><span>平今手续费</span><b>${formatFee(p.fee_close_today)}</b></div>
-      <div class="cell"><span>保证金(多)</span><b>${p.margin_long != null ? (p.margin_long * 100).toFixed(2) + "%" : "—"}</b></div>
+      <div class="cell"><span>${p.fee_open_intraday ? "日内开仓" : "保证金(多)"}</span><b>${p.fee_open_intraday ? formatFee(p.fee_open_intraday) : (p.margin_long != null ? (p.margin_long * 100).toFixed(2) + "%" : "—")}</b></div>
     </div>
-    <p class="note">${p.notes || (p.close_today_rate_pct != null ? `平今仓收取率 ${p.close_today_rate_pct}%` : "手续费为交易所口径估算；期货公司加收与交返未自动计入。")}</p>
+    <p class="note">${formatNotes(p)}</p>
     <div class="trade-form">
       <label>价格<input id="price" type="number" step="any" value="${guessPrice(p)}" /></label>
       <label>手数<input id="lots" type="number" min="1" step="1" value="1" /></label>

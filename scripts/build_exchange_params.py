@@ -76,14 +76,17 @@ SPECS = {
     "jd": ("鸡蛋", 10, 1, "元/500千克", "5吨/手"),
     "jm": ("焦煤", 60, 0.5, "元/吨", "60吨/手"),
     "l": ("聚乙烯", 5, 1, "元/吨", "5吨/手"),
+    "l_f": ("聚乙烯月均价", 5, 1, "元/吨", "5吨/手"),
     "lg": ("原木", 90, 0.5, "元/立方米", "90立方米/手"),
     "lh": ("生猪", 16, 5, "元/吨", "16吨/手"),
     "m": ("豆粕", 10, 1, "元/吨", "10吨/手"),
     "p": ("棕榈油", 10, 2, "元/吨", "10吨/手"),
     "pg": ("液化石油气", 20, 1, "元/吨", "20吨/手"),
     "pp": ("聚丙烯", 5, 1, "元/吨", "5吨/手"),
+    "pp_f": ("聚丙烯月均价", 5, 1, "元/吨", "5吨/手"),
     "rr": ("粳米", 10, 1, "元/吨", "10吨/手"),
     "v": ("聚氯乙烯", 5, 1, "元/吨", "5吨/手"),
+    "v_f": ("聚氯乙烯月均价", 5, 1, "元/吨", "5吨/手"),
     "y": ("豆油", 10, 2, "元/吨", "10吨/手"),
     "AP": ("苹果", 10, 1, "元/吨", "10吨/手"),
     "CF": ("棉花", 5, 5, "元/吨", "5吨/手"),
@@ -285,6 +288,8 @@ def parse_quantcont(path, exchange):
         if not codes:
             continue
         symbol = codes[-1]
+        if any(r["symbol"].lower() == symbol.lower() for r in rows):
+            continue
         fees = re.findall(r"title='([^']*手续费[^']*)'[^>]*>(.*?)</td>", tr, flags=re.S)
         parsed = []
         for _title, cell in fees:
@@ -301,7 +306,7 @@ def parse_quantcont(path, exchange):
         rows.append({
             "exchange": exchange,
             "symbol": symbol,
-            "product": canon(exchange, re.match(r"[A-Za-z]+", symbol).group(0)),
+            "product": product_from_symbol(exchange, symbol) or canon(exchange, re.match(r"[A-Za-z]+", symbol).group(0)),
             "fee_open_col": parsed[0],
             "fee_close": parsed[1],
             "fee_close_today": parsed[2],
@@ -463,14 +468,26 @@ def parse_shfe_arg(obj):
     return out
 
 
-SYM_RE = re.compile(r"^([A-Za-z]+)(\d+)([CP].*)?$")
-
-
 def split_symbol(sym):
-    m = SYM_RE.match(sym or "")
+    """Futures lc2612, or GFEX option lc2702-C-100000."""
+    m = re.match(r"^([A-Za-z]+)(\d+)-([CP])-", sym or "")
+    if m:
+        return m.group(1), m.group(2), m.group(3)
+    m = re.match(r"^([A-Za-z]+)(\d+)([CP].*)?$", sym or "")
     if not m:
         return None
     return m.group(1), m.group(2), m.group(3)
+
+
+def product_from_symbol(exchange, symbol):
+    m = re.match(r"([A-Za-z]+)(\d+)(F)?$", symbol or "")
+    if not m:
+        return None
+    base = m.group(1)
+    if base.upper() == "PVC":
+        base = "v" if exchange == "DCE" else base
+    code = base + ("_f" if m.group(3) else "")
+    return canon(exchange, code)
 
 
 def parse_czce_option(text):
@@ -594,6 +611,7 @@ def group_overrides(rows, bench_symbol, today_fn):
         key = (
             r["margin_long"], r["margin_short"],
             json.dumps(r["fee_open"], sort_keys=True),
+            json.dumps(r.get("fee_delivery"), sort_keys=True),
             json.dumps(today, sort_keys=True) if today is not None else None,
             r.get("limit"),
         )
@@ -601,6 +619,7 @@ def group_overrides(rows, bench_symbol, today_fn):
             r["margin_long"] == bench["margin_long"]
             and r["margin_short"] == bench["margin_short"]
             and fee_eq(r["fee_open"], bench["fee_open"])
+            and fee_eq(r.get("fee_delivery") or {"type": "fixed", "value": 0}, bench.get("fee_delivery") or {"type": "fixed", "value": 0})
             and (today is None or fee_eq(today, bench.get("fee_close_today")))
             and r.get("limit") == bench.get("limit")
         )
@@ -756,13 +775,14 @@ def snapshot_products(ex, rows, url, as_of, quality):
         by[r["product"]].append(r)
     products = []
     for prod, rs in sorted(by.items()):
-        margins = [r["margin_long"] for r in rs]
-        fees = Counter(json.dumps(r["fee_open"], sort_keys=True) for r in rs)
+        margins = [r["margin_long"] for r in rs if r.get("margin_long") is not None]
+        fee_rows = [r["fee_open"] for r in rs if r.get("fee_open") is not None]
+        fees = Counter(json.dumps(f, sort_keys=True) for f in fee_rows)
         item = {
             "product_code": prod,
             "n_contracts": len(rs),
-            "margin_long_min": min(margins),
-            "margin_long_max": max(margins),
+            "margin_long_min": min(margins) if margins else None,
+            "margin_long_max": max(margins) if margins else None,
             "fee_open_variants": [json.loads(k) for k, _ in fees.most_common()],
         }
         limits = [r["limit"] for r in rs if r.get("limit") is not None]
@@ -880,6 +900,8 @@ def main():
                     rec["notes"] += f" 中天期货2026-11-26一般合约交易所保证金为{zt:.0%}，本记录基准合约为{rec['margin_long']:.0%}（可能含近月上调）。"
                 elif zt is not None:
                     rec["notes"] += " 保证金与中天期货2026-11-26公示的交易所一般合约比例一致。"
+                if str(rec["product_code"]).endswith("_f"):
+                    rec["notes"] += " 这是月均价合约，单独列出；乘数沿用对应期货品种。"
             fees.append(rec)
             instruments.append({
                 "exchange": ex,
@@ -919,7 +941,7 @@ def main():
     dce_rows = []
     for q in q_dce:
         dce_rows.append({
-            "symbol": q["symbol"].lower(),
+            "symbol": q["symbol"],
             "product": q["product"],
             "margin_long": q["margin_long"],
             "margin_short": q["margin_short"],
@@ -971,39 +993,63 @@ def main():
 
     # ----- options -----
     opt_rows = []
+    cffex_opt_by = defaultdict(list)
     for o in cffex_o:
-        name, mult, tick, quote, unit = spec_of(o["product"])
-        underlying = {"IO": "IF", "HO": "IH", "MO": "IM"}.get(o["product"])
-        rule = close_rule(o["fee_open"], o["fee_close"], o["fee_close_today"], o["close_today_charge_ratio"])
-        opt_rows.append({
+        cffex_opt_by[o["product"]].append(o)
+    for prod, series in cffex_opt_by.items():
+        series = sorted(series, key=lambda x: x["symbol"])
+        bench = series[-1]
+        name, mult, tick, quote, unit = spec_of(prod)
+        underlying = {"IO": "IF", "HO": "IH", "MO": "IM"}.get(prod)
+        rule = close_rule(bench["fee_open"], bench["fee_close"], bench["fee_close_today"], bench["close_today_charge_ratio"])
+        overrides = []
+        for o in series:
+            if o["symbol"] == bench["symbol"]:
+                continue
+            if fee_eq(o["fee_open"], bench["fee_open"]) and fee_eq(o["fee_exercise"], bench["fee_exercise"]) and fee_eq(o["fee_close_today"], bench["fee_close_today"]):
+                continue
+            overrides.append({
+                "contracts": [o["symbol"]],
+                "fee_open": o["fee_open"],
+                "fee_close": o["fee_close"],
+                "fee_close_today": o["fee_close_today"],
+                "close_today_rule": close_rule(o["fee_open"], o["fee_close"], o["fee_close_today"], o["close_today_charge_ratio"]),
+                "fee_exercise": o["fee_exercise"],
+            })
+        row = {
             "exchange": "CFFEX",
-            "product_code": o["product"],
+            "product_code": prod,
             "product_name": name,
             "instrument_type": "option",
             "underlying": underlying,
-            "benchmark_contract": o["symbol"],
-            "as_of": o.get("option_table_date") or cffex_day,
-            "fee_open": o["fee_open"],
-            "fee_close": o["fee_close"],
-            "fee_close_today": o["fee_close_today"],
+            "benchmark_contract": bench["symbol"],
+            "listed_contracts": [o["symbol"] for o in series],
+            "as_of": bench.get("option_table_date") or cffex_day,
+            "fee_open": bench["fee_open"],
+            "fee_close": bench["fee_close"],
+            "fee_close_today": bench["fee_close_today"],
             "close_today_rule": rule,
-            "close_today_charge_ratio": o["close_today_charge_ratio"],
-            "fee_exercise": o["fee_exercise"],
+            "close_today_charge_ratio": bench["close_today_charge_ratio"],
+            "fee_exercise": bench["fee_exercise"],
             "margin_long": None,
             "margin_short": None,
-            "option_margin_adjust_ratio": o["margin_adjust"],
-            "option_min_guarantee": o["min_guarantee"],
+            "option_margin_adjust_ratio": bench["margin_adjust"],
+            "option_min_guarantee": bench["min_guarantee"],
             "multiplier": mult,
             "tick_size": tick,
             "quote_unit": quote,
             "contract_unit": unit,
             "data_quality": "official",
+            "close_today_data_quality": "official",
             "source_urls": cffex_src,
-            "notes": "股指期权为欧式。卖方保证金不是固定比例：官方表给出保证金调整系数和最低保障系数。买方只付权利金。表内日期可能早于期货参数日期。平今仓收取率 100% 表示按开仓标准。",
-        })
+            "notes": "股指期权为欧式。卖方保证金不是固定比例：官方表给出保证金调整系数和最低保障系数。买方只付权利金。期权表日期可能早于期货参数日期。平今仓收取率 100% 表示按开仓标准。临近月份行权费若不同，见 contract_overrides。",
+        }
+        if overrides:
+            row["contract_overrides"] = overrides
+        opt_rows.append(row)
         instruments.append({
             "exchange": "CFFEX",
-            "product_code": o["product"],
+            "product_code": prod,
             "product_name": name,
             "instrument_type": "option",
             "underlying": underlying,
@@ -1012,8 +1058,8 @@ def main():
             "quote_unit": quote,
             "contract_unit": unit,
             "exercise_style": "european",
-            "listed_series": [o["symbol"]],
-            "as_of": o.get("option_table_date") or cffex_day,
+            "listed_series": [o["symbol"] for o in series],
+            "as_of": bench.get("option_table_date") or cffex_day,
             "data_quality": "official",
             "source_urls": cffex_src,
         })
@@ -1044,6 +1090,7 @@ def main():
             "listed_months": o["months"],
             "n_listed_strikes": o["n_contracts"],
             "data_quality": "official",
+            "close_today_data_quality": "official",
             "source_urls": [czce_opt_url, "https://www.founderfu.com/qiquanjiaoyiguize/372.html"],
             "notes": (
                 f"官方期权结算参数 2026-12-11，{o['n_contracts']} 个合约，手续费众数（同品种出现 {o['fee_variants']} 种费率组合时取出现最多的一组）。"
@@ -1314,7 +1361,7 @@ def main():
     lines.append("费率约定：`rate.value` 为成交金额比例（万分之 1 = 0.0001）；`fixed.value` 为元/手。保证金写成小数。\n")
     lines.append("## 官方文件\n")
     lines.append(f"- 中金所结算参数 CSV（最近成功日 {cffex_day}）：`http://www.cffex.com.cn/sj/jscs/YYYYMM/DD/YYYYMMDD_1.csv`。交易参数说明页：http://www.cffex.com.cn/cn/jycs.html 。结算参数栏目：http://www.cffex.com.cn/cn/jscs.html 。")
-    lines.append(f"- 成功下载的中金所交易日共 {len(ok_days['CFFEX'])} 天。2026-12 的多数日期返回 404 页面（HTTP 仍是 200）。")
+    lines.append(f"- 成功下载的中金所交易日共 {len(ok_days['CFFEX'])} 天：{', '.join(ok_days['CFFEX'])}。2026-12 的日期返回 404 页面（HTTP 仍是 200）。")
     lines.append(f"- 郑商所期货结算参数（最近 {czce_day}）：`http://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/YYYYMMDD/FutureDataClearParams.txt`，成功 {len(ok_days['CZCE'])} 天。")
     lines.append(f"- 郑商所期权结算参数：{czce_opt_url}")
     lines.append(f"- 上期所期货结算参数（最近 {shfe_day}）：`https://www.shfe.com.cn/data/tradedata/future/dailydata/jsYYYYMMDD.dat`，成功 {len(ok_days['SHFE'])} 天。比例字段 /1000 = 成交金额比例。")
