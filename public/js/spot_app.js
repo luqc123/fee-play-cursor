@@ -6,7 +6,7 @@ import {
   qualityLabel,
   resolveCommissionRate,
 } from "./spot_engine.js?v=20261213p124";
-import { initTheme } from "./theme.js?v=20261213t2";
+import { initTheme } from "./theme.js?v=20261213t3";
 import { getTier, tierOptionsHtml } from "./client_tier.js?v=20261213c1";
 
 initTheme();

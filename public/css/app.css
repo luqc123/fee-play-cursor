@@ -589,6 +589,46 @@ label.check input {
 .nav-scroll {
   max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.nav-grouped {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+.nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-right: 0.55rem;
+  border-right: 1px solid var(--line);
+  white-space: nowrap;
+}
+.nav-group:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+.nav-group-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  margin-right: 0.15rem;
+}
+.nav-group a {
+  font-size: 0.88rem;
+  padding: 0.28rem 0.45rem;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--muted);
+}
+.nav-group a:hover { color: var(--accent); }
+.nav-group a.active {
+  color: var(--text);
+  background: var(--product-active);
 }
 
 .section-block {
