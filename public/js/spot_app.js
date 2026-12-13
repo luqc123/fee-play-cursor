@@ -9,10 +9,29 @@ import {
 import { initTheme } from "./theme.js?v=20261213t3";
 import { getTier, tierOptionsHtml } from "./client_tier.js?v=20261213c1";
 import { isStaleAsOf } from "./freshness.js?v=20261213f2";
+import {
+  readShareState,
+  shareUrlFromState,
+  writeShareState,
+} from "./share_state.js?v=20261213s1";
 
 initTheme();
 
 let spotTierId = "exchange";
+
+function syncShare() {
+  writeShareState({
+    id: selected?.id || "",
+    tier: spotTierId === "exchange" ? "" : spotTierId,
+    side: $("side")?.value || "",
+    amount: $("amount")?.value || "",
+    ex: "",
+    code: "",
+    type: "",
+    n: "",
+    add: "",
+  });
+}
 
 const MARKET_LABEL = {
   SSE: "上交所",
@@ -57,8 +76,16 @@ async function loadData() {
     fillFilters();
     bindFilters();
     renderList();
-    selected = products[0];
+    const share = readShareState();
+    if (share.tier && getTier(share.tier)) spotTierId = share.tier;
+    selected =
+      (share.id && products.find((p) => p.id === share.id)) ||
+      products[0];
     renderDetail();
+    if (share.side && $("side")) $("side").value = share.side;
+    if (share.amount != null && $("amount")) $("amount").value = String(share.amount);
+    if (share.side || share.amount != null) runCalc();
+    syncShare();
   } catch (e) {
     status.textContent = `加载失败：${e.message}`;
   }
@@ -143,6 +170,7 @@ function renderList() {
       selected = products.find((p) => p.id === btn.dataset.id);
       renderList();
       renderDetail();
+      syncShare();
     });
   });
 }
@@ -290,6 +318,7 @@ function renderDetail() {
     ${p.evidence?.length ? `<p class="note evidence-links">证据：${p.evidence.map((u) => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`).join("<br/>")}</p>` : ""}
     <div class="trade-form">${formFields(p)}
       <button type="button" class="btn" id="btnCalc">试算费用</button>
+      <button type="button" class="btn ghost" id="btnShare">复制分享链接</button>
     </div>
     <div id="result" class="result"></div>
   `;
@@ -310,20 +339,46 @@ function renderDetail() {
       );
     }
     if ($("waiveMinFee")) $("waiveMinFee").checked = !!t.spot.waiveMin;
+    syncShare();
     runCalc();
   });
 
   box.querySelectorAll("input, select").forEach((el) => {
-    if (el.id === "btnCalc") return;
-    el.addEventListener("change", runCalc);
+    if (el.id === "btnCalc" || el.id === "btnShare") return;
+    el.addEventListener("change", () => {
+      syncShare();
+      runCalc();
+    });
     el.addEventListener("input", () => {
       if (el.type === "number" || el.tagName === "SELECT") {
         window.clearTimeout(el._t);
-        el._t = window.setTimeout(runCalc, 180);
+        el._t = window.setTimeout(() => {
+          syncShare();
+          runCalc();
+        }, 180);
       }
     });
   });
   $("btnCalc")?.addEventListener("click", runCalc);
+  $("btnShare")?.addEventListener("click", async () => {
+    syncShare();
+    const url = shareUrlFromState({
+      id: selected?.id,
+      tier: spotTierId,
+      side: $("side")?.value,
+      amount: $("amount")?.value,
+    });
+    try {
+      await navigator.clipboard.writeText(url);
+      const out = $("result");
+      if (out) {
+        out.className = "result ok";
+        out.textContent = `已复制分享链接：${url}`;
+      }
+    } catch {
+      prompt("复制分享链接", url);
+    }
+  });
   runCalc();
 }
 

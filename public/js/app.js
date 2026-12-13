@@ -15,10 +15,29 @@ import {
   normalizeAsOf,
 } from "./freshness.js?v=20261213f2";
 import { getTier, tierOptionsHtml } from "./client_tier.js?v=20261213c1";
+import {
+  readShareState,
+  shareUrlFromState,
+  writeShareState,
+} from "./share_state.js?v=20261213s1";
 
 let clientTierId = "exchange";
 let markupN = 1;
 let markupAdd = 0;
+
+function syncShare() {
+  writeShareState({
+    ex: selected?.exchange || "",
+    code: selected?.product_code || "",
+    type: selected?.instrument_type || "",
+    tier: clientTierId === "exchange" ? "" : clientTierId,
+    n: markupN === 1 ? "" : markupN,
+    add: markupAdd === 0 ? "" : markupAdd,
+    id: "",
+    side: "",
+    amount: "",
+  });
+}
 
 const EX_LABEL = {
   CFFEX: "中金所",
@@ -96,7 +115,27 @@ async function loadData() {
     if (stale) status.classList.add("status-stale");
     else status.classList.remove("status-stale");
     fillFilters();
+    const share = readShareState();
+    if (share.tier && getTier(share.tier)) {
+      clientTierId = share.tier;
+      markupN = share.n != null ? share.n : getTier(share.tier).futures.multiple;
+      markupAdd = share.add != null ? share.add : getTier(share.tier).futures.addon;
+    } else if (share.n != null || share.add != null) {
+      if (share.n != null) markupN = share.n;
+      if (share.add != null) markupAdd = share.add;
+    }
+    let boot = null;
+    if (share.code) {
+      boot = products.find(
+        (p) =>
+          String(p.product_code).toLowerCase() === String(share.code).toLowerCase() &&
+          (!share.ex || p.exchange === share.ex) &&
+          (!share.type || p.instrument_type === share.type)
+      );
+    }
     renderList();
+    if (boot) selectProduct(boot.id);
+    else syncShare();
   } catch (e) {
     status.textContent = `加载失败：${e.message}。请用本地 HTTP 服务打开（python -m http.server）。`;
   }
@@ -171,6 +210,7 @@ function selectProduct(id) {
   selected = products.find((p) => p.id === id) || null;
   renderList();
   renderDetail();
+  syncShare();
 }
 
 function renderDetail() {
@@ -215,6 +255,7 @@ function renderDetail() {
       <button class="btn danger" data-act="sell_open">卖开</button>
       <button class="btn ghost" data-act="sell_close">卖平</button>
       <button class="btn ghost" data-act="buy_close">买平</button>
+      <button class="btn ghost" type="button" id="btnShare">复制分享链接</button>
     </div>
     <div id="tradeResult" class="result">等待下单…</div>
     <div class="positions">
@@ -236,12 +277,36 @@ function renderDetail() {
     markupAdd = t.futures.addon;
     if ($("markupN")) $("markupN").value = String(markupN);
     if ($("markupAdd")) $("markupAdd").value = String(markupAdd);
+    syncShare();
   });
   $("markupN")?.addEventListener("change", () => {
     markupN = Number($("markupN").value) || 1;
+    syncShare();
   });
   $("markupAdd")?.addEventListener("change", () => {
     markupAdd = Number($("markupAdd").value) || 0;
+    syncShare();
+  });
+  $("btnShare")?.addEventListener("click", async () => {
+    syncShare();
+    const url = shareUrlFromState({
+      ex: selected?.exchange,
+      code: selected?.product_code,
+      type: selected?.instrument_type,
+      tier: clientTierId,
+      n: markupN,
+      add: markupAdd,
+    });
+    try {
+      await navigator.clipboard.writeText(url);
+      const el = $("tradeResult");
+      if (el) {
+        el.className = "result ok";
+        el.textContent = `已复制分享链接：${url}`;
+      }
+    } catch {
+      prompt("复制分享链接", url);
+    }
   });
   $("resetPos")?.addEventListener("click", () => {
     stateByProduct.set(p.id, emptyState());
