@@ -727,3 +727,68 @@ label.check input {
 .status-stale {
   color: var(--warn) !important;
 }
+
+@media (max-width: 720px) {
+  .wrap {
+    width: min(100%, calc(100% - 1.1rem));
+  }
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+  }
+  .topbar-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .nav-scroll {
+    margin: 0 -0.2rem;
+    padding-bottom: 0.15rem;
+  }
+  .nav-grouped {
+    gap: 0.45rem;
+  }
+  .nav-group {
+    border-right: 0;
+    padding-right: 0;
+    padding: 0.2rem 0.35rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--product-bg);
+  }
+  .nav-group-label {
+    display: none;
+  }
+  .hero {
+    padding: 0.85rem 0 1.1rem;
+  }
+  .hero h1 {
+    font-size: clamp(1.55rem, 8vw, 2.1rem);
+    max-width: none;
+  }
+  .hero p {
+    font-size: 0.95rem;
+  }
+  .product-list {
+    max-height: 42vh;
+  }
+  .trade-form {
+    grid-template-columns: 1fr;
+  }
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .kv {
+    grid-template-columns: 1fr;
+  }
+  .filters,
+  .filters-4 {
+    grid-template-columns: 1fr;
+  }
+  .tier-actions .btn,
+  .btn {
+    min-height: 2.4rem;
+  }
+}
