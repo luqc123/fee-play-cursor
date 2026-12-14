@@ -1,19 +1,20 @@
 {
-  "generated_on": "2026-12-13",
-  "summarized_at": "2026-12-13T19:18:16",
-  "product_count": 130,
-  "max_as_of": "2026-12-11",
+  "generated_on": "2026-12-14",
+  "summarized_at": "2026-12-14T17:51:42",
+  "product_count": 127,
+  "max_as_of": "2026-12-14",
   "min_as_of": "2026-11-23",
   "stale": false,
   "by_exchange_max_as_of": {
-    "CFFEX": "2026-11-27",
-    "CZCE": "2026-12-11",
-    "DCE": "2026-12-11",
-    "GFEX": "2026-12-11",
-    "SHFE": "2026-12-11"
+    "CFFEX": "2026-11-23",
+    "CZCE": "2026-12-14",
+    "DCE": "2026-12-14",
+    "GFEX": "2026-12-14",
+    "INE": "2026-12-14",
+    "SHFE": "2026-12-14"
   },
   "quality_counts": {
-    "broker_proxy": 32,
-    "official": 98
+    "broker_proxy": 47,
+    "official": 80
   }
 }

@@ -1,61 +1,40 @@
-{
-  "as_of_note": "各所 as_of 不同，见每条记录。窗口 2026-11-13 至 2026-12-11。",
-  "generated_on": "2026-12-13",
-  "fee_convention": "rate.value 是成交金额比例，万分之1 = 0.0001。fixed.value 是元/手。保证金是小数，12% = 0.12。",
-  "exchanges": [
-    {
-      "code": "CFFEX",
-      "name": "中国金融期货交易所",
-      "website": "https://www.cffex.com.cn/",
-      "settlement_page": "http://www.cffex.com.cn/cn/jscs.html",
-      "trading_params_page": "http://www.cffex.com.cn/cn/jycs.html",
-      "futures_products": 8,
-      "option_products": 3,
-      "latest_official_settlement": "20261127",
-      "official_snapshot_days": 2,
-      "data_quality": "official"
-    },
-    {
-      "code": "CZCE",
-      "name": "郑州商品交易所",
-      "website": "http://www.czce.com.cn/",
-      "futures_products": 27,
-      "option_products": 21,
-      "latest_official_settlement": "20261211",
-      "official_snapshot_days": 21,
-      "data_quality": "official"
-    },
-    {
-      "code": "DCE",
-      "name": "大连商品交易所",
-      "website": "http://www.dce.com.cn/",
-      "futures_products": 26,
-      "option_products": 0,
-      "option_series_listed_without_fees": 20,
-      "latest_official_settlement": null,
-      "data_quality": "broker_proxy"
-    },
-    {
-      "code": "SHFE",
-      "name": "上海期货交易所",
-      "website": "https://www.shfe.com.cn/",
-      "futures_products": 20,
-      "option_products": 19,
-      "latest_official_settlement": "20261211",
-      "official_snapshot_days": 21,
-      "data_quality": "official",
-      "close_today_data_quality": "broker_proxy"
-    },
-    {
-      "code": "GFEX",
-      "name": "广州期货交易所",
-      "website": "http://www.gfex.com.cn/",
-      "futures_products": 6,
-      "option_products": 0,
-      "option_series_in_instruments_without_fees": 6,
-      "latest_margin_pull": "2026-12-13 09:44:53 UTC",
-      "data_quality": "broker_proxy",
-      "margin_data_quality": "official"
-    }
-  ]
-}
+[
+  {
+    "code": "CFFEX",
+    "name": "中国金融期货交易所",
+    "site": "https://www.cffex.com.cn/",
+    "trade_params": "http://www.cffex.com.cn/cn/jycs.html",
+    "settle_params": "http://www.cffex.com.cn/cn/jscs.html"
+  },
+  {
+    "code": "CZCE",
+    "name": "郑州商品交易所",
+    "site": "https://www.czce.com.cn/",
+    "settle_params": "https://www.czce.com.cn/cn/jysj/jscs/H7703030402index_1.htm"
+  },
+  {
+    "code": "DCE",
+    "name": "大连商品交易所",
+    "site": "http://www.dce.com.cn/",
+    "trade_params": "http://www.dce.com.cn/dce/channel/list/180.html"
+  },
+  {
+    "code": "SHFE",
+    "name": "上海期货交易所",
+    "site": "https://www.shfe.com.cn/",
+    "settle_params": "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_params=js_f"
+  },
+  {
+    "code": "INE",
+    "name": "上海国际能源交易中心",
+    "site": "https://www.ine.com.cn/",
+    "notes": "与上期所同属上海期货交易所体系，网站一并覆盖"
+  },
+  {
+    "code": "GFEX",
+    "name": "广州期货交易所",
+    "site": "http://www.gfex.com.cn/",
+    "trade_params": "http://www.gfex.com.cn/gfex/rjycs/ywcs.shtml",
+    "settle_params": "http://www.gfex.com.cn/gfex/rjscs/ywcs.shtml"
+  }
+]
