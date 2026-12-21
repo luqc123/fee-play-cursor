@@ -1,5 +1,5 @@
 {
-  "generated_on": "2026-12-14",
+  "generated_on": "2026-12-21",
   "convention": "rate.value 是成交金额比例，万分之1 = 0.0001。fixed.value 是元/手。保证金是小数，12% = 0.12。",
   "close_today_rule_enum": [
     "rate_of_open",
@@ -379,7 +379,7 @@
       "instrument_type": "futures",
       "multiplier": 10,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.09,
       "margin_short": 0.09,
       "fee_open": {
@@ -400,7 +400,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -412,7 +412,7 @@
       "instrument_type": "futures",
       "multiplier": 5,
       "tick_size": 5,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.07,
       "margin_short": 0.07,
       "fee_open": {
@@ -433,7 +433,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -445,7 +445,7 @@
       "instrument_type": "futures",
       "multiplier": 5,
       "tick_size": 5,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.08,
       "margin_short": 0.08,
       "fee_open": {
@@ -466,7 +466,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -478,7 +478,7 @@
       "instrument_type": "futures",
       "multiplier": 5,
       "tick_size": 5,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.05,
       "margin_short": 0.05,
       "fee_open": {
@@ -499,7 +499,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -511,7 +511,7 @@
       "instrument_type": "futures",
       "multiplier": 20,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.09,
       "margin_short": 0.09,
       "fee_open": {
@@ -532,7 +532,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -544,7 +544,7 @@
       "instrument_type": "futures",
       "multiplier": null,
       "tick_size": null,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.15,
       "margin_short": 0.15,
       "fee_open": {
@@ -565,7 +565,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -577,7 +577,7 @@
       "instrument_type": "futures",
       "multiplier": 10,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.07,
       "margin_short": 0.07,
       "fee_open": {
@@ -598,7 +598,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -610,7 +610,7 @@
       "instrument_type": "futures",
       "multiplier": 10,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.07,
       "margin_short": 0.07,
       "fee_open": {
@@ -631,7 +631,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -643,7 +643,7 @@
       "instrument_type": "futures",
       "multiplier": 5,
       "tick_size": 2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.07,
       "margin_short": 0.07,
       "fee_open": {
@@ -664,7 +664,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -676,7 +676,7 @@
       "instrument_type": "futures",
       "multiplier": 5,
       "tick_size": 2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.07,
       "margin_short": 0.07,
       "fee_open": {
@@ -697,7 +697,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -709,7 +709,7 @@
       "instrument_type": "futures",
       "multiplier": 5,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.07,
       "margin_short": 0.07,
       "fee_open": {
@@ -730,7 +730,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -742,7 +742,7 @@
       "instrument_type": "futures",
       "multiplier": null,
       "tick_size": null,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.15,
       "margin_short": 0.15,
       "fee_open": {
@@ -763,7 +763,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -775,7 +775,7 @@
       "instrument_type": "futures",
       "multiplier": 15,
       "tick_size": 2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.07,
       "margin_short": 0.07,
       "fee_open": {
@@ -796,7 +796,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -808,7 +808,7 @@
       "instrument_type": "futures",
       "multiplier": 5,
       "tick_size": 2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.07,
       "margin_short": 0.07,
       "fee_open": {
@@ -829,7 +829,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -841,7 +841,7 @@
       "instrument_type": "futures",
       "multiplier": null,
       "tick_size": null,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.15,
       "margin_short": 0.15,
       "fee_open": {
@@ -862,7 +862,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -874,7 +874,7 @@
       "instrument_type": "futures",
       "multiplier": 10,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.07,
       "margin_short": 0.07,
       "fee_open": {
@@ -895,7 +895,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -907,7 +907,7 @@
       "instrument_type": "futures",
       "multiplier": null,
       "tick_size": null,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.08,
       "margin_short": 0.08,
       "fee_open": {
@@ -928,7 +928,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -940,7 +940,7 @@
       "instrument_type": "futures",
       "multiplier": 20,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.08,
       "margin_short": 0.08,
       "fee_open": {
@@ -961,7 +961,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -973,7 +973,7 @@
       "instrument_type": "futures",
       "multiplier": 5,
       "tick_size": 2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.07,
       "margin_short": 0.07,
       "fee_open": {
@@ -994,7 +994,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1006,7 +1006,7 @@
       "instrument_type": "futures",
       "multiplier": 30,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.08,
       "margin_short": 0.08,
       "fee_open": {
@@ -1027,7 +1027,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1039,7 +1039,7 @@
       "instrument_type": "futures",
       "multiplier": 5,
       "tick_size": 2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.07,
       "margin_short": 0.07,
       "fee_open": {
@@ -1060,7 +1060,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1072,7 +1072,7 @@
       "instrument_type": "futures",
       "multiplier": null,
       "tick_size": null,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.08,
       "margin_short": 0.08,
       "fee_open": {
@@ -1093,7 +1093,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1105,7 +1105,7 @@
       "instrument_type": "futures",
       "multiplier": 10,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.06,
       "margin_short": 0.06,
       "fee_open": {
@@ -1126,7 +1126,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1138,7 +1138,7 @@
       "instrument_type": "futures",
       "multiplier": 5,
       "tick_size": 2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.07,
       "margin_short": 0.07,
       "fee_open": {
@@ -1159,7 +1159,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1171,7 +1171,7 @@
       "instrument_type": "futures",
       "multiplier": 20,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.08,
       "margin_short": 0.08,
       "fee_open": {
@@ -1192,7 +1192,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1204,7 +1204,7 @@
       "instrument_type": "futures",
       "multiplier": null,
       "tick_size": null,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.15,
       "margin_short": 0.15,
       "fee_open": {
@@ -1225,7 +1225,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1237,7 +1237,7 @@
       "instrument_type": "futures",
       "multiplier": 100,
       "tick_size": 0.2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.5,
       "margin_short": 0.5,
       "fee_open": {
@@ -1258,7 +1258,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261214/FutureDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1270,7 +1270,7 @@
       "instrument_type": "options",
       "multiplier": 10,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -1294,7 +1294,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1306,7 +1306,7 @@
       "instrument_type": "options",
       "multiplier": 10,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -1330,7 +1330,7 @@
       "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1342,7 +1342,7 @@
       "instrument_type": "options",
       "multiplier": 5,
       "tick_size": 5,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -1366,7 +1366,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1378,7 +1378,7 @@
       "instrument_type": "options",
       "multiplier": 5,
       "tick_size": 5,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -1402,7 +1402,7 @@
       "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1414,7 +1414,7 @@
       "instrument_type": "options",
       "multiplier": 5,
       "tick_size": 5,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -1438,7 +1438,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1450,7 +1450,7 @@
       "instrument_type": "options",
       "multiplier": 5,
       "tick_size": 5,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -1474,7 +1474,7 @@
       "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1486,7 +1486,7 @@
       "instrument_type": "options",
       "multiplier": 20,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -1510,7 +1510,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1522,7 +1522,7 @@
       "instrument_type": "options",
       "multiplier": 20,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -1546,7 +1546,7 @@
       "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1558,7 +1558,7 @@
       "instrument_type": "options",
       "multiplier": 10,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -1582,7 +1582,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1594,7 +1594,7 @@
       "instrument_type": "options",
       "multiplier": 10,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -1618,7 +1618,7 @@
       "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1630,7 +1630,7 @@
       "instrument_type": "options",
       "multiplier": 10,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -1654,7 +1654,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1666,7 +1666,7 @@
       "instrument_type": "options",
       "multiplier": 10,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -1690,7 +1690,7 @@
       "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1702,7 +1702,7 @@
       "instrument_type": "options",
       "multiplier": 5,
       "tick_size": 2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -1726,7 +1726,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1738,7 +1738,7 @@
       "instrument_type": "options",
       "multiplier": 5,
       "tick_size": 2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -1762,7 +1762,7 @@
       "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1774,7 +1774,7 @@
       "instrument_type": "options",
       "multiplier": 5,
       "tick_size": 2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -1798,7 +1798,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1810,7 +1810,7 @@
       "instrument_type": "options",
       "multiplier": 5,
       "tick_size": 2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -1834,7 +1834,7 @@
       "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1846,7 +1846,7 @@
       "instrument_type": "options",
       "multiplier": 5,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -1870,7 +1870,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1882,7 +1882,7 @@
       "instrument_type": "options",
       "multiplier": 5,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -1906,7 +1906,7 @@
       "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1918,7 +1918,7 @@
       "instrument_type": "options",
       "multiplier": 15,
       "tick_size": 2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -1942,7 +1942,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1954,7 +1954,7 @@
       "instrument_type": "options",
       "multiplier": 15,
       "tick_size": 2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -1978,7 +1978,7 @@
       "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -1990,7 +1990,7 @@
       "instrument_type": "options",
       "multiplier": 5,
       "tick_size": 2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -2014,7 +2014,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -2026,7 +2026,7 @@
       "instrument_type": "options",
       "multiplier": 5,
       "tick_size": 2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -2050,7 +2050,7 @@
       "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -2062,7 +2062,7 @@
       "instrument_type": "options",
       "multiplier": 10,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -2086,7 +2086,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -2098,7 +2098,7 @@
       "instrument_type": "options",
       "multiplier": 10,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -2122,7 +2122,7 @@
       "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -2134,7 +2134,7 @@
       "instrument_type": "options",
       "multiplier": 20,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -2158,7 +2158,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -2170,7 +2170,7 @@
       "instrument_type": "options",
       "multiplier": 20,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -2194,7 +2194,7 @@
       "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -2206,7 +2206,7 @@
       "instrument_type": "options",
       "multiplier": 5,
       "tick_size": 2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -2230,7 +2230,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -2242,7 +2242,7 @@
       "instrument_type": "options",
       "multiplier": 5,
       "tick_size": 2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -2266,7 +2266,7 @@
       "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -2278,7 +2278,7 @@
       "instrument_type": "options",
       "multiplier": 30,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -2302,7 +2302,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -2314,7 +2314,7 @@
       "instrument_type": "options",
       "multiplier": 30,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -2338,7 +2338,7 @@
       "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -2350,7 +2350,7 @@
       "instrument_type": "options",
       "multiplier": 5,
       "tick_size": 2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -2374,7 +2374,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -2386,7 +2386,7 @@
       "instrument_type": "options",
       "multiplier": 5,
       "tick_size": 2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -2410,7 +2410,7 @@
       "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -2422,7 +2422,7 @@
       "instrument_type": "options",
       "multiplier": null,
       "tick_size": null,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -2446,7 +2446,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -2458,7 +2458,7 @@
       "instrument_type": "options",
       "multiplier": null,
       "tick_size": null,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -2482,7 +2482,7 @@
       "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -2494,7 +2494,7 @@
       "instrument_type": "options",
       "multiplier": 10,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -2518,7 +2518,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -2530,7 +2530,7 @@
       "instrument_type": "options",
       "multiplier": 10,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -2554,7 +2554,7 @@
       "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -2566,7 +2566,7 @@
       "instrument_type": "options",
       "multiplier": 5,
       "tick_size": 2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -2590,7 +2590,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -2602,7 +2602,7 @@
       "instrument_type": "options",
       "multiplier": 5,
       "tick_size": 2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -2626,7 +2626,7 @@
       "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -2638,7 +2638,7 @@
       "instrument_type": "options",
       "multiplier": 20,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -2662,7 +2662,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -2674,7 +2674,7 @@
       "instrument_type": "options",
       "multiplier": 20,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -2698,7 +2698,7 @@
       "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -2710,7 +2710,7 @@
       "instrument_type": "options",
       "multiplier": 100,
       "tick_size": 0.2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -2734,7 +2734,7 @@
       "notes": null,
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -2746,7 +2746,7 @@
       "instrument_type": "options",
       "multiplier": 100,
       "tick_size": 0.2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": null,
       "margin_short": null,
       "fee_open": {
@@ -2770,7 +2770,7 @@
       "notes": "期权手续费按合约系列汇总；具体行权价合约见原始期权结算参数表",
       "data_quality": "official",
       "source_urls": [
-        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261214/OptionDataClearParams.txt"
+        "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261221/OptionDataClearParams.txt"
       ],
       "tradable": true
     },
@@ -2782,7 +2782,7 @@
       "instrument_type": "futures",
       "multiplier": 10,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.07,
       "margin_short": 0.07,
       "fee_open": {
@@ -2816,7 +2816,7 @@
       "instrument_type": "futures",
       "multiplier": 10,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.07,
       "margin_short": 0.07,
       "fee_open": {
@@ -2850,7 +2850,7 @@
       "instrument_type": "futures",
       "multiplier": 10,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.06,
       "margin_short": 0.06,
       "fee_open": {
@@ -2884,7 +2884,7 @@
       "instrument_type": "futures",
       "multiplier": 5,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.07,
       "margin_short": 0.07,
       "fee_open": {
@@ -2918,7 +2918,7 @@
       "instrument_type": "futures",
       "multiplier": 10,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.08,
       "margin_short": 0.08,
       "fee_open": {
@@ -2952,7 +2952,7 @@
       "instrument_type": "futures",
       "multiplier": 100,
       "tick_size": 0.5,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.11,
       "margin_short": 0.11,
       "fee_open": {
@@ -2986,7 +2986,7 @@
       "instrument_type": "futures",
       "multiplier": 100,
       "tick_size": 0.5,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.12,
       "margin_short": 0.12,
       "fee_open": {
@@ -3020,7 +3020,7 @@
       "instrument_type": "futures",
       "multiplier": 10,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.08,
       "margin_short": 0.08,
       "fee_open": {
@@ -3054,7 +3054,7 @@
       "instrument_type": "futures",
       "multiplier": 60,
       "tick_size": 0.5,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.12,
       "margin_short": 0.12,
       "fee_open": {
@@ -3088,7 +3088,7 @@
       "instrument_type": "futures",
       "multiplier": 5,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.07,
       "margin_short": 0.07,
       "fee_open": {
@@ -3122,7 +3122,7 @@
       "instrument_type": "futures",
       "multiplier": 90,
       "tick_size": 0.5,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.08,
       "margin_short": 0.08,
       "fee_open": {
@@ -3156,7 +3156,7 @@
       "instrument_type": "futures",
       "multiplier": 16,
       "tick_size": 5,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.08,
       "margin_short": 0.08,
       "fee_open": {
@@ -3190,7 +3190,7 @@
       "instrument_type": "futures",
       "multiplier": 10,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.07,
       "margin_short": 0.07,
       "fee_open": {
@@ -3224,7 +3224,7 @@
       "instrument_type": "futures",
       "multiplier": 10,
       "tick_size": 2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.08,
       "margin_short": 0.08,
       "fee_open": {
@@ -3258,7 +3258,7 @@
       "instrument_type": "futures",
       "multiplier": 20,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.08,
       "margin_short": 0.08,
       "fee_open": {
@@ -3292,7 +3292,7 @@
       "instrument_type": "futures",
       "multiplier": 5,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.07,
       "margin_short": 0.07,
       "fee_open": {
@@ -3326,7 +3326,7 @@
       "instrument_type": "futures",
       "multiplier": 5,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.07,
       "margin_short": 0.07,
       "fee_open": {
@@ -3360,7 +3360,7 @@
       "instrument_type": "futures",
       "multiplier": 10,
       "tick_size": 2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.07,
       "margin_short": 0.07,
       "fee_open": {
@@ -3394,7 +3394,7 @@
       "instrument_type": "futures",
       "multiplier": 1,
       "tick_size": 50,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.12,
       "margin_short": 0.12,
       "fee_open": {
@@ -3428,7 +3428,7 @@
       "instrument_type": "futures",
       "multiplier": 1,
       "tick_size": 50,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.12,
       "margin_short": 0.12,
       "fee_open": {
@@ -3462,7 +3462,7 @@
       "instrument_type": "futures",
       "multiplier": 1000,
       "tick_size": 0.05,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.1,
       "margin_short": 0.1,
       "fee_open": {
@@ -3496,7 +3496,7 @@
       "instrument_type": "futures",
       "multiplier": 3,
       "tick_size": 5,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.12,
       "margin_short": 0.12,
       "fee_open": {
@@ -3530,7 +3530,7 @@
       "instrument_type": "futures",
       "multiplier": 1000,
       "tick_size": 0.05,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.1,
       "margin_short": 0.1,
       "fee_open": {
@@ -3564,7 +3564,7 @@
       "instrument_type": "futures",
       "multiplier": 5,
       "tick_size": 5,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.09,
       "margin_short": 0.09,
       "fee_open": {
@@ -3598,7 +3598,7 @@
       "instrument_type": "futures",
       "multiplier": 5,
       "tick_size": 10,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.08,
       "margin_short": 0.08,
       "fee_open": {
@@ -3632,7 +3632,7 @@
       "instrument_type": "futures",
       "multiplier": 50,
       "tick_size": 0.1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.16,
       "margin_short": 0.16,
       "fee_open": {
@@ -3666,7 +3666,7 @@
       "instrument_type": "futures",
       "multiplier": 10,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.09,
       "margin_short": 0.09,
       "fee_open": {
@@ -3700,7 +3700,7 @@
       "instrument_type": "futures",
       "multiplier": 10,
       "tick_size": 5,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.09,
       "margin_short": 0.09,
       "fee_open": {
@@ -3734,7 +3734,7 @@
       "instrument_type": "futures",
       "multiplier": 1000,
       "tick_size": 0.1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.1,
       "margin_short": 0.1,
       "fee_open": {
@@ -3768,7 +3768,7 @@
       "instrument_type": "futures",
       "multiplier": 10,
       "tick_size": 5,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.08,
       "margin_short": 0.08,
       "fee_open": {
@@ -3802,7 +3802,7 @@
       "instrument_type": "futures",
       "multiplier": 15,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.08,
       "margin_short": 0.08,
       "fee_open": {
@@ -3836,7 +3836,7 @@
       "instrument_type": "futures",
       "multiplier": 5,
       "tick_size": 5,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.09,
       "margin_short": 0.09,
       "fee_open": {
@@ -3870,7 +3870,7 @@
       "instrument_type": "futures",
       "multiplier": 20,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.09,
       "margin_short": 0.09,
       "fee_open": {
@@ -3904,7 +3904,7 @@
       "instrument_type": "futures",
       "multiplier": 1000,
       "tick_size": 0.02,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.08,
       "margin_short": 0.08,
       "fee_open": {
@@ -3938,7 +3938,7 @@
       "instrument_type": "futures",
       "multiplier": 5,
       "tick_size": 5,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.08,
       "margin_short": 0.08,
       "fee_open": {
@@ -3972,7 +3972,7 @@
       "instrument_type": "futures",
       "multiplier": 10,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.1,
       "margin_short": 0.1,
       "fee_open": {
@@ -4006,7 +4006,7 @@
       "instrument_type": "futures",
       "multiplier": 5,
       "tick_size": 10,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.09,
       "margin_short": 0.09,
       "fee_open": {
@@ -4040,7 +4040,7 @@
       "instrument_type": "futures",
       "multiplier": 10,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.1,
       "margin_short": 0.1,
       "fee_open": {
@@ -4074,7 +4074,7 @@
       "instrument_type": "futures",
       "multiplier": 10,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.09,
       "margin_short": 0.09,
       "fee_open": {
@@ -4108,7 +4108,7 @@
       "instrument_type": "futures",
       "multiplier": 1,
       "tick_size": 10,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.12,
       "margin_short": 0.12,
       "fee_open": {
@@ -4142,7 +4142,7 @@
       "instrument_type": "futures",
       "multiplier": 5,
       "tick_size": 5,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.09,
       "margin_short": 0.09,
       "fee_open": {
@@ -4176,7 +4176,7 @@
       "instrument_type": "futures",
       "multiplier": 10,
       "tick_size": 1,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.09,
       "margin_short": 0.09,
       "fee_open": {
@@ -4210,7 +4210,7 @@
       "instrument_type": "futures",
       "multiplier": 10,
       "tick_size": 5,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.09,
       "margin_short": 0.09,
       "fee_open": {
@@ -4244,7 +4244,7 @@
       "instrument_type": "futures",
       "multiplier": 1,
       "tick_size": 10,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.12,
       "margin_short": 0.12,
       "fee_open": {
@@ -4278,7 +4278,7 @@
       "instrument_type": "futures",
       "multiplier": 10,
       "tick_size": 2,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.08,
       "margin_short": 0.08,
       "fee_open": {
@@ -4312,7 +4312,7 @@
       "instrument_type": "futures",
       "multiplier": 5,
       "tick_size": 5,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.08,
       "margin_short": 0.08,
       "fee_open": {
@@ -4346,7 +4346,7 @@
       "instrument_type": "futures",
       "multiplier": 5,
       "tick_size": 5,
-      "as_of": "20261214",
+      "as_of": "20261221",
       "margin_long": 0.09,
       "margin_short": 0.09,
       "fee_open": {
